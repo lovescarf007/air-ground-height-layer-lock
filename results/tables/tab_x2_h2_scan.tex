@@ -1,0 +1,28 @@
+% 自动生成 by gen_l3_tables.py —— 请勿手改
+% LaTeX deps: \usepackage{booktabs}
+% 源: 02_evidence/l3_p4/l3_p4_h2.json (ceiling=40, 可行性门不掺入)
+% 行为 z_t=10 m；z_t=15 m 与全 36 格见 tab_x2_h2_scan.csv
+\begin{table}[t]
+\centering
+\caption{L3-10: scan of the second-platform altitude $h_2$ at two sensor attitudes (ceiling $=40$\,m, so feasibility never binds). The coincidence dead zone sits at $h_2\approx z_t$ and is confirmed by both predicates.}
+\label{tab:x2_h2_scan}
+\begin{tabular}{rcccc}
+\toprule
+$h_2-z_t$ (m) & \multicolumn{2}{c}{down ($+55^\circ$)} & \multicolumn{2}{c}{up ($-30^\circ$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $L_2^{\rm geom}$ & $L_2^{\rm render}$ & $L_2^{\rm geom}$ & $L_2^{\rm render}$ \\
+\midrule
+  $-5$ & 1.000 & 1.000 & 0.401 & 0.401 \\
+  $-3$ & 1.000 & 1.000 & 0.454 & 0.454 \\
+  $-2$ & 1.000 & 1.000 & 0.500 & 0.500 \\
+  $-1$ & 1.000 & 1.000 & 0.576 & 0.576 \\
+  $\textbf{0}$ & 0.990 & 0.995 & 0.973 & 0.990 \\
+  $1$ & 0.559 & 0.559 & 1.000 & 1.000 \\
+  $2$ & 0.502 & 0.502 & 1.000 & 1.000 \\
+  $3$ & 0.456 & 0.456 & 1.000 & 1.000 \\
+  $5$ & 0.402 & 0.402 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize Reported at $z_t=10$\,m; the $z_t=15$\,m column differs slightly and is exported in full (both attitudes, $9$ offsets, $36$ cells) to \texttt{tab\_x2\_h2\_scan.csv}. Note that this table carries nine offsets, whereas the working draft lists seven ($-3$ and $+2$ omitted); the dead zone at $h_2-z_t=0$ is the row where \emph{both} attitudes degrade simultaneously (down $0.990/0.995$, up $0.973/0.990$), which is the D6 evidence. Offsets are signed: the second platform helps only in the half-space it looks into --- down views need $h_2>z_t$, up views need $h_2<z_t$. The full $36$-cell scan is drawn in Fig.~\ref{fig:x2_h2_scan}, with the predicate self-consistency of the same scenes in Fig.~\ref{fig:x2_predicate_consistency}.}
+\end{table}

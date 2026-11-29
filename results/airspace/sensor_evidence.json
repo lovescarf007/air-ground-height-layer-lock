@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "kind": "structcrack_airspace",
+    "mode": "sensor",
+    "tau": 0.05,
+    "scenes": 40,
+    "seed_base": 20260919,
+    "density": "medium",
+    "ceilings": [
+      8.0
+    ],
+    "heights": [
+      10.0,
+      15.0
+    ],
+    "uav_hs": [
+      3.0,
+      4.5,
+      6.0,
+      7.5,
+      9.0,
+      12.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0
+    ],
+    "note": "L2=1-U 精确恒等式；L2@bestFeasible = 限高门后最优可行站位上的残余双盲",
+    "elapsed_s": 118.8
+  },
+  "rows": [
+    {
+      "abl": "uav_pitch",
+      "value": 35.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.337,
+      "chosen_hu_std": 0.626,
+      "feasible_hu_frac": 0.3146,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 35.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.3,
+      "chosen_hu_std": 0.6,
+      "feasible_hu_frac": 0.3167,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 45.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 45.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 55.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.487,
+      "chosen_hu_std": 0.703,
+      "feasible_hu_frac": 0.3063,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 55.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.45,
+      "chosen_hu_std": 0.687,
+      "feasible_hu_frac": 0.3083,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 65.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.337,
+      "chosen_hu_std": 0.626,
+      "feasible_hu_frac": 0.3146,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 65.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.337,
+      "chosen_hu_std": 0.626,
+      "feasible_hu_frac": 0.3146,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 75.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_pitch",
+      "value": 75.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.525,
+      "chosen_hu_std": 0.715,
+      "feasible_hu_frac": 0.3042,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 45.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 45.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.487,
+      "chosen_hu_std": 0.703,
+      "feasible_hu_frac": 0.3063,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 60.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.45,
+      "chosen_hu_std": 0.687,
+      "feasible_hu_frac": 0.3083,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 60.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.263,
+      "chosen_hu_std": 0.57,
+      "feasible_hu_frac": 0.3187,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 90.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 90.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.337,
+      "chosen_hu_std": 0.626,
+      "feasible_hu_frac": 0.3146,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 120.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.225,
+      "chosen_hu_std": 0.536,
+      "feasible_hu_frac": 0.3208,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "uav_fov",
+      "value": 120.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 45.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.225,
+      "chosen_hu_std": 0.536,
+      "feasible_hu_frac": 0.3208,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 45.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.45,
+      "chosen_hu_std": 0.687,
+      "feasible_hu_frac": 0.3083,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 60.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.375,
+      "chosen_hu_std": 0.65,
+      "feasible_hu_frac": 0.3125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 60.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.225,
+      "chosen_hu_std": 0.536,
+      "feasible_hu_frac": 0.3208,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 90.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.337,
+      "chosen_hu_std": 0.626,
+      "feasible_hu_frac": 0.3146,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 90.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.3,
+      "chosen_hu_std": 0.6,
+      "feasible_hu_frac": 0.3167,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 120.0,
+      "z_t": 10.0,
+      "L2_bestFeasible": {
+        "mean": 0.868403,
+        "std": 0.180897,
+        "ci_lo": 0.809028,
+        "ci_hi": 0.921528,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.487,
+      "chosen_hu_std": 0.703,
+      "feasible_hu_frac": 0.3063,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "abl": "ugv_fov",
+      "value": 120.0,
+      "z_t": 15.0,
+      "L2_bestFeasible": {
+        "mean": 0.991667,
+        "std": 0.052705,
+        "ci_lo": 0.975,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_bestOpen": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "chosen_hu_mean": 3.413,
+      "chosen_hu_std": 0.67,
+      "feasible_hu_frac": 0.3104,
+      "frac_empty_feasible": 0.0
+    }
+  ],
+  "h_star": {}
+}

@@ -1,0 +1,24 @@
+% 自动生成 by gen_l3_tables.py —— 请勿手改
+% LaTeX deps: \usepackage{booktabs}
+% 源: 02_evidence/l3_p5/l3_05_06_blindband.json
+% Cell format: geometric / render-layer blind fraction
+% 控宽（2026-10-10）：6 列「数值 / 数值」单元格，10pt 下溢出 93.5pt，% 故降一档字号并收紧列间距；字号改动只作用于本表。
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{L3-06: height coupling of the blind band, $z_t \times h_u$. Each cell pairs the geometric blind fraction with its render-layer counterpart (render is uniformly lower because pixels are strictly easier to reach than rays).}
+\label{tab:l3_06_blindband}
+\begin{tabular}{lccccc}
+\toprule
+$h_u$ (m) & $z_t=0.3$ & $z_t=2.0$ & $z_t=5.0$ & $z_t=10.0$ & $z_t=15.0$ \\
+\midrule
+  $1.5$ & 0.2969 / 0.2819 & 0.6010 / 0.5861 & 0.9792 / 0.9792 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+  $3.0$ & 0.2281 / 0.2056 & 0.3840 / 0.3691 & 0.9792 / 0.9792 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+  $4.5$ & 0.1830 / 0.1573 & 0.2753 / 0.2507 & 0.9792 / 0.9792 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+  $6.0$ & 0.1483 / 0.1226 & 0.2260 / 0.1993 & 0.5747 / 0.5747 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+  $7.5$ & 0.1316 / 0.1059 & 0.2052 / 0.1778 & 0.4288 / 0.4288 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize Values are the mean blind fractions over $N=40$ scenes per cell; the feasible fraction and per-cell D4 verdicts are exported to \texttt{tab\_l3\_06\_blindband\_grid.csv}.}
+\end{table}

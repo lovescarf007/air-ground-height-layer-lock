@@ -1,0 +1,421 @@
+{
+ "kind": "R3_R10_structcrack_results_digest",
+ "generated_from": {
+  "envelope": {
+   "sha256": "57fe43cd7b90654db634ad2f565e1ee43a6b685265484318f7ed2ca2eac2cf85",
+   "scenes": 40,
+   "seed_base": 20260919,
+   "cfgs": 18
+  },
+  "structcrack_evidence": "9ff0895503d550380855e384286c5ca2423f854313db56792757c8a4f9b02398",
+  "compare_summary": "051b92ac39bc9e3bc5eda0d5aee899b42b03eab7644c859ffa4c9ecb024c9ef6",
+  "design_table": "2888d44110743bd1a610d7ca441f022f2b898108d069ad4ffab19ef82df0298a"
+ },
+ "A_L2_exact": [
+  {
+   "z_t": 0.3,
+   "L2_bestFeasible": 0.027778,
+   "L2_bestOpen": 0.013542,
+   "L2_bar": 0.0584,
+   "C_uav": 0.824653,
+   "C_ugv": 0.750347,
+   "indep_pred": 0.04377590459100001,
+   "kappa": 0.3654500058986572,
+   "cov_frac": 0.3529,
+   "occ_frac": 0.2941,
+   "n": 40
+  },
+  {
+   "z_t": 2.0,
+   "L2_bestFeasible": 0.050347,
+   "L2_bestOpen": 0.019097,
+   "L2_bar": 0.0829,
+   "C_uav": 0.800694,
+   "C_ugv": 0.444444,
+   "indep_pred": 0.11072564413599997,
+   "kappa": 0.5452995519433533,
+   "cov_frac": 0.2105,
+   "occ_frac": 0.1579,
+   "n": 40
+  },
+  {
+   "z_t": 5.0,
+   "L2_bestFeasible": 0.398611,
+   "L2_bestOpen": 0.0,
+   "L2_bar": 0.3447,
+   "C_uav": 0.578472,
+   "C_ugv": 0.022917,
+   "indep_pred": 0.411867842824,
+   "kappa": 0.03218712763080404,
+   "cov_frac": 0.8911,
+   "occ_frac": 0.0,
+   "n": 40
+  },
+  {
+   "z_t": 10.0,
+   "L2_bestFeasible": 1.0,
+   "L2_bestOpen": 0.0,
+   "L2_bar": 0.617,
+   "C_uav": 0.0,
+   "C_ugv": 0.0,
+   "indep_pred": 1.0,
+   "kappa": 0.0,
+   "cov_frac": 0.9107,
+   "occ_frac": 0.0,
+   "n": 40
+  },
+  {
+   "z_t": 15.0,
+   "L2_bestFeasible": 1.0,
+   "L2_bestOpen": 0.0,
+   "L2_bar": 0.7845,
+   "C_uav": 0.0,
+   "C_ugv": 0.0,
+   "indep_pred": 1.0,
+   "kappa": 0.0,
+   "cov_frac": 0.8977,
+   "occ_frac": 0.0,
+   "n": 40
+  }
+ ],
+ "A_airspace": {
+  "2.0": {
+   "h_star": 13.0,
+   "h_star_L2": 0.044907,
+   "h_star_lo": 12.0,
+   "h_star_lo_L2": 0.060648,
+   "closed": true,
+   "min_L2_over_grid": 0.014583,
+   "max_ceiling_tested": 28.0
+  },
+  "5.0": {
+   "h_star": 13.0,
+   "h_star_L2": 0.011111,
+   "h_star_lo": 12.0,
+   "h_star_lo_L2": 0.063657,
+   "closed": true,
+   "min_L2_over_grid": 0.0,
+   "max_ceiling_tested": 28.0
+  },
+  "10.0": {
+   "h_star": 22.0,
+   "h_star_L2": 0.0,
+   "h_star_lo": 20.0,
+   "h_star_lo_L2": 0.113194,
+   "closed": true,
+   "min_L2_over_grid": 0.0,
+   "max_ceiling_tested": 28.0
+  },
+  "15.0": {
+   "h_star": 26.0,
+   "h_star_L2": 0.0,
+   "h_star_lo": 24.0,
+   "h_star_lo_L2": 0.80787,
+   "closed": true,
+   "min_L2_over_grid": 0.0,
+   "max_ceiling_tested": 28.0
+  }
+ },
+ "B_invariance": {
+  "mean": -0.0029744444444444445,
+  "std": 0.00718426615924783,
+  "max_abs": 0.0431,
+  "n": 90,
+  "frac_within_1pct": 0.9
+ },
+ "C_ceiling": [
+  {
+   "z_t": "z_t=5",
+   "ceiling": 0.0,
+   "C_bar_A": 0.6553,
+   "feasible_hu_frac": 0.975
+  },
+  {
+   "z_t": "z_t=5",
+   "ceiling": 4.0,
+   "C_bar_A": 0.6438,
+   "feasible_hu_frac": 0.0775
+  },
+  {
+   "z_t": "z_t=5",
+   "ceiling": 6.0,
+   "C_bar_A": 0.6605,
+   "feasible_hu_frac": 0.2275
+  },
+  {
+   "z_t": "z_t=5",
+   "ceiling": 8.0,
+   "C_bar_A": 0.6524,
+   "feasible_hu_frac": 0.365
+  },
+  {
+   "z_t": "z_t=5",
+   "ceiling": 12.0,
+   "C_bar_A": 0.6564,
+   "feasible_hu_frac": 0.52
+  },
+  {
+   "z_t": "z_t=5",
+   "ceiling": 20.0,
+   "C_bar_A": 0.6691,
+   "feasible_hu_frac": 0.7125
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 0.0,
+   "C_bar_A": 0.383,
+   "feasible_hu_frac": 0.985
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 4.0,
+   "C_bar_A": 0.3839,
+   "feasible_hu_frac": 0.0775
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 6.0,
+   "C_bar_A": 0.3851,
+   "feasible_hu_frac": 0.23
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 8.0,
+   "C_bar_A": 0.3898,
+   "feasible_hu_frac": 0.3625
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 12.0,
+   "C_bar_A": 0.3831,
+   "feasible_hu_frac": 0.525
+  },
+  {
+   "z_t": "z_t=10",
+   "ceiling": 20.0,
+   "C_bar_A": 0.3838,
+   "feasible_hu_frac": 0.7375
+  }
+ ],
+ "D_beta": {
+  "grid": [
+   {
+    "beta": 0.5,
+    "h_u_star": 20.0,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.525,
+    "h_u_star": 19.048,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.55,
+    "h_u_star": 18.182,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.575,
+    "h_u_star": 17.391,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.6,
+    "h_u_star": 16.667,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.625,
+    "h_u_star": 16.0,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.65,
+    "h_u_star": 15.385,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.675,
+    "h_u_star": 14.815,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.7,
+    "h_u_star": 14.286,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.725,
+    "h_u_star": 13.793,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   },
+   {
+    "beta": 0.75,
+    "h_u_star": 13.333,
+    "at_cap_feasible": true,
+    "above_cap_blocked": true
+   }
+  ],
+  "n_pass": 11,
+  "interval": [
+   0.5,
+   0.75
+  ]
+ },
+ "E_harness": {
+  "n_scenes": 24,
+  "n_targets": 24,
+  "curve_a": {
+   "ours_plateau": 0.8859,
+   "naive_plateau": 0.9915,
+   "gap_abs": 0.10560000000000003,
+   "gap_rel_pct": 11.920081273281411,
+   "steps_to_95_ours": 14,
+   "steps_to_95_naive": 4
+  },
+  "curve_b": {
+   "bins": [
+    "0-2",
+    "2-5",
+    "5-10",
+    "10-15",
+    "15-18"
+   ],
+   "ours": [
+    0.0,
+    0.0,
+    0.01583774250440917,
+    0.06605637657361794,
+    0.2705942924389526
+   ],
+   "naive": [
+    0.0,
+    0.0,
+    0.01583774250440917,
+    0.008604269293924466,
+    0.0077964107090320684
+   ],
+   "strictly_monotone": true
+  },
+  "curve_c": {
+   "ceiling": [
+    0.0,
+    4.0,
+    6.0,
+    8.0,
+    12.0,
+    20.0
+   ],
+   "ours": [
+    0.01737901621085458,
+    0.32271344655937517,
+    0.16479859163473964,
+    0.10831003890433877,
+    0.026022845263888428,
+    0.014956669105817721
+   ],
+   "naive": [
+    0.010511272896145951,
+    0.007292423274447457,
+    0.005987408872607403,
+    0.013759511221208776,
+    0.008257011265353609,
+    0.007561913208576687
+   ],
+   "peak_ceiling": 4.0
+  }
+ },
+ "checks": [
+  {
+   "pass_": true,
+   "msg": "L2@bestFeasible(8m) 随 z_t 单调不减：0.0278 -> 0.0503 -> 0.3986 -> 1.0000 -> 1.0000"
+  },
+  {
+   "pass_": true,
+   "msg": "开放空域下 z_t>=5 的 L2@bestOpen 均 <=0.01（裂缝可消除 -> 是限高诱发的）"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t>=5 时 C_ugv<=0.05（UGV 对高目标基本无贡献，互补性退化）"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t>=10 时 L2 的 cov 型占比 >=0.85（几何/视锥盲区，非遮挡）"
+  },
+  {
+   "pass_": true,
+   "msg": "L2 = 1-C_B 与 envelope 独立复算一致（最大漂移 4.7e-05）"
+  },
+  {
+   "pass_": true,
+   "msg": "空域需求 h*(z_t) 随 z_t 单调不减：z=2->13m, z=5->13m, z=10->22m, z=15->26m"
+  },
+  {
+   "pass_": true,
+   "msg": "L2 全部落在 [0,1]"
+  },
+  {
+   "pass_": true,
+   "msg": "跨层不变性 max|·|=0.0431 < 0.1（可写 invariant）"
+  },
+  {
+   "pass_": true,
+   "msg": "90%以上内层差 ≤1%（实测 0.900）"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=5 可行余量在 ceiling=4 处塌缩到 0.077（U形最低点）"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=5 开放空域可行余量 0.975 > 0.9"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=5 C_bar_A 跨限高平坦（极差 0.0253<0.05）已如实标注"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=10 可行余量在 ceiling=4 处塌缩到 0.077（U形最低点）"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=10 开放空域可行余量 0.985 > 0.9"
+  },
+  {
+   "pass_": true,
+   "msg": "z_t=10 C_bar_A 跨限高平坦（极差 0.0068<0.05）已如实标注"
+  },
+  {
+   "pass_": true,
+   "msg": "β 闭式 11/11 全通过 feasibility_gate 复核"
+  },
+  {
+   "pass_": true,
+   "msg": "naive 覆盖率高于 ours（高估幻觉成立）"
+  },
+  {
+   "pass_": true,
+   "msg": "高估幅度 10.56 pct > 5 pct（具实质意义）"
+  },
+  {
+   "pass_": true,
+   "msg": "harness 末箱残余 0.2706 > 首箱 0.0000 的 4 倍（趋势放大）"
+  },
+  {
+   "pass_": true,
+   "msg": "Δ 峰在 ceiling=4（0.323），naive 全程≈0"
+  }
+ ],
+ "all_pass": true
+}

@@ -1,0 +1,23 @@
+﻿section,metric,value,unit,source,direction,note
+A-L2,L2@bestFeasible z_t=0.3,0.0278,-,envelope ceil8_medium,C1/R3,主指标：限高 8m 最优可行站位
+A-L2,L2@bestFeasible z_t=15,1.0000,-,envelope ceil8_medium,C1/R3,锁死到 1.0 = 完全盲带
+A-L2,L2@bestOpen z_t=15,0.0000,-,joint ceil8_medium,C1/R3,开放空域可消除 -> 裂缝是约束诱发
+A-L2,L2_bar z_t=15,0.7845,-,envelope ceil0_medium,C1/R3,不挑站位（可行站位极窄）
+A-L2,C_ugv z_t=5,0.0229,-,joint ceil8_medium,C1/R3,UGV 对高目标贡献归零
+A-L2,cov-frac z_t=15,0.898,-,joint ceil8_medium,C1/R3,盲区 = 两机都出视锥（几何，非遮挡）
+A-L2,h*(z_t=2.0),13 m,m,airspace sweep,C4,消除裂缝所需空域
+A-L2,h*(z_t=5.0),13 m,m,airspace sweep,C4,消除裂缝所需空域
+A-L2,h*(z_t=10.0),22 m,m,airspace sweep,C4,消除裂缝所需空域
+A-L2,h*(z_t=15.0),26 m,m,airspace sweep,C4,消除裂缝所需空域
+B-inv,cross_layer max_abs,0.0431,-,envelope 全网格,C3/R10,
+B-inv,cross_layer mean,-0.00297,-,envelope 全网格,C3/R10,
+C-ceil,feasible_frac @open z_t=10,0.9850,-,envelope medium,C4,
+C-ceil,feasible_frac @4m z_t=10,0.0775,-,envelope medium,C4,U形最低点
+D-beta,beta 通过,11/11,-,feasibility_gate,C3/R10,
+E-cmp,converged ours,0.8859,-,harness n=24,§5.2,
+E-cmp,converged naive,0.9915,-,harness n=24,§5.2,
+E-cmp,overclaim abs,10.56 pct,-,harness,§5.2,
+E-cmp,overclaim rel,+11.9%,-,harness,§5.2,
+E-cmp,steps to 95% plateau ours/naive,14/4,step,harness,§5.2,基线提前 3.5x 收敛
+E-cmp,residual 15-18m ours,0.2706,-,harness,§5.2,
+E-cmp,delta peak @ceiling,0.3227 @ 4m,-,harness,§5.2,

@@ -1,0 +1,4 @@
+scene_idx,CB_geom,CB_render,CB_geom_env,geom_L2,render_L2,diff,prop,best_h_u
+0,1.0,1.0,1.0,0.0,0.0,0.0,none,20.0
+1,1.0,1.0,1.0,0.0,0.0,0.0,none,20.0
+2,1.0,1.0,1.0,0.0,0.0,0.0,none,20.0

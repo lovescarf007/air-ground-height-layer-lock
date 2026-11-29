@@ -1,0 +1,724 @@
+{
+  "kind": "P4_contribution4_render_layer",
+  "seed_base": 20260919,
+  "scenes": 40,
+  "prop": "none",
+  "elapsed_s": 266.0,
+  "verdicts": [
+    {
+      "probe": "L3-08",
+      "D4_pass": true,
+      "D6_pitch_cannot_close": true,
+      "agg": [
+        {
+          "mode": "pitch",
+          "z_t": 10.0,
+          "param": 35.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 10.0,
+          "param": 45.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 10.0,
+          "param": 55.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 10.0,
+          "param": 65.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 10.0,
+          "param": 75.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 15.0,
+          "param": 35.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 15.0,
+          "param": 45.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 15.0,
+          "param": 55.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 15.0,
+          "param": 65.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "pitch",
+          "z_t": 15.0,
+          "param": 75.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        }
+      ],
+      "note": "向下俯角 35-75 全档 L2@bestFeasible≈1.0：pitch 符号(需上视锥)为绑定项"
+    },
+    {
+      "probe": "L3-10",
+      "D4_pass": false,
+      "dead_zone_found": true,
+      "agg": [
+        {
+          "orient": "down",
+          "offset": -5.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -5.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -3.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -3.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -2.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -2.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -1.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": -1.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 0.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.9899,
+          "L2_render_mean": 0.9951,
+          "max_abs": 0.125,
+          "D4_pass": false
+        },
+        {
+          "orient": "down",
+          "offset": 0.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.9681,
+          "L2_render_mean": 0.9729,
+          "max_abs": 0.1667,
+          "D4_pass": false
+        },
+        {
+          "orient": "down",
+          "offset": 1.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.5587,
+          "L2_render_mean": 0.5587,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 1.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.6361,
+          "L2_render_mean": 0.6361,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 2.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.5024,
+          "L2_render_mean": 0.5024,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 2.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.549,
+          "L2_render_mean": 0.549,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 3.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.4562,
+          "L2_render_mean": 0.4562,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 3.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.4938,
+          "L2_render_mean": 0.4938,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 5.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.4017,
+          "L2_render_mean": 0.4017,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "down",
+          "offset": 5.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.4076,
+          "L2_render_mean": 0.4076,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -5.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.4014,
+          "L2_render_mean": 0.4014,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -5.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.4063,
+          "L2_render_mean": 0.4063,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -3.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.4538,
+          "L2_render_mean": 0.4538,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -3.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.484,
+          "L2_render_mean": 0.484,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -2.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.4997,
+          "L2_render_mean": 0.4997,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -2.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.5347,
+          "L2_render_mean": 0.5347,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -1.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.576,
+          "L2_render_mean": 0.576,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": -1.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.6188,
+          "L2_render_mean": 0.6188,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 0.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 0.9729,
+          "L2_render_mean": 0.9896,
+          "max_abs": 0.5833,
+          "D4_pass": false
+        },
+        {
+          "orient": "up",
+          "offset": 0.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 0.9812,
+          "L2_render_mean": 0.9917,
+          "max_abs": 0.25,
+          "D4_pass": false
+        },
+        {
+          "orient": "up",
+          "offset": 1.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 1.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 2.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 2.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 3.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 3.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 5.0,
+          "z_t": 10.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        },
+        {
+          "orient": "up",
+          "offset": 5.0,
+          "z_t": 15.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true
+        }
+      ],
+      "note": "h_2≈z_t 处 down/up 双朝向同时失效=高度层重合死区；h_2>z_t(down)或<z_t(up)闭合裂缝"
+    },
+    {
+      "probe": "L3-04",
+      "D4_pass": true,
+      "L2_invariant_across_clearance": true,
+      "feas_frac_monotonic_down": true,
+      "agg": [
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.2,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3187,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.3,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3166,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.4,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.5,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.6,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3146,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.7,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3021,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.8,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 0.9,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.2958,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 1.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.2916,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 1.1,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.275,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 10.0,
+          "param": 1.2,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.2687,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.2,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.3,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.4,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.5,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.6,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.7,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3125,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.8,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3104,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 0.9,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3041,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 1.0,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3021,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 1.1,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.2854,
+          "n": 40
+        },
+        {
+          "mode": "clearance",
+          "z_t": 15.0,
+          "param": 1.2,
+          "L2_geom_mean": 1.0,
+          "L2_render_mean": 1.0,
+          "max_abs_render_minus_geom": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.2812,
+          "n": 40
+        }
+      ],
+      "note": "clearance 升→拒绝率单调升，但 L2@bestFeasible 不变=active but non-binding"
+    }
+  ],
+  "baseline_notes": [
+    "L3-08 pitch=35 z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=35 z=15 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=45 z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=45 z=15 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=55 z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=55 z=15 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=65 z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=65 z=15 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=75 z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-08 pitch=75 z=15 geom=1.0000 base=1.0000 MATCH",
+    "L3-04(c=0.6) z=10 geom=1.0000 base=1.0000 MATCH",
+    "L3-04(c=0.6) z=15 geom=1.0000 base=1.0000 MATCH"
+  ]
+}

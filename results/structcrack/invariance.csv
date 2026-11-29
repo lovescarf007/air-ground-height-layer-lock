@@ -1,0 +1,6 @@
+metric,value
+mean_L1-L25,-0.00297
+std,0.00718
+max_abs,0.04310
+n,90
+frac_within_1pct,0.900

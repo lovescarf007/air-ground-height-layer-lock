@@ -1,0 +1,437 @@
+{
+  "_doc": "稿① L3 章节四张表的来源登记（Table 3/6/7/12）",
+  "generator": "gen_l3_tables.py",
+  "tolerance": 5e-05,
+  "sources": {
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p5\\l3_11_clearance_delta.json": "93b354cb994a54b021fa08ef822c5c9f916521024903cc873ac553ff61dca3e1",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p5\\l3_05_height_diverse.json": "7d969185070ff05a05a2da7bb23aa81d64d0b5ecb12543b0487244d20c44fcd6",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p5\\l3_05_06_blindband.json": "68208f9a0a78fbfb76a021c51a6a469129cf12bbdaa0a5f6d8467204d3204b54",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\design_table_r3.json": "2888d44110743bd1a610d7ca441f022f2b898108d069ad4ffab19ef82df0298a",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\design_table_r3_render.json": "60428917372f580891fb2fd4dffc1bafe99b341286792f433f08c7c3656e20ee",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_delta_full\\l3_delta_summary.json": "668cb13245f7a86eba2088a0ed21cb08ea44c22784ab5d8b87b0e55dcb694248",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p4\\l3_p4_h2.json": "4c1085fd9c06d3d279c98854e92bfd70e760ab127e250a83710270e9c3c4dc50",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p4\\l3_p4_clearance.json": "c2967db86caa5cb9f0c6cbe8ea04bac36c28d6954e6e0b9f6aa9994481eabd36",
+    "D:\\AirGround\\02_仿真工程\\round6_L3与结构裂缝\\03_structcrack\\..\\02_evidence\\l3_p4\\l3_p4_pitch.json": "93e9ad7af05a0cbb1f849e1213aece8474d63a52bd9de2cb0a7d2fa339aea0df"
+  },
+  "outputs": [
+    "tab_x1_delta_full_grid.csv",
+    "tab_x1_detail_full_grid.csv",
+    "tab_x2_h2_scan.csv",
+    "tab_x3_second_view_gain.csv",
+    "tab_l3_11_clearance_delta.csv",
+    "tab_l3_05_height_divided.csv",
+    "tab_l3_06_blindband_grid.csv",
+    "tab_l3_12_lookup_calib.csv",
+    "tab_x1_delta_full_grid.tex",
+    "tab_x1_detail_full_grid.tex",
+    "tab_x2_h2_scan.tex",
+    "tab_x3_second_view_gain.tex",
+    "tab_l3_11_clearance_delta.tex",
+    "tab_l3_05_height_divided.tex",
+    "tab_l3_06_blindband_grid.tex",
+    "tab_l3_12_lookup_calib.tex"
+  ],
+  "checks": [
+    {
+      "name": "X1 全格由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=5.00e-07"
+    },
+    {
+      "name": "X1 自验 3600/3600",
+      "pass": true,
+      "detail": "self_check ok/n"
+    },
+    {
+      "name": "X1·md Δgeom",
+      "pass": true,
+      "detail": "got=0.419892 md=0.4199"
+    },
+    {
+      "name": "X1·md Δrender",
+      "pass": true,
+      "detail": "got=0.419302 md=0.4193"
+    },
+    {
+      "name": "X1·md 平均 gap",
+      "pass": true,
+      "detail": "got=0.004356 md=0.0044"
+    },
+    {
+      "name": "X1·md 最大 gap",
+      "pass": true,
+      "detail": "got=0.056944 md=0.0569"
+    },
+    {
+      "name": "X1·md 饱和格数",
+      "pass": true,
+      "detail": "got=21 md=21"
+    },
+    {
+      "name": "X1·md gap>0.01 格数",
+      "pass": true,
+      "detail": "got=13 md=13"
+    },
+    {
+      "name": "X1·md CI 不含 0 格数",
+      "pass": true,
+      "detail": "got=64 md=64"
+    },
+    {
+      "name": "X1 最大 gap 所在格",
+      "pass": true,
+      "detail": "got=c6_dense_z2"
+    },
+    {
+      "name": "X1·Δ̄geom 均值",
+      "pass": true,
+      "detail": "got=0.203585 md=0.2036"
+    },
+    {
+      "name": "X1·Δ̄render 均值",
+      "pass": true,
+      "detail": "got=0.203892 md=0.2039"
+    },
+    {
+      "name": "X1·Δ̄geom 负值格数",
+      "pass": true,
+      "detail": "got=15 md=15"
+    },
+    {
+      "name": "X1·|Δ−Δ̄|>0.01 格数",
+      "pass": true,
+      "detail": "got=71 md=71"
+    },
+    {
+      "name": "X1·Δ 与 Δ̄ 逐格从不相等（不可互换）",
+      "pass": true,
+      "detail": "相等格数=0（Δ−Δ̄ 最大 0.7856）"
+    },
+    {
+      "name": "X1·Δ̄ 取值域合法 [-1,1]",
+      "pass": true,
+      "detail": "[-0.0250, 0.6518]"
+    },
+    {
+      "name": "X1·Δ̄ 两谓词跨层一致（格均值）",
+      "pass": true,
+      "detail": "max |Δ̄r−Δ̄g|=0.0337"
+    },
+    {
+      "name": "X1·Δ̄ 与 envelope 侧逐格一致",
+      "pass": true,
+      "detail": "n=90 max dev=0.00e+00"
+    },
+    {
+      "name": "X1·Δ̄ 负值仅出现在 c_ceil=0",
+      "pass": true,
+      "detail": "负值 ceiling 集=[0.0]"
+    },
+    {
+      "name": "X1·L3-03 显著集 rows↔summary 一致",
+      "pass": true,
+      "detail": "rows=40 summary=40"
+    },
+    {
+      "name": "X1·L3-03 符号检验显著格数",
+      "pass": true,
+      "detail": "got=40 md=40"
+    },
+    {
+      "name": "X1·L3-03 geom=render 同集",
+      "pass": true,
+      "detail": "geom=40 render=40 差集=∅"
+    },
+    {
+      "name": "X1·L3-03 符号检验 ⊂ CI",
+      "pass": true,
+      "detail": "|sig\\CI|=0 |CI\\sig|=24"
+    },
+    {
+      "name": "X1·L3-03 Δgeom 非负（Prop. bias 适用范围）",
+      "pass": true,
+      "detail": "负值格数=0"
+    },
+    {
+      "name": "X4·附录 CSV = X1 CSV 逐字节（无第二计算路径）",
+      "pass": true,
+      "detail": "x1=56523722690c app=56523722690c"
+    },
+    {
+      "name": "X4·网格完整（18 组 × 5 个 $z_t$ = 90）",
+      "pass": true,
+      "detail": "组数=18 z_t档=5 行数=90"
+    },
+    {
+      "name": "X4·flag saturated",
+      "pass": true,
+      "detail": "got=21 md=21"
+    },
+    {
+      "name": "X4·flag ci_excludes_zero",
+      "pass": true,
+      "detail": "got=64 md=64"
+    },
+    {
+      "name": "X4·flag gap>0.01",
+      "pass": true,
+      "detail": "got=13 md=13"
+    },
+    {
+      "name": "X4·flag sign test p<0.05",
+      "pass": true,
+      "detail": "got=40 md=40"
+    },
+    {
+      "name": "X4·分歧格全部落在 $z_t\\le2$ m",
+      "pass": true,
+      "detail": "n=13 max z_t=2"
+    },
+    {
+      "name": "X4·Δ 与 Δ̄ 逐行从不相等（90/90）",
+      "pass": true,
+      "detail": "相等行数=0"
+    },
+    {
+      "name": "X4·Δ 逐组单调**不成立**（7/18 组违例；仅聚合均值可主张单调）",
+      "pass": true,
+      "detail": "违例组=c0/medium, c8/dense, c12/medium, c12/sparse, c20/dense, c20/medium, c20/sparse"
+    },
+    {
+      "name": "X4·Δ 面板级单调（单 ceiling 跨 density）3/6",
+      "pass": true,
+      "detail": "非单调面板=c0, c12, c20"
+    },
+    {
+      "name": "X4·Δ 聚合均值随 $z_t$ 单调",
+      "pass": true,
+      "detail": "0.0775 0.1178 0.4041 0.6792 0.8208"
+    },
+    {
+      "name": "X2 L2 / max_abs 由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=5.00e-05"
+    },
+    {
+      "name": "X2·md down geom",
+      "pass": true,
+      "detail": "got=0.989931 md=0.9900"
+    },
+    {
+      "name": "X2·md down rend",
+      "pass": true,
+      "detail": "got=0.995139 md=0.9950"
+    },
+    {
+      "name": "X2·md up geom",
+      "pass": true,
+      "detail": "got=0.972917 md=0.9730"
+    },
+    {
+      "name": "X2·md up rend",
+      "pass": true,
+      "detail": "got=0.989583 md=0.9900"
+    },
+    {
+      "name": "X2 D6·两侧只在各自半空间有效",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "X3 UAV2 独有贡献由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=4.16e-05"
+    },
+    {
+      "name": "X3·md z_t=10",
+      "pass": true,
+      "detail": "got=0.226736 md=0.2267"
+    },
+    {
+      "name": "X3·md z_t=15",
+      "pass": true,
+      "detail": "got=0.401042 md=0.4010"
+    },
+    {
+      "name": "X3 D5·计入格全部通过",
+      "pass": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "X3 caveat·上视低于同高镜像",
+      "pass": true,
+      "detail": "['0.0576<0.1292', '0.0146<0.0410']"
+    },
+    {
+      "name": "T3 Δ 均值由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=2.91e-05"
+    },
+    {
+      "name": "T3 可行率由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=4.87e-05"
+    },
+    {
+      "name": "T3 D3·L2 跨 clearance 不变",
+      "pass": true,
+      "detail": "recomputed=True recorded=True"
+    },
+    {
+      "name": "T3 D3·可行率单调下降",
+      "pass": true,
+      "detail": "recomputed=True recorded=True"
+    },
+    {
+      "name": "T6 uav2_unique / blind 由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=4.72e-05"
+    },
+    {
+      "name": "T7 blind 由 rows 重算一致",
+      "pass": true,
+      "detail": "max dev=4.72e-05"
+    },
+    {
+      "name": "T12 三列轴 z_t 对齐",
+      "pass": true,
+      "detail": "parse=[0.3, 2.0, 5.0, 10.0, 15.0] geom=[0.3, 2.0, 5.0, 10.0, 15.0] render=[0.3, 2.0, 5.0, 10.0, 15.0]"
+    },
+    {
+      "name": "T12 max_abs(render vs geom) 复算相符",
+      "pass": true,
+      "detail": "recomputed=0.0268 recorded=0.0268"
+    },
+    {
+      "name": "P4·L3-04 L2@bestFeasible=1.0 (z=10)",
+      "pass": true,
+      "detail": "n_clearance=11 L2_render_all_1.0=True"
+    },
+    {
+      "name": "P4·L3-04 feas 端点 0.3187->0.2687 (z=10)",
+      "pass": true,
+      "detail": "recomputed=0.3187->0.2687"
+    },
+    {
+      "name": "P4·L3-04 feas 随 clearance 单调降 (z=10)",
+      "pass": true,
+      "detail": "0.3187->0.2687"
+    },
+    {
+      "name": "P4·L3-04 L2@bestFeasible=1.0 (z=15)",
+      "pass": true,
+      "detail": "n_clearance=11 L2_render_all_1.0=True"
+    },
+    {
+      "name": "P4·L3-04 feas 端点 0.3208->0.2812 (z=15)",
+      "pass": true,
+      "detail": "recomputed=0.3208->0.2812"
+    },
+    {
+      "name": "P4·L3-04 feas 随 clearance 单调降 (z=15)",
+      "pass": true,
+      "detail": "0.3208->0.2812"
+    },
+    {
+      "name": "P4·L3-08 pitch 全档 L2=1.0 (z=10)",
+      "pass": true,
+      "detail": "n_pitch=5 range=35-75"
+    },
+    {
+      "name": "P4·L3-08 pitch 全档 L2=1.0 (z=15)",
+      "pass": true,
+      "detail": "n_pitch=5 range=35-75"
+    }
+  ],
+  "md_fixtures": {
+    "X1_delta_geom_mean": 0.4199,
+    "X1_delta_render_mean": 0.4193,
+    "X1_gap_mean": 0.0044,
+    "X1_gap_max": 0.0569,
+    "X1_saturated": 21,
+    "X1_gap_gt_0p01": 13,
+    "X1_ci_excl_zero": 64,
+    "X1_sign_sig": 40,
+    "X1_bar_delta_geom_mean": 0.2036,
+    "X1_bar_delta_render_mean": 0.2039,
+    "X1_bar_delta_neg": 15,
+    "X1_delta_vs_bar_gt_0p01": 71,
+    "X2_down_geom_z10": 0.99,
+    "X2_down_render_z10": 0.995,
+    "X2_up_geom_z10": 0.973,
+    "X2_up_render_z10": 0.99,
+    "X3_uav2_unique_z10": 0.2267,
+    "X3_uav2_unique_z15": 0.401
+  },
+  "extra": {
+    "x1_cell_csv_joint_sha256": "ea3b50ef433ba21be0d380f197d829a59d3d983916e7b02383faf002156fbd2a",
+    "x1_scene_rows_read": 3600,
+    "x1_bar_delta": {
+      "mean_geom": 0.203585,
+      "mean_render": 0.203892,
+      "n_negative_geom": 15,
+      "span_geom_max": 0.65184,
+      "span_geom_min": -0.024985,
+      "cells_equal_to_delta": 0,
+      "max_abs_delta_minus_bar": 0.785625,
+      "max_abs_bar_cross_predicate": 0.033681,
+      "env_side_max_dev": 0.0
+    },
+    "x1_detail": {
+      "rows": 90,
+      "groups": 18,
+      "z_t_levels": [
+        0.3,
+        2.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "csv_identical_to_x1": true,
+      "flags": {
+        "saturated": 21,
+        "ci_excludes_zero": 64,
+        "gap_gt_0p01": 13,
+        "sign_sig": 40
+      },
+      "monotone_groups": 11,
+      "non_monotone_groups": 7,
+      "non_monotone_group_tags": [
+        "c0/medium",
+        "c8/dense",
+        "c12/medium",
+        "c12/sparse",
+        "c20/dense",
+        "c20/medium",
+        "c20/sparse"
+      ],
+      "monotone_panels": "3/6",
+      "panel_non_monotone": [
+        "c0",
+        "c12",
+        "c20"
+      ],
+      "delta_mean_over_zt": [
+        0.077546,
+        0.117766,
+        0.404147,
+        0.679205,
+        0.820795
+      ],
+      "delta_bar_mean_over_zt": [
+        0.073761,
+        0.127923,
+        0.348053,
+        0.288671,
+        0.179518
+      ],
+      "note": "聚合层面的 z_t 单调是本稿的主张口径；逐组层面 7/18 组违例，不得过度声明"
+    }
+  },
+  "red_lines": [
+    "红线6: 主表数字全部由 rows 级原始证据重算导出, 未手打",
+    "口径红线: L3-12 解析列(独立近似) 与 渲染层复核列(联合) 分列隔离, 不混排",
+    "双口径同报: 凡渲染侧数值必并列几何侧",
+    "★P0 口径红线: Δ(Eq.eq:delta, 极值) 与 Δ̄(Eq.eq:bardelta, 非极值) 分列共存、绝不可互换; 非负性仅适用于 Δ, 不得外推到 Δ̄(实测 15 格为负)"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "L3-15-a": {
+    "n_scenes": 40,
+    "geom_L2": 0.398611,
+    "render_L2": 0.4,
+    "mean_diff": 0.001389,
+    "max_abs_diff": 0.055556,
+    "D4_pass": true,
+    "platform_pairs": 40,
+    "agreement": 0.999306,
+    "geom_vis_render_invis": 2,
+    "geom_invis_render_vis": 0
+  },
+  "L3-15-b": {
+    "n_scenes": 40,
+    "geom_L2": 0.046181,
+    "render_L2": 0.046181,
+    "mean_diff": 0.0,
+    "max_abs_diff": 0.0,
+    "D4_pass": true,
+    "platform_pairs": 40,
+    "agreement": 1.0,
+    "geom_vis_render_invis": 0,
+    "geom_invis_render_vis": 0
+  },
+  "L3-15-c": {
+    "n_scenes": 40,
+    "geom_L2": 0.885069,
+    "render_L2": 0.885069,
+    "mean_diff": 0.0,
+    "max_abs_diff": 0.0,
+    "D4_pass": true,
+    "platform_pairs": 40,
+    "agreement": 1.0,
+    "geom_vis_render_invis": 0,
+    "geom_invis_render_vis": 0
+  }
+}

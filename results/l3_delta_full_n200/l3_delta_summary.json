@@ -1,0 +1,4716 @@
+{
+  "kind": "R3+R10_L3_delta_crack",
+  "quantity": "Delta = C_A_best - C_B_best ; Delta_bar = C_bar_A - C_bar_B",
+  "boundary": "distinct from 论文甲 diff = L2_render - L2_geom (see 四线分界声明 v2.1 §2.5.1)",
+  "env": "02_evidence\\multiscene_envelope.json",
+  "seed_base": 20260919,
+  "uav_hs": [
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    12.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0
+  ],
+  "z_list": [
+    0.3,
+    2.0,
+    5.0,
+    10.0,
+    15.0
+  ],
+  "min_px": 1,
+  "prop_inflate": "none",
+  "self_check_global": {
+    "n": 3600,
+    "ok": 3600,
+    "passed": true,
+    "n_cells_failed": 0
+  },
+  "cells": [
+    {
+      "tag": "c0_sparse_z0.3",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.001587,
+        "std": 0.007421,
+        "ci_lo": -0.002689,
+        "ci_hi": -0.000669,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.00166,
+        "std": 0.007859,
+        "ci_lo": -0.002817,
+        "ci_hi": -0.000701,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c0_sparse_z2",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.0023,
+        "std": 0.010095,
+        "ci_lo": -0.003796,
+        "ci_hi": -0.001006,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.002434,
+        "std": 0.010445,
+        "ci_lo": -0.003989,
+        "ci_hi": -0.001084,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_sparse_z2.csv"
+    },
+    {
+      "tag": "c0_sparse_z5",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.007465,
+        "std": 0.021965,
+        "ci_lo": -0.010678,
+        "ci_hi": -0.004684,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.007465,
+        "std": 0.021965,
+        "ci_lo": -0.010678,
+        "ci_hi": -0.004684,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_sparse_z5.csv"
+    },
+    {
+      "tag": "c0_sparse_z10",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.003409,
+        "std": 0.011606,
+        "ci_lo": -0.005136,
+        "ci_hi": -0.001889,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.003409,
+        "std": 0.011606,
+        "ci_lo": -0.005136,
+        "ci_hi": -0.001889,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_sparse_z10.csv"
+    },
+    {
+      "tag": "c0_sparse_z15",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.002417,
+        "std": 0.007288,
+        "ci_lo": -0.003444,
+        "ci_hi": -0.001461,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.00241,
+        "std": 0.007265,
+        "ci_lo": -0.003434,
+        "ci_hi": -0.001456,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_sparse_z15.csv"
+    },
+    {
+      "tag": "c0_medium_z0.3",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.000208,
+        "std": 0.002946,
+        "ci_lo": 0.0,
+        "ci_hi": 0.000625,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 1,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.004132,
+        "std": 0.01172,
+        "ci_lo": -0.005772,
+        "ci_hi": -0.002579,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.004444,
+        "std": 0.011972,
+        "ci_lo": -0.006113,
+        "ci_hi": -0.002866,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000208,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_medium_z0.3.csv"
+    },
+    {
+      "tag": "c0_medium_z2",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.00125,
+        "std": 0.017678,
+        "ci_lo": 0.0,
+        "ci_hi": 0.00375,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 1,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.007624,
+        "std": 0.018182,
+        "ci_lo": -0.010182,
+        "ci_hi": -0.00524,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.007964,
+        "std": 0.018329,
+        "ci_lo": -0.010565,
+        "ci_hi": -0.005553,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.00125,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_medium_z2.csv"
+    },
+    {
+      "tag": "c0_medium_z5",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.01823,
+        "std": 0.031706,
+        "ci_lo": -0.02259,
+        "ci_hi": -0.014043,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.018346,
+        "std": 0.031783,
+        "ci_lo": -0.022712,
+        "ci_hi": -0.014141,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_medium_z5.csv"
+    },
+    {
+      "tag": "c0_medium_z10",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.009618,
+        "std": 0.017932,
+        "ci_lo": -0.012091,
+        "ci_hi": -0.007278,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.009618,
+        "std": 0.017932,
+        "ci_lo": -0.012091,
+        "ci_hi": -0.007278,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_medium_z10.csv"
+    },
+    {
+      "tag": "c0_medium_z15",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.004726,
+        "std": 0.009672,
+        "ci_lo": -0.006106,
+        "ci_hi": -0.003458,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.004698,
+        "std": 0.009617,
+        "ci_lo": -0.006076,
+        "ci_hi": -0.003441,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_medium_z15.csv"
+    },
+    {
+      "tag": "c0_dense_z0.3",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.000486,
+        "std": 0.004899,
+        "ci_lo": 0.0,
+        "ci_hi": 0.00125,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 2,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.005838,
+        "std": 0.013841,
+        "ci_lo": -0.007776,
+        "ci_hi": -0.004028,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.005707,
+        "std": 0.01327,
+        "ci_lo": -0.00756,
+        "ci_hi": -0.003996,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000486,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_dense_z0.3.csv"
+    },
+    {
+      "tag": "c0_dense_z2",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.012506,
+        "std": 0.022292,
+        "ci_lo": -0.015603,
+        "ci_hi": -0.009486,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.013014,
+        "std": 0.023124,
+        "ci_lo": -0.016228,
+        "ci_hi": -0.009861,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_dense_z2.csv"
+    },
+    {
+      "tag": "c0_dense_z5",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.028503,
+        "std": 0.035161,
+        "ci_lo": -0.033362,
+        "ci_hi": -0.023579,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.028495,
+        "std": 0.035156,
+        "ci_lo": -0.033361,
+        "ci_hi": -0.023583,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_dense_z5.csv"
+    },
+    {
+      "tag": "c0_dense_z10",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.015372,
+        "std": 0.020409,
+        "ci_lo": -0.01835,
+        "ci_hi": -0.012706,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.015372,
+        "std": 0.020409,
+        "ci_lo": -0.01835,
+        "ci_hi": -0.012706,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_dense_z10.csv"
+    },
+    {
+      "tag": "c0_dense_z15",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": -0.008754,
+        "std": 0.011752,
+        "ci_lo": -0.010392,
+        "ci_hi": -0.007129,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": -0.008738,
+        "std": 0.011728,
+        "ci_lo": -0.01038,
+        "ci_hi": -0.007111,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c0_dense_z15.csv"
+    },
+    {
+      "tag": "c4_sparse_z0.3",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.216042,
+        "std": 0.299547,
+        "ci_lo": 0.17451,
+        "ci_hi": 0.258333,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 99,
+        "p_one_sided": 0.5839648127811197
+      },
+      "delta_render": {
+        "mean": 0.215417,
+        "std": 0.299975,
+        "ci_lo": 0.174097,
+        "ci_hi": 0.257646,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 99,
+        "p_one_sided": 0.5839648127811197
+      },
+      "delta_bar_geom": {
+        "mean": 0.187521,
+        "std": 0.287792,
+        "ci_lo": 0.147972,
+        "ci_hi": 0.228538,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.188083,
+        "std": 0.287476,
+        "ci_lo": 0.148513,
+        "ci_hi": 0.228856,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.002708,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c4_sparse_z2",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.427986,
+        "std": 0.310684,
+        "ci_lo": 0.385413,
+        "ci_hi": 0.471392,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 156,
+        "p_one_sided": 3.4189556871583675e-16
+      },
+      "delta_render": {
+        "mean": 0.427153,
+        "std": 0.309967,
+        "ci_lo": 0.384576,
+        "ci_hi": 0.470486,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 156,
+        "p_one_sided": 3.4189556871583675e-16
+      },
+      "delta_bar_geom": {
+        "mean": 0.363639,
+        "std": 0.282034,
+        "ci_lo": 0.325603,
+        "ci_hi": 0.402855,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.363806,
+        "std": 0.282518,
+        "ci_lo": 0.325824,
+        "ci_hi": 0.40275,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.006667,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_sparse_z2.csv"
+    },
+    {
+      "tag": "c4_sparse_z5",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.982847,
+        "std": 0.071731,
+        "ci_lo": 0.971944,
+        "ci_hi": 0.991944,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.982847,
+        "std": 0.071731,
+        "ci_lo": 0.971944,
+        "ci_hi": 0.991944,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.639514,
+        "std": 0.084847,
+        "ci_lo": 0.626894,
+        "ci_hi": 0.650647,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.639486,
+        "std": 0.084912,
+        "ci_lo": 0.62688,
+        "ci_hi": 0.650646,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_sparse_z5.csv"
+    },
+    {
+      "tag": "c4_sparse_z10",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.382167,
+        "std": 0.026431,
+        "ci_lo": 0.378347,
+        "ci_hi": 0.385611,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.382167,
+        "std": 0.026431,
+        "ci_lo": 0.378347,
+        "ci_hi": 0.385611,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_sparse_z10.csv"
+    },
+    {
+      "tag": "c4_sparse_z15",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.219847,
+        "std": 0.017739,
+        "ci_lo": 0.217423,
+        "ci_hi": 0.222299,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.219451,
+        "std": 0.017643,
+        "ci_lo": 0.217062,
+        "ci_hi": 0.221882,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_sparse_z15.csv"
+    },
+    {
+      "tag": "c4_medium_z0.3",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.380694,
+        "std": 0.408726,
+        "ci_lo": 0.326455,
+        "ci_hi": 0.439236,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 124,
+        "p_one_sided": 0.00042253497234596337
+      },
+      "delta_render": {
+        "mean": 0.379306,
+        "std": 0.414618,
+        "ci_lo": 0.324722,
+        "ci_hi": 0.43758,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 120,
+        "p_one_sided": 0.0028425779983751527
+      },
+      "delta_bar_geom": {
+        "mean": 0.338847,
+        "std": 0.39429,
+        "ci_lo": 0.285699,
+        "ci_hi": 0.394866,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.343111,
+        "std": 0.399338,
+        "ci_lo": 0.290908,
+        "ci_hi": 0.399779,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.025139,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_medium_z0.3.csv"
+    },
+    {
+      "tag": "c4_medium_z2",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.553958,
+        "std": 0.337866,
+        "ci_lo": 0.506797,
+        "ci_hi": 0.600561,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 172,
+        "p_one_sided": 8.983927230580284e-27
+      },
+      "delta_render": {
+        "mean": 0.568125,
+        "std": 0.338667,
+        "ci_lo": 0.521458,
+        "ci_hi": 0.614931,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 173,
+        "p_one_sided": 1.4426981635694534e-27
+      },
+      "delta_bar_geom": {
+        "mean": 0.472465,
+        "std": 0.310765,
+        "ci_lo": 0.429825,
+        "ci_hi": 0.515926,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.491132,
+        "std": 0.315653,
+        "ci_lo": 0.448062,
+        "ci_hi": 0.535293,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.027917,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_medium_z2.csv"
+    },
+    {
+      "tag": "c4_medium_z5",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.973819,
+        "std": 0.092916,
+        "ci_lo": 0.960069,
+        "ci_hi": 0.985905,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.973819,
+        "std": 0.092916,
+        "ci_lo": 0.960069,
+        "ci_hi": 0.985905,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.621965,
+        "std": 0.10218,
+        "ci_lo": 0.607111,
+        "ci_hi": 0.635702,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.62209,
+        "std": 0.102235,
+        "ci_lo": 0.607283,
+        "ci_hi": 0.63591,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_medium_z5.csv"
+    },
+    {
+      "tag": "c4_medium_z10",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.383708,
+        "std": 0.023703,
+        "ci_lo": 0.380291,
+        "ci_hi": 0.386833,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.383687,
+        "std": 0.023764,
+        "ci_lo": 0.380257,
+        "ci_hi": 0.38682,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_medium_z10.csv"
+    },
+    {
+      "tag": "c4_medium_z15",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.218465,
+        "std": 0.016681,
+        "ci_lo": 0.216257,
+        "ci_hi": 0.220695,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.218042,
+        "std": 0.016351,
+        "ci_lo": 0.215875,
+        "ci_hi": 0.22025,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_medium_z15.csv"
+    },
+    {
+      "tag": "c4_dense_z0.3",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.425694,
+        "std": 0.417119,
+        "ci_lo": 0.369375,
+        "ci_hi": 0.482306,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 127,
+        "p_one_sided": 8.209262515820134e-05
+      },
+      "delta_render": {
+        "mean": 0.434514,
+        "std": 0.428965,
+        "ci_lo": 0.376938,
+        "ci_hi": 0.493474,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 127,
+        "p_one_sided": 8.209262515820134e-05
+      },
+      "delta_bar_geom": {
+        "mean": 0.373986,
+        "std": 0.39889,
+        "ci_lo": 0.32193,
+        "ci_hi": 0.428463,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.387028,
+        "std": 0.4073,
+        "ci_lo": 0.333784,
+        "ci_hi": 0.443,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.023264,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_dense_z0.3.csv"
+    },
+    {
+      "tag": "c4_dense_z2",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.56875,
+        "std": 0.377649,
+        "ci_lo": 0.517151,
+        "ci_hi": 0.619934,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 160,
+        "p_one_sided": 1.6920079887576446e-18
+      },
+      "delta_render": {
+        "mean": 0.585556,
+        "std": 0.384455,
+        "ci_lo": 0.53375,
+        "ci_hi": 0.637571,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 160,
+        "p_one_sided": 1.6920079887576446e-18
+      },
+      "delta_bar_geom": {
+        "mean": 0.492986,
+        "std": 0.346316,
+        "ci_lo": 0.445097,
+        "ci_hi": 0.539823,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.513722,
+        "std": 0.355888,
+        "ci_lo": 0.465623,
+        "ci_hi": 0.561854,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.04125,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_dense_z2.csv"
+    },
+    {
+      "tag": "c4_dense_z5",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.990486,
+        "std": 0.062604,
+        "ci_lo": 0.980694,
+        "ci_hi": 0.997778,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.991042,
+        "std": 0.057593,
+        "ci_lo": 0.981875,
+        "ci_hi": 0.997778,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.645771,
+        "std": 0.077052,
+        "ci_lo": 0.634569,
+        "ci_hi": 0.655578,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.646549,
+        "std": 0.074887,
+        "ci_lo": 0.635562,
+        "ci_hi": 0.65607,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.001111,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_dense_z5.csv"
+    },
+    {
+      "tag": "c4_dense_z10",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.383194,
+        "std": 0.023908,
+        "ci_lo": 0.379924,
+        "ci_hi": 0.386445,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.383194,
+        "std": 0.023908,
+        "ci_lo": 0.379924,
+        "ci_hi": 0.386445,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_dense_z10.csv"
+    },
+    {
+      "tag": "c4_dense_z15",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.21716,
+        "std": 0.016982,
+        "ci_lo": 0.214875,
+        "ci_hi": 0.219521,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.21684,
+        "std": 0.016711,
+        "ci_lo": 0.214611,
+        "ci_hi": 0.219119,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c4_dense_z15.csv"
+    },
+    {
+      "tag": "c6_sparse_z0.3",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.058542,
+        "std": 0.12477,
+        "ci_lo": 0.042288,
+        "ci_hi": 0.076043,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 51,
+        "p_one_sided": 0.9999999999995803
+      },
+      "delta_render": {
+        "mean": 0.057847,
+        "std": 0.124971,
+        "ci_lo": 0.041526,
+        "ci_hi": 0.075347,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 47,
+        "p_one_sided": 0.9999999999999959
+      },
+      "delta_bar_geom": {
+        "mean": 0.069139,
+        "std": 0.104461,
+        "ci_lo": 0.055643,
+        "ci_hi": 0.083392,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.070687,
+        "std": 0.106156,
+        "ci_lo": 0.056981,
+        "ci_hi": 0.08527,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.004444,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c6_sparse_z2",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.123194,
+        "std": 0.187197,
+        "ci_lo": 0.098677,
+        "ci_hi": 0.150071,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 81,
+        "p_one_sided": 0.9971574220016248
+      },
+      "delta_render": {
+        "mean": 0.124236,
+        "std": 0.186844,
+        "ci_lo": 0.099924,
+        "ci_hi": 0.151391,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 81,
+        "p_one_sided": 0.9971574220016248
+      },
+      "delta_bar_geom": {
+        "mean": 0.168218,
+        "std": 0.138913,
+        "ci_lo": 0.149325,
+        "ci_hi": 0.187887,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.169366,
+        "std": 0.138235,
+        "ci_lo": 0.150616,
+        "ci_hi": 0.188949,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.005764,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_sparse_z2.csv"
+    },
+    {
+      "tag": "c6_sparse_z5",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.955,
+        "std": 0.114947,
+        "ci_lo": 0.938332,
+        "ci_hi": 0.970069,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.954861,
+        "std": 0.115682,
+        "ci_lo": 0.938194,
+        "ci_hi": 0.969931,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.62256,
+        "std": 0.103505,
+        "ci_lo": 0.607868,
+        "ci_hi": 0.635833,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.622546,
+        "std": 0.103657,
+        "ci_lo": 0.607841,
+        "ci_hi": 0.635843,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000694,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_sparse_z5.csv"
+    },
+    {
+      "tag": "c6_sparse_z10",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.383,
+        "std": 0.023115,
+        "ci_lo": 0.379867,
+        "ci_hi": 0.386021,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.383,
+        "std": 0.023115,
+        "ci_lo": 0.379867,
+        "ci_hi": 0.386021,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_sparse_z10.csv"
+    },
+    {
+      "tag": "c6_sparse_z15",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.219639,
+        "std": 0.017153,
+        "ci_lo": 0.217319,
+        "ci_hi": 0.222021,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.219215,
+        "std": 0.016908,
+        "ci_lo": 0.216882,
+        "ci_hi": 0.221535,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_sparse_z15.csv"
+    },
+    {
+      "tag": "c6_medium_z0.3",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.060069,
+        "std": 0.125506,
+        "ci_lo": 0.043609,
+        "ci_hi": 0.078266,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 61,
+        "p_one_sided": 0.9999999924646922
+      },
+      "delta_render": {
+        "mean": 0.054444,
+        "std": 0.118747,
+        "ci_lo": 0.038747,
+        "ci_hi": 0.071389,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 52,
+        "p_one_sided": 0.9999999999987497
+      },
+      "delta_bar_geom": {
+        "mean": 0.068491,
+        "std": 0.103371,
+        "ci_lo": 0.054637,
+        "ci_hi": 0.082665,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.066079,
+        "std": 0.098443,
+        "ci_lo": 0.052851,
+        "ci_hi": 0.079568,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.009375,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_medium_z0.3.csv"
+    },
+    {
+      "tag": "c6_medium_z2",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.123542,
+        "std": 0.191665,
+        "ci_lo": 0.098262,
+        "ci_hi": 0.149795,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 83,
+        "p_one_sided": 0.9934348220297342
+      },
+      "delta_render": {
+        "mean": 0.12625,
+        "std": 0.192209,
+        "ci_lo": 0.101175,
+        "ci_hi": 0.152642,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 78,
+        "p_one_sided": 0.9992991547106022
+      },
+      "delta_bar_geom": {
+        "mean": 0.158778,
+        "std": 0.137937,
+        "ci_lo": 0.139652,
+        "ci_hi": 0.177732,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.163593,
+        "std": 0.138633,
+        "ci_lo": 0.144812,
+        "ci_hi": 0.182683,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.021597,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_medium_z2.csv"
+    },
+    {
+      "tag": "c6_medium_z5",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.958264,
+        "std": 0.104544,
+        "ci_lo": 0.942707,
+        "ci_hi": 0.971807,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.957153,
+        "std": 0.106594,
+        "ci_lo": 0.941248,
+        "ci_hi": 0.971182,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.628991,
+        "std": 0.087932,
+        "ci_lo": 0.616604,
+        "ci_hi": 0.640493,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.628491,
+        "std": 0.088949,
+        "ci_lo": 0.616062,
+        "ci_hi": 0.640121,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.001111,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_medium_z5.csv"
+    },
+    {
+      "tag": "c6_medium_z10",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.384951,
+        "std": 0.020706,
+        "ci_lo": 0.382062,
+        "ci_hi": 0.387785,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.384937,
+        "std": 0.020698,
+        "ci_lo": 0.382056,
+        "ci_hi": 0.387764,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_medium_z10.csv"
+    },
+    {
+      "tag": "c6_medium_z15",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.217118,
+        "std": 0.017023,
+        "ci_lo": 0.214757,
+        "ci_hi": 0.219507,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.216715,
+        "std": 0.016999,
+        "ci_lo": 0.214361,
+        "ci_hi": 0.219132,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_medium_z15.csv"
+    },
+    {
+      "tag": "c6_dense_z0.3",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.089583,
+        "std": 0.158735,
+        "ci_lo": 0.068264,
+        "ci_hi": 0.112502,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 70,
+        "p_one_sided": 0.9999930712742138
+      },
+      "delta_render": {
+        "mean": 0.080972,
+        "std": 0.150725,
+        "ci_lo": 0.060901,
+        "ci_hi": 0.103474,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 67,
+        "p_one_sided": 0.999999131206536
+      },
+      "delta_bar_geom": {
+        "mean": 0.070931,
+        "std": 0.113501,
+        "ci_lo": 0.055569,
+        "ci_hi": 0.087392,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.073685,
+        "std": 0.110772,
+        "ci_lo": 0.058937,
+        "ci_hi": 0.089654,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.014583,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_dense_z0.3.csv"
+    },
+    {
+      "tag": "c6_dense_z2",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.128472,
+        "std": 0.195834,
+        "ci_lo": 0.102847,
+        "ci_hi": 0.156944,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 92,
+        "p_one_sided": 0.8853767013701421
+      },
+      "delta_render": {
+        "mean": 0.122639,
+        "std": 0.187274,
+        "ci_lo": 0.09847,
+        "ci_hi": 0.149241,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 82,
+        "p_one_sided": 0.9956387493762764
+      },
+      "delta_bar_geom": {
+        "mean": 0.147794,
+        "std": 0.157096,
+        "ci_lo": 0.126893,
+        "ci_hi": 0.170332,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.147593,
+        "std": 0.153392,
+        "ci_lo": 0.12743,
+        "ci_hi": 0.169602,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.029583,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_dense_z2.csv"
+    },
+    {
+      "tag": "c6_dense_z5",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.977153,
+        "std": 0.078257,
+        "ci_lo": 0.965762,
+        "ci_hi": 0.986875,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.976319,
+        "std": 0.08146,
+        "ci_lo": 0.964306,
+        "ci_hi": 0.986528,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.639199,
+        "std": 0.071214,
+        "ci_lo": 0.629362,
+        "ci_hi": 0.648681,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.638852,
+        "std": 0.072359,
+        "ci_lo": 0.628835,
+        "ci_hi": 0.648536,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.001389,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_dense_z5.csv"
+    },
+    {
+      "tag": "c6_dense_z10",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.384368,
+        "std": 0.022122,
+        "ci_lo": 0.381188,
+        "ci_hi": 0.387382,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.384368,
+        "std": 0.022122,
+        "ci_lo": 0.381188,
+        "ci_hi": 0.387382,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_dense_z10.csv"
+    },
+    {
+      "tag": "c6_dense_z15",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.216701,
+        "std": 0.015853,
+        "ci_lo": 0.214535,
+        "ci_hi": 0.218924,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.216382,
+        "std": 0.015775,
+        "ci_lo": 0.214257,
+        "ci_hi": 0.218577,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c6_dense_z15.csv"
+    },
+    {
+      "tag": "c8_sparse_z0.3",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.011875,
+        "std": 0.05255,
+        "ci_lo": 0.005417,
+        "ci_hi": 0.019861,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 14,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.009444,
+        "std": 0.047804,
+        "ci_lo": 0.003611,
+        "ci_hi": 0.016736,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 11,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.036525,
+        "std": 0.061726,
+        "ci_lo": 0.028534,
+        "ci_hi": 0.045655,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.035402,
+        "std": 0.061246,
+        "ci_lo": 0.027401,
+        "ci_hi": 0.044499,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.003264,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c8_sparse_z2",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.018958,
+        "std": 0.069538,
+        "ci_lo": 0.010278,
+        "ci_hi": 0.029306,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 20,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.016319,
+        "std": 0.064523,
+        "ci_lo": 0.008264,
+        "ci_hi": 0.025766,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 16,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.09185,
+        "std": 0.076731,
+        "ci_lo": 0.081154,
+        "ci_hi": 0.102553,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.091588,
+        "std": 0.075393,
+        "ci_lo": 0.081052,
+        "ci_hi": 0.102209,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.004444,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_sparse_z2.csv"
+    },
+    {
+      "tag": "c8_sparse_z5",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.393264,
+        "std": 0.3543,
+        "ci_lo": 0.34583,
+        "ci_hi": 0.443059,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 133,
+        "p_one_sided": 1.7735890870653212e-06
+      },
+      "delta_render": {
+        "mean": 0.393125,
+        "std": 0.354285,
+        "ci_lo": 0.345693,
+        "ci_hi": 0.442917,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 133,
+        "p_one_sided": 1.7735890870653212e-06
+      },
+      "delta_bar_geom": {
+        "mean": 0.473882,
+        "std": 0.059592,
+        "ci_lo": 0.465494,
+        "ci_hi": 0.482256,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.473813,
+        "std": 0.059779,
+        "ci_lo": 0.465482,
+        "ci_hi": 0.482223,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000139,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_sparse_z5.csv"
+    },
+    {
+      "tag": "c8_sparse_z10",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.385097,
+        "std": 0.021285,
+        "ci_lo": 0.381924,
+        "ci_hi": 0.388014,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.385076,
+        "std": 0.021342,
+        "ci_lo": 0.381903,
+        "ci_hi": 0.388007,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_sparse_z10.csv"
+    },
+    {
+      "tag": "c8_sparse_z15",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.216819,
+        "std": 0.016291,
+        "ci_lo": 0.214472,
+        "ci_hi": 0.219208,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.216569,
+        "std": 0.016017,
+        "ci_lo": 0.214299,
+        "ci_hi": 0.21891,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_sparse_z15.csv"
+    },
+    {
+      "tag": "c8_medium_z0.3",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.025903,
+        "std": 0.079654,
+        "ci_lo": 0.015625,
+        "ci_hi": 0.037153,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 30,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0225,
+        "std": 0.076702,
+        "ci_lo": 0.012778,
+        "ci_hi": 0.033472,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 29,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.034682,
+        "std": 0.07257,
+        "ci_lo": 0.025054,
+        "ci_hi": 0.044718,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.035466,
+        "std": 0.067712,
+        "ci_lo": 0.02641,
+        "ci_hi": 0.04471,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.006736,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_medium_z0.3.csv"
+    },
+    {
+      "tag": "c8_medium_z2",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.037431,
+        "std": 0.098919,
+        "ci_lo": 0.024375,
+        "ci_hi": 0.051944,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 37,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.032361,
+        "std": 0.091718,
+        "ci_lo": 0.020486,
+        "ci_hi": 0.045974,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 33,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.094015,
+        "std": 0.099847,
+        "ci_lo": 0.080649,
+        "ci_hi": 0.107975,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.090476,
+        "std": 0.095546,
+        "ci_lo": 0.077461,
+        "ci_hi": 0.103477,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.011042,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_medium_z2.csv"
+    },
+    {
+      "tag": "c8_medium_z5",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.397014,
+        "std": 0.340936,
+        "ci_lo": 0.351455,
+        "ci_hi": 0.442432,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 138,
+        "p_one_sided": 4.013452995592454e-08
+      },
+      "delta_render": {
+        "mean": 0.397292,
+        "std": 0.341134,
+        "ci_lo": 0.351592,
+        "ci_hi": 0.442571,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 138,
+        "p_one_sided": 4.013452995592454e-08
+      },
+      "delta_bar_geom": {
+        "mean": 0.463799,
+        "std": 0.062985,
+        "ci_lo": 0.455055,
+        "ci_hi": 0.472448,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.463896,
+        "std": 0.063087,
+        "ci_lo": 0.455109,
+        "ci_hi": 0.472482,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000278,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_medium_z5.csv"
+    },
+    {
+      "tag": "c8_medium_z10",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.386035,
+        "std": 0.022347,
+        "ci_lo": 0.38284,
+        "ci_hi": 0.388965,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.386035,
+        "std": 0.022347,
+        "ci_lo": 0.38284,
+        "ci_hi": 0.388965,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_medium_z10.csv"
+    },
+    {
+      "tag": "c8_medium_z15",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.219111,
+        "std": 0.017673,
+        "ci_lo": 0.216673,
+        "ci_hi": 0.2215,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.21875,
+        "std": 0.017657,
+        "ci_lo": 0.216299,
+        "ci_hi": 0.22116,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_medium_z15.csv"
+    },
+    {
+      "tag": "c8_dense_z0.3",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.043889,
+        "std": 0.112425,
+        "ci_lo": 0.028958,
+        "ci_hi": 0.06028,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 48,
+        "p_one_sided": 0.9999999999999865
+      },
+      "delta_render": {
+        "mean": 0.036181,
+        "std": 0.095699,
+        "ci_lo": 0.02375,
+        "ci_hi": 0.050139,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 41,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.042536,
+        "std": 0.086792,
+        "ci_lo": 0.030898,
+        "ci_hi": 0.055271,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.042047,
+        "std": 0.080664,
+        "ci_lo": 0.031073,
+        "ci_hi": 0.053904,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.020347,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_dense_z0.3.csv"
+    },
+    {
+      "tag": "c8_dense_z2",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.042292,
+        "std": 0.097945,
+        "ci_lo": 0.029653,
+        "ci_hi": 0.056667,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 49,
+        "p_one_sided": 0.9999999999999563
+      },
+      "delta_render": {
+        "mean": 0.033194,
+        "std": 0.084543,
+        "ci_lo": 0.022361,
+        "ci_hi": 0.045349,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 41,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.074583,
+        "std": 0.096781,
+        "ci_lo": 0.06177,
+        "ci_hi": 0.08763,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.070962,
+        "std": 0.09534,
+        "ci_lo": 0.058241,
+        "ci_hi": 0.083627,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.018403,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_dense_z2.csv"
+    },
+    {
+      "tag": "c8_dense_z5",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.385625,
+        "std": 0.349239,
+        "ci_lo": 0.337847,
+        "ci_hi": 0.43417,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 135,
+        "p_one_sided": 4.1639565241957115e-07
+      },
+      "delta_render": {
+        "mean": 0.385347,
+        "std": 0.349081,
+        "ci_lo": 0.337497,
+        "ci_hi": 0.43375,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 135,
+        "p_one_sided": 4.1639565241957115e-07
+      },
+      "delta_bar_geom": {
+        "mean": 0.455013,
+        "std": 0.070045,
+        "ci_lo": 0.444847,
+        "ci_hi": 0.46465,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.454888,
+        "std": 0.070174,
+        "ci_lo": 0.444669,
+        "ci_hi": 0.464593,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000278,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_dense_z5.csv"
+    },
+    {
+      "tag": "c8_dense_z10",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.384417,
+        "std": 0.021845,
+        "ci_lo": 0.381333,
+        "ci_hi": 0.387472,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.384417,
+        "std": 0.021845,
+        "ci_lo": 0.381333,
+        "ci_hi": 0.387472,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_dense_z10.csv"
+    },
+    {
+      "tag": "c8_dense_z15",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.218937,
+        "std": 0.016807,
+        "ci_lo": 0.216632,
+        "ci_hi": 0.221319,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.218493,
+        "std": 0.016547,
+        "ci_lo": 0.216208,
+        "ci_hi": 0.220833,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c8_dense_z15.csv"
+    },
+    {
+      "tag": "c12_sparse_z0.3",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.005694,
+        "std": 0.032511,
+        "ci_lo": 0.001806,
+        "ci_hi": 0.010833,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 9,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.003611,
+        "std": 0.025721,
+        "ci_lo": 0.000972,
+        "ci_hi": 0.007778,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 8,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.019139,
+        "std": 0.035053,
+        "ci_lo": 0.014506,
+        "ci_hi": 0.024164,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.018197,
+        "std": 0.032314,
+        "ci_lo": 0.013919,
+        "ci_hi": 0.022809,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.002639,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c12_sparse_z2",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.006667,
+        "std": 0.036759,
+        "ci_lo": 0.002153,
+        "ci_hi": 0.012292,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 10,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.007708,
+        "std": 0.043825,
+        "ci_lo": 0.002361,
+        "ci_hi": 0.014514,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 10,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.050008,
+        "std": 0.048474,
+        "ci_lo": 0.043482,
+        "ci_hi": 0.056864,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.050045,
+        "std": 0.048986,
+        "ci_lo": 0.043412,
+        "ci_hi": 0.057141,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.003542,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_sparse_z2.csv"
+    },
+    {
+      "tag": "c12_sparse_z5",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.079931,
+        "std": 0.184543,
+        "ci_lo": 0.055762,
+        "ci_hi": 0.106111,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 45,
+        "p_one_sided": 0.9999999999999997
+      },
+      "delta_render": {
+        "mean": 0.080417,
+        "std": 0.185105,
+        "ci_lo": 0.05625,
+        "ci_hi": 0.106736,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 45,
+        "p_one_sided": 0.9999999999999997
+      },
+      "delta_bar_geom": {
+        "mean": 0.276312,
+        "std": 0.078563,
+        "ci_lo": 0.265817,
+        "ci_hi": 0.287631,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.276338,
+        "std": 0.078554,
+        "ci_lo": 0.265837,
+        "ci_hi": 0.28764,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000486,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_sparse_z5.csv"
+    },
+    {
+      "tag": "c12_sparse_z10",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.990208,
+        "std": 0.031128,
+        "ci_lo": 0.985625,
+        "ci_hi": 0.994097,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.990208,
+        "std": 0.031128,
+        "ci_lo": 0.985625,
+        "ci_hi": 0.994097,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.380581,
+        "std": 0.025405,
+        "ci_lo": 0.377074,
+        "ci_hi": 0.384049,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.380581,
+        "std": 0.025405,
+        "ci_lo": 0.377074,
+        "ci_hi": 0.384049,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_sparse_z10.csv"
+    },
+    {
+      "tag": "c12_sparse_z15",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.217396,
+        "std": 0.016297,
+        "ci_lo": 0.215173,
+        "ci_hi": 0.219597,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.217035,
+        "std": 0.016414,
+        "ci_lo": 0.214791,
+        "ci_hi": 0.21925,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_sparse_z15.csv"
+    },
+    {
+      "tag": "c12_medium_z0.3",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.017708,
+        "std": 0.069896,
+        "ci_lo": 0.009028,
+        "ci_hi": 0.027986,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 24,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.015069,
+        "std": 0.072841,
+        "ci_lo": 0.005972,
+        "ci_hi": 0.025696,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 16,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.02051,
+        "std": 0.051665,
+        "ci_lo": 0.01378,
+        "ci_hi": 0.027817,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.020356,
+        "std": 0.054824,
+        "ci_lo": 0.013193,
+        "ci_hi": 0.028365,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.007778,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_medium_z0.3.csv"
+    },
+    {
+      "tag": "c12_medium_z2",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.010903,
+        "std": 0.040448,
+        "ci_lo": 0.005694,
+        "ci_hi": 0.016944,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 21,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.006389,
+        "std": 0.034805,
+        "ci_lo": 0.002222,
+        "ci_hi": 0.011667,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 10,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.042929,
+        "std": 0.054164,
+        "ci_lo": 0.035421,
+        "ci_hi": 0.050432,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.039657,
+        "std": 0.053486,
+        "ci_lo": 0.032414,
+        "ci_hi": 0.047184,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.007847,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_medium_z2.csv"
+    },
+    {
+      "tag": "c12_medium_z5",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.086667,
+        "std": 0.203493,
+        "ci_lo": 0.059722,
+        "ci_hi": 0.115073,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 45,
+        "p_one_sided": 0.9999999999999997
+      },
+      "delta_render": {
+        "mean": 0.086389,
+        "std": 0.202886,
+        "ci_lo": 0.059441,
+        "ci_hi": 0.114724,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 45,
+        "p_one_sided": 0.9999999999999997
+      },
+      "delta_bar_geom": {
+        "mean": 0.268273,
+        "std": 0.085875,
+        "ci_lo": 0.256506,
+        "ci_hi": 0.28001,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.26812,
+        "std": 0.085644,
+        "ci_lo": 0.256491,
+        "ci_hi": 0.279897,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000278,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_medium_z5.csv"
+    },
+    {
+      "tag": "c12_medium_z10",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.988681,
+        "std": 0.046454,
+        "ci_lo": 0.981319,
+        "ci_hi": 0.994444,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.988681,
+        "std": 0.046454,
+        "ci_lo": 0.981319,
+        "ci_hi": 0.994444,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.380042,
+        "std": 0.02429,
+        "ci_lo": 0.376638,
+        "ci_hi": 0.383255,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.380014,
+        "std": 0.024317,
+        "ci_lo": 0.376595,
+        "ci_hi": 0.38322,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_medium_z10.csv"
+    },
+    {
+      "tag": "c12_medium_z15",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.218014,
+        "std": 0.017174,
+        "ci_lo": 0.215708,
+        "ci_hi": 0.220452,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.217736,
+        "std": 0.017347,
+        "ci_lo": 0.21543,
+        "ci_hi": 0.220194,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_medium_z15.csv"
+    },
+    {
+      "tag": "c12_dense_z0.3",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.022431,
+        "std": 0.060335,
+        "ci_lo": 0.014583,
+        "ci_hi": 0.031113,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 37,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.016667,
+        "std": 0.048534,
+        "ci_lo": 0.010347,
+        "ci_hi": 0.023891,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 31,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.025029,
+        "std": 0.050931,
+        "ci_lo": 0.018144,
+        "ci_hi": 0.032324,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.023324,
+        "std": 0.046964,
+        "ci_lo": 0.017002,
+        "ci_hi": 0.02994,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.011875,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_dense_z0.3.csv"
+    },
+    {
+      "tag": "c12_dense_z2",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.023472,
+        "std": 0.075283,
+        "ci_lo": 0.014236,
+        "ci_hi": 0.034653,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 35,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.016111,
+        "std": 0.06617,
+        "ci_lo": 0.008194,
+        "ci_hi": 0.026528,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 21,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.04676,
+        "std": 0.07151,
+        "ci_lo": 0.037309,
+        "ci_hi": 0.056846,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.044359,
+        "std": 0.071322,
+        "ci_lo": 0.035072,
+        "ci_hi": 0.054729,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.012222,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_dense_z2.csv"
+    },
+    {
+      "tag": "c12_dense_z5",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.066597,
+        "std": 0.170504,
+        "ci_lo": 0.044165,
+        "ci_hi": 0.092849,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 41,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.066806,
+        "std": 0.169769,
+        "ci_lo": 0.044514,
+        "ci_hi": 0.092639,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 41,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.258378,
+        "std": 0.07906,
+        "ci_lo": 0.247467,
+        "ci_hi": 0.269538,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.258402,
+        "std": 0.078822,
+        "ci_lo": 0.247398,
+        "ci_hi": 0.269602,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.002292,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_dense_z5.csv"
+    },
+    {
+      "tag": "c12_dense_z10",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.984931,
+        "std": 0.056948,
+        "ci_lo": 0.976389,
+        "ci_hi": 0.992222,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.984931,
+        "std": 0.056948,
+        "ci_lo": 0.976389,
+        "ci_hi": 0.992222,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.379331,
+        "std": 0.024599,
+        "ci_lo": 0.375981,
+        "ci_hi": 0.3826,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.379331,
+        "std": 0.024599,
+        "ci_lo": 0.375981,
+        "ci_hi": 0.3826,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_dense_z10.csv"
+    },
+    {
+      "tag": "c12_dense_z15",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.217944,
+        "std": 0.017138,
+        "ci_lo": 0.215611,
+        "ci_hi": 0.220292,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.217694,
+        "std": 0.017211,
+        "ci_lo": 0.215347,
+        "ci_hi": 0.220035,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c12_dense_z15.csv"
+    },
+    {
+      "tag": "c20_sparse_z0.3",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.001667,
+        "std": 0.013177,
+        "ci_lo": 0.000139,
+        "ci_hi": 0.00375,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 4,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.000833,
+        "std": 0.005328,
+        "ci_lo": 0.000208,
+        "ci_hi": 0.001667,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 5,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.008357,
+        "std": 0.016967,
+        "ci_lo": 0.006123,
+        "ci_hi": 0.010709,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.007996,
+        "std": 0.015922,
+        "ci_lo": 0.005916,
+        "ci_hi": 0.01022,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.001528,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_sparse_z0.3.csv"
+    },
+    {
+      "tag": "c20_sparse_z2",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.000139,
+        "std": 0.001964,
+        "ci_lo": 0.0,
+        "ci_hi": 0.000417,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 1,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.000417,
+        "std": 0.005893,
+        "ci_lo": 0.0,
+        "ci_hi": 0.00125,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 1,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.017238,
+        "std": 0.028221,
+        "ci_lo": 0.013348,
+        "ci_hi": 0.021087,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.017165,
+        "std": 0.02714,
+        "ci_lo": 0.013468,
+        "ci_hi": 0.020864,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000556,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_sparse_z2.csv"
+    },
+    {
+      "tag": "c20_sparse_z5",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.110999,
+        "std": 0.041809,
+        "ci_lo": 0.105356,
+        "ci_hi": 0.116764,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.111039,
+        "std": 0.041836,
+        "ci_lo": 0.105381,
+        "ci_hi": 0.11682,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_sparse_z5.csv"
+    },
+    {
+      "tag": "c20_sparse_z10",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.091875,
+        "std": 0.209614,
+        "ci_lo": 0.064583,
+        "ci_hi": 0.12125,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 50,
+        "p_one_sided": 0.9999999999998628
+      },
+      "delta_render": {
+        "mean": 0.091875,
+        "std": 0.209614,
+        "ci_lo": 0.064583,
+        "ci_hi": 0.12125,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 50,
+        "p_one_sided": 0.9999999999998628
+      },
+      "delta_bar_geom": {
+        "mean": 0.20304,
+        "std": 0.05615,
+        "ci_lo": 0.195355,
+        "ci_hi": 0.210439,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.20304,
+        "std": 0.05615,
+        "ci_lo": 0.195355,
+        "ci_hi": 0.210439,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_sparse_z10.csv"
+    },
+    {
+      "tag": "c20_sparse_z15",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.910833,
+        "std": 0.151028,
+        "ci_lo": 0.890207,
+        "ci_hi": 0.931321,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.910833,
+        "std": 0.151028,
+        "ci_lo": 0.890207,
+        "ci_hi": 0.931321,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.206726,
+        "std": 0.017716,
+        "ci_lo": 0.204287,
+        "ci_hi": 0.209243,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.20599,
+        "std": 0.01766,
+        "ci_lo": 0.203576,
+        "ci_hi": 0.208495,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_sparse_z15.csv"
+    },
+    {
+      "tag": "c20_medium_z0.3",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.000903,
+        "std": 0.00592,
+        "ci_lo": 0.000139,
+        "ci_hi": 0.001806,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 5,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.00125,
+        "std": 0.012233,
+        "ci_lo": 0.000139,
+        "ci_hi": 0.003198,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 4,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.007158,
+        "std": 0.01966,
+        "ci_lo": 0.004432,
+        "ci_hi": 0.009989,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.006536,
+        "std": 0.018769,
+        "ci_lo": 0.003927,
+        "ci_hi": 0.009216,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.001875,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_medium_z0.3.csv"
+    },
+    {
+      "tag": "c20_medium_z2",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.002986,
+        "std": 0.014191,
+        "ci_lo": 0.001181,
+        "ci_hi": 0.005069,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 11,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.001458,
+        "std": 0.01064,
+        "ci_lo": 0.000208,
+        "ci_hi": 0.003194,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 5,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.014233,
+        "std": 0.03135,
+        "ci_lo": 0.009715,
+        "ci_hi": 0.018494,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.012004,
+        "std": 0.029746,
+        "ci_lo": 0.00778,
+        "ci_hi": 0.016141,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.003611,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_medium_z2.csv"
+    },
+    {
+      "tag": "c20_medium_z5",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.100567,
+        "std": 0.053069,
+        "ci_lo": 0.093353,
+        "ci_hi": 0.108228,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.100597,
+        "std": 0.053074,
+        "ci_lo": 0.093387,
+        "ci_hi": 0.108274,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_medium_z5.csv"
+    },
+    {
+      "tag": "c20_medium_z10",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.100694,
+        "std": 0.215673,
+        "ci_lo": 0.072151,
+        "ci_hi": 0.131533,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 48,
+        "p_one_sided": 0.9999999999999865
+      },
+      "delta_render": {
+        "mean": 0.100833,
+        "std": 0.215815,
+        "ci_lo": 0.072425,
+        "ci_hi": 0.131807,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 48,
+        "p_one_sided": 0.9999999999999865
+      },
+      "delta_bar_geom": {
+        "mean": 0.200511,
+        "std": 0.06038,
+        "ci_lo": 0.191849,
+        "ci_hi": 0.20904,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.200517,
+        "std": 0.060387,
+        "ci_lo": 0.191859,
+        "ci_hi": 0.209052,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000139,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_medium_z10.csv"
+    },
+    {
+      "tag": "c20_medium_z15",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.911458,
+        "std": 0.145817,
+        "ci_lo": 0.890554,
+        "ci_hi": 0.931181,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.911458,
+        "std": 0.145817,
+        "ci_lo": 0.890554,
+        "ci_hi": 0.931181,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.207949,
+        "std": 0.018042,
+        "ci_lo": 0.205463,
+        "ci_hi": 0.210448,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.207456,
+        "std": 0.01768,
+        "ci_lo": 0.205004,
+        "ci_hi": 0.209954,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_medium_z15.csv"
+    },
+    {
+      "tag": "c20_dense_z0.3",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.004931,
+        "std": 0.019238,
+        "ci_lo": 0.0025,
+        "ci_hi": 0.007778,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 17,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.004028,
+        "std": 0.019222,
+        "ci_lo": 0.001667,
+        "ci_hi": 0.006944,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 10,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.0053,
+        "std": 0.020638,
+        "ci_lo": 0.002528,
+        "ci_hi": 0.008245,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.004331,
+        "std": 0.020144,
+        "ci_lo": 0.001686,
+        "ci_hi": 0.007138,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.003681,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_dense_z0.3.csv"
+    },
+    {
+      "tag": "c20_dense_z2",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.0075,
+        "std": 0.024706,
+        "ci_lo": 0.004443,
+        "ci_hi": 0.011319,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 24,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.003264,
+        "std": 0.019442,
+        "ci_lo": 0.000972,
+        "ci_hi": 0.006319,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 9,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.008827,
+        "std": 0.035728,
+        "ci_lo": 0.004012,
+        "ci_hi": 0.013889,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.005945,
+        "std": 0.035694,
+        "ci_lo": 0.000952,
+        "ci_hi": 0.010931,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.006181,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_dense_z2.csv"
+    },
+    {
+      "tag": "c20_dense_z5",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.000139,
+        "std": 0.001964,
+        "ci_lo": 0.0,
+        "ci_hi": 0.000417,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 1,
+        "p_one_sided": 1.0
+      },
+      "delta_render": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 0,
+        "p_one_sided": 1.0
+      },
+      "delta_bar_geom": {
+        "mean": 0.087492,
+        "std": 0.052749,
+        "ci_lo": 0.079999,
+        "ci_hi": 0.095008,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.087253,
+        "std": 0.052747,
+        "ci_lo": 0.079742,
+        "ci_hi": 0.09474,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.000139,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_dense_z5.csv"
+    },
+    {
+      "tag": "c20_dense_z10",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.111528,
+        "std": 0.206184,
+        "ci_lo": 0.084026,
+        "ci_hi": 0.140354,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 60,
+        "p_one_sided": 0.9999999968460092
+      },
+      "delta_render": {
+        "mean": 0.111528,
+        "std": 0.206184,
+        "ci_lo": 0.084026,
+        "ci_hi": 0.140354,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 60,
+        "p_one_sided": 0.9999999968460092
+      },
+      "delta_bar_geom": {
+        "mean": 0.203298,
+        "std": 0.060974,
+        "ci_lo": 0.194937,
+        "ci_hi": 0.211607,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.203298,
+        "std": 0.060974,
+        "ci_lo": 0.194937,
+        "ci_hi": 0.211607,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_dense_z10.csv"
+    },
+    {
+      "tag": "c20_dense_z15",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 200,
+      "self_check": {
+        "n": 40,
+        "ok": 40,
+        "passed": true
+      },
+      "delta_geom": {
+        "mean": 0.927153,
+        "std": 0.135128,
+        "ci_lo": 0.908123,
+        "ci_hi": 0.944583,
+        "n": 200
+      },
+      "delta_geom_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_render": {
+        "mean": 0.927153,
+        "std": 0.135128,
+        "ci_lo": 0.908123,
+        "ci_hi": 0.944583,
+        "n": 200
+      },
+      "delta_render_sign": {
+        "n": 200,
+        "n_pos": 200,
+        "p_one_sided": 6.223015277861142e-61
+      },
+      "delta_bar_geom": {
+        "mean": 0.207478,
+        "std": 0.017286,
+        "ci_lo": 0.205144,
+        "ci_hi": 0.209957,
+        "n": 200
+      },
+      "delta_bar_render": {
+        "mean": 0.207054,
+        "std": 0.016875,
+        "ci_lo": 0.204742,
+        "ci_hi": 0.209461,
+        "n": 200
+      },
+      "mean_abs_gap_render_vs_geom": 0.0,
+      "csv": "02_evidence\\l3_delta_full_n200\\l3_delta_c20_dense_z15.csv"
+    }
+  ]
+}

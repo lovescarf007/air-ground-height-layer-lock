@@ -1,0 +1,113 @@
+{
+  "_doc": "R3+R10 稿①「结构裂缝」闭式阈值查找表（可查表交付物，对应 41 号 §5.9/§5.11–§5.17）。数值来自本机 N=40 几何级证据，非标定常数，仅供查表；图像级以 L3 回填为准。",
+  "version": "round6-2026-09-20",
+  "symbols": {
+    "z_t": "目标顶端高度 (m)",
+    "h2": "UAV 站位高度 (m)",
+    "h_u_star": "临界高度 = z_t / beta (m)",
+    "beta": "几何比例，UAV 需站到 >= h_u_star 才用下视锥覆盖目标顶端",
+    "ceiling": "限高硬上限 (m)，<=0 为开放空域",
+    "D_MAX": "巡检站位半径 (m)，场景尺寸封顶"
+  },
+  "constants": {
+    "BETA_LO": 0.5,
+    "BETA_HI": 0.75,
+    "UAV_H_MIN": 1.0,
+    "FOV_HALF_DEG": 30.0,
+    "PITCH_MAX_DEG": 37.0,
+    "D_MAX": 9.1,
+    "CLEARANCE": 0.6
+  },
+  "A2_dead_zone": {
+    "rule": "下视锥有效 iff h2 > z_t ; 上视锥有效 iff h2 < z_t",
+    "dead_zone": "h2 ≈ z_t 为高度层重合死区，两种朝向皆失效",
+    "half_width_m": 2.0,
+    "note": "死区半宽 Δh*≈2m（B7）；不是方位问题，是高度层重合问题。S3 同高度镜像第二 UAV 复验改善 <2%。"
+  },
+  "A3_ugv_rescue_ceiling": {
+    "z_t_max_m": 7.44,
+    "derivation": "UGV(pitch 7°/FOV 60°, z_ugv=0.6) 进画幅需仰角<=37° → d*(z_t)= (z_t-0.6)/tan(37°); 实际可达站位被场景尺寸封顶≈9.1m → 可救上限 z_t^max≈7.5m",
+    "note": "高目标无效是算出来的，不是看到的；非机制失效，是场景尺寸封顶。"
+  },
+  "A4_delta_dual_mechanism": {
+    "mechanism_i": "限高裁掉临界高度 h_u*=z_t/beta → Δ→1（单调）",
+    "mechanism_ii": "可行集太窄 → 次优站位（非单调）；低位目标行不可断言单调性",
+    "monotonic_only_for": "mechanism_i",
+    "l3_placeholder": "<<NEED-L3-02>>"
+  },
+  "A5_beta_invariance": {
+    "interval": [
+      0.5,
+      0.75
+    ],
+    "note": "网格夹逼区间，非标定常数；z_t=10 时 h_u*∈[13.3,20.0]，feasibility_gate 限高硬边界 11/11 复核通过。"
+  },
+  "A6_clearance_bands": {
+    "n_bands": 11,
+    "range_m": [
+      0.2,
+      1.2
+    ],
+    "invariance": "Δ 逐场景零变化（0/200），可行率单调降 4.0–8.0 pct → 区间不变性",
+    "red_line": "可写 invariant，不可写 continuous/smooth"
+  },
+  "R10_layer_invariant": {
+    "evidence_metric": "cross_layer(L1 - L25)",
+    "mean": -0.00297,
+    "std": 0.00718,
+    "max_abs": 0.0431,
+    "n": 90,
+    "frac_within_1pct": 0.9,
+    "source": "multiscene_envelope.json (N=40, real)"
+  },
+  "L2_double_blind_vs_zt": {
+    "z_t": [
+      0.3,
+      2.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "L2": [
+      0.003,
+      0.006,
+      0.113,
+      0.377,
+      0.612
+    ],
+    "note": "L2=(1-C_bar_A)(1-C_bar_B) 独立近似；随 z_t 单调放大 → 高目标=高度层锁。"
+  },
+  "render_layer": {
+    "L2_double_blind_vs_zt": {
+      "z_t": [
+        0.3,
+        2.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "L2_geom": [
+        0.1295,
+        0.1969,
+        0.4278,
+        1.0,
+        1.0
+      ],
+      "L2_render": [
+        0.108,
+        0.1701,
+        0.4278,
+        1.0,
+        1.0
+      ]
+    },
+    "max_rel_dev_vs_parse": 35.0,
+    "D2_pass": false,
+    "max_abs_render_vs_geom": 0.0268,
+    "A2_dead_zone_render": {
+      "note": "来自 P4 l3_p4_h2.json（渲染层 h2 死区扫描）",
+      "source": "l3_p4_h2.json",
+      "n_rows": 1440
+    }
+  }
+}

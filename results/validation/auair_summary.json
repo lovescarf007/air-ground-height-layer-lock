@@ -1,0 +1,219 @@
+{
+  "source": "AU-AIR (Bozcan & Kayacan, ICRA 2020, arXiv:2001.11737)",
+  "licence": "CC BY 4.0",
+  "acquired_via": "ModelScope mirror OmniData/AU-AIR (DSDL annotation pack)",
+  "note_unit": "altitude 单位为 mm（论文 Table II），本脚本统一换算为 m",
+  "note_category_base": "category 为 1-based（实测编号 8 存在；1-based 下编号2=Car 占 77.7%，与论文 Fig.5 吻合）",
+  "n_frames": 32823,
+  "n_instances": 132031,
+  "n_instances_paper": 132034,
+  "n_valid_bbox": 131977,
+  "n_bbox_dropped": 54,
+  "altitude_m_min": 2.806,
+  "altitude_m_max": 30.625,
+  "per_class": {
+    "Human": 5158,
+    "Car": 102619,
+    "Truck": 9545,
+    "Van": 9995,
+    "Motorbike": 319,
+    "Bicycle": 1128,
+    "Bus": 729,
+    "Trailer": 2538
+  },
+  "selfcheck": "PASS",
+  "warnings": [
+    "实例数 132031 与论文 132034 差 -3（在容差 ±10 内）—— DSDL 转换包与论文最终版的微小出入，如实记录，不抹平",
+    "bbox 非法/非正 54 个，已从尺寸统计中剔除（实例总数仍按原始计）",
+    "实测最低高度 2.81 m 低于论文摘要所述 5 m 下限（论文 III-B 另写 10–30 m）—— 以实测为准，摘要与正文表述存在出入"
+  ],
+  "inverse_h_test_mixed": "混合类别：中位框高随高度单调下降 = 否；bh*h 相对离散度 = 149.4%",
+  "stratified": {
+    "Human": {
+      "n_bins": 5,
+      "seq": [
+        [
+          0,
+          62.0
+        ],
+        [
+          10,
+          69.0
+        ],
+        [
+          15,
+          74.0
+        ],
+        [
+          20,
+          75.0
+        ],
+        [
+          25,
+          55.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 101.3
+    },
+    "Car": {
+      "n_bins": 6,
+      "seq": [
+        [
+          0,
+          50.0
+        ],
+        [
+          10,
+          55.0
+        ],
+        [
+          15,
+          59.0
+        ],
+        [
+          20,
+          65.0
+        ],
+        [
+          25,
+          64.0
+        ],
+        [
+          30,
+          64.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 129.1
+    },
+    "Truck": {
+      "n_bins": 6,
+      "seq": [
+        [
+          0,
+          116.0
+        ],
+        [
+          10,
+          123.0
+        ],
+        [
+          15,
+          132.0
+        ],
+        [
+          20,
+          134.0
+        ],
+        [
+          25,
+          132.0
+        ],
+        [
+          30,
+          161.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 143.0
+    },
+    "Van": {
+      "n_bins": 6,
+      "seq": [
+        [
+          0,
+          85.0
+        ],
+        [
+          10,
+          89.0
+        ],
+        [
+          15,
+          83.0
+        ],
+        [
+          20,
+          94.0
+        ],
+        [
+          25,
+          96.0
+        ],
+        [
+          30,
+          113.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 148.0
+    },
+    "Bicycle": {
+      "n_bins": 4,
+      "seq": [
+        [
+          10,
+          59.0
+        ],
+        [
+          15,
+          53.0
+        ],
+        [
+          20,
+          62.0
+        ],
+        [
+          25,
+          59.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 72.6
+    },
+    "Bus": {
+      "n_bins": 3,
+      "seq": [
+        [
+          10,
+          131.0
+        ],
+        [
+          20,
+          145.0
+        ],
+        [
+          25,
+          142.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 89.9
+    },
+    "Trailer": {
+      "n_bins": 4,
+      "seq": [
+        [
+          10,
+          123.0
+        ],
+        [
+          15,
+          107.5
+        ],
+        [
+          20,
+          109.0
+        ],
+        [
+          25,
+          78.0
+        ]
+      ],
+      "monotone": false,
+      "bh_x_alt_spread": 43.3
+    }
+  },
+  "VERDICT_inverse_h": "NOT VERIFIABLE —— AU-AIR 缺相机云台角与水平距离，框尺寸取决于斜距而非高度；混合与分层检验均不单调（bh*h 离散度 43%%–149%%）。仅可作高度区间现实性佐证与尺度分布描述，不可用于验证 1/h。"
+}

@@ -1,0 +1,9195 @@
+{
+  "meta": {
+    "probe": "L3-06"
+  },
+  "rows": [
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.388889,
+      "blind_render": 0.388889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.361111,
+      "blind_render": 0.361111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.611111,
+      "blind_render": 0.611111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.583333,
+      "blind_render": 0.583333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.555556,
+      "blind_render": 0.555556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.944444,
+      "blind_render": 0.944444,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 0,
+      "seed": 20260919,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.833333,
+      "blind_render": 0.833333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 1,
+      "seed": 20268838,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.888889,
+      "blind_render": 0.888889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.75,
+      "blind_render": 0.75,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.888889,
+      "blind_render": 0.888889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 2,
+      "seed": 20276757,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.333333,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.416667,
+      "blind_render": 0.333333,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.277778,
+      "blind_render": 0.194444,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.083333,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.083333,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.75,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.75,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.444444,
+      "blind_render": 0.361111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.416667,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.861111,
+      "blind_render": 0.861111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 3,
+      "seed": 20284676,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.375,
+      "blind_render": 0.375,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.125,
+      "blind_render": 0.125,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.208333,
+      "blind_render": 0.208333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.833333,
+      "blind_render": 0.833333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.208333,
+      "blind_render": 0.208333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 4,
+      "seed": 20292595,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.111111,
+      "blind_render": 0.111111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.583333,
+      "blind_render": 0.583333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.388889,
+      "blind_render": 0.388889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.138889,
+      "blind_render": 0.138889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.805556,
+      "blind_render": 0.805556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 5,
+      "seed": 20300514,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.833333,
+      "blind_render": 0.625,
+      "feasible": false
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 0.791667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.916667,
+      "blind_render": 0.708333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 6,
+      "seed": 20308433,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.958333,
+      "blind_render": 0.958333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 7,
+      "seed": 20316352,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 8,
+      "seed": 20324271,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.25,
+      "blind_render": 0.083333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.083333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.208333,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.208333,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 9,
+      "seed": 20332190,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.583333,
+      "blind_render": 0.583333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.555556,
+      "blind_render": 0.555556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.472222,
+      "blind_render": 0.472222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.361111,
+      "blind_render": 0.361111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.611111,
+      "blind_render": 0.611111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.527778,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.611111,
+      "blind_render": 0.611111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 10,
+      "seed": 20340109,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.25,
+      "blind_render": 0.166667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 11,
+      "seed": 20348028,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.583333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.583333,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.583333,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 12,
+      "seed": 20355947,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 13,
+      "seed": 20363866,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 14,
+      "seed": 20371785,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 15,
+      "seed": 20379704,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": false
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.208333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 16,
+      "seed": 20387623,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.916667,
+      "blind_render": 0.916667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 17,
+      "seed": 20395542,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 18,
+      "seed": 20403461,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 19,
+      "seed": 20411380,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.277778,
+      "blind_render": 0.277778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.222222,
+      "blind_render": 0.222222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.138889,
+      "blind_render": 0.138889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.277778,
+      "blind_render": 0.277778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.805556,
+      "blind_render": 0.805556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.722222,
+      "blind_render": 0.722222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 20,
+      "seed": 20419299,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.375,
+      "blind_render": 0.375,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 21,
+      "seed": 20427218,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.083333,
+      "blind_render": 0.083333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.041667,
+      "blind_render": 0.041667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.041667,
+      "blind_render": 0.041667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.125,
+      "blind_render": 0.125,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.083333,
+      "blind_render": 0.083333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.083333,
+      "blind_render": 0.083333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 22,
+      "seed": 20435137,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 23,
+      "seed": 20443056,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": false
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 24,
+      "seed": 20450975,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.75,
+      "blind_render": 0.75,
+      "feasible": false
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 25,
+      "seed": 20458894,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.125,
+      "blind_render": 0.125,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 26,
+      "seed": 20466813,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.125,
+      "blind_render": 0.125,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 27,
+      "seed": 20474732,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.138889,
+      "blind_render": 0.138889,
+      "feasible": false
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.055556,
+      "blind_render": 0.055556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": false
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.222222,
+      "blind_render": 0.222222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.027778,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 28,
+      "seed": 20482651,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.638889,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.583333,
+      "blind_render": 0.611111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.527778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.444444,
+      "blind_render": 0.472222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.444444,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.972222,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.638889,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.638889,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.527778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.638889,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 29,
+      "seed": 20490570,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.708333,
+      "blind_render": 0.708333,
+      "feasible": false
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.625,
+      "blind_render": 0.625,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.291667,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.291667,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.75,
+      "blind_render": 0.75,
+      "feasible": false
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.75,
+      "blind_render": 0.75,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.708333,
+      "blind_render": 0.708333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.291667,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.958333,
+      "blind_render": 0.958333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 30,
+      "seed": 20498489,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.083333,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 31,
+      "seed": 20506408,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.527778,
+      "blind_render": 0.361111,
+      "feasible": false
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.194444,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.527778,
+      "blind_render": 0.361111,
+      "feasible": false
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.527778,
+      "blind_render": 0.361111,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.027778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 32,
+      "seed": 20514327,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.125,
+      "blind_render": 0.125,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.375,
+      "blind_render": 0.375,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.291667,
+      "blind_render": 0.291667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.875,
+      "blind_render": 0.875,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 33,
+      "seed": 20522246,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.638889,
+      "blind_render": 0.638889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.305556,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 34,
+      "seed": 20530165,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.555556,
+      "blind_render": 0.388889,
+      "feasible": false
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.555556,
+      "blind_render": 0.388889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.472222,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.333333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.25,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.75,
+      "blind_render": 0.666667,
+      "feasible": false
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.638889,
+      "blind_render": 0.555556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.388889,
+      "blind_render": 0.305556,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.25,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.888889,
+      "blind_render": 0.888889,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 35,
+      "seed": 20538084,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.972222,
+      "blind_render": 0.972222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.722222,
+      "blind_render": 0.722222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.666667,
+      "blind_render": 0.666667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.972222,
+      "blind_render": 0.972222,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.777778,
+      "blind_render": 0.777778,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": false
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 36,
+      "seed": 20546003,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.5,
+      "blind_render": 0.5,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.458333,
+      "blind_render": 0.458333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.958333,
+      "blind_render": 0.958333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.416667,
+      "blind_render": 0.416667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 37,
+      "seed": 20553922,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.583333,
+      "blind_render": 0.583333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 38,
+      "seed": 20561841,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 0.3,
+      "hu": 1.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 0.3,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 0.3,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 0.3,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 0.3,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 2.0,
+      "hu": 1.5,
+      "blind_geom": 0.333333,
+      "blind_render": 0.333333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 2.0,
+      "hu": 3.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 2.0,
+      "hu": 4.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 2.0,
+      "hu": 6.0,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 2.0,
+      "hu": 7.5,
+      "blind_geom": 0.0,
+      "blind_render": 0.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 5.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 5.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 5.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 5.0,
+      "hu": 6.0,
+      "blind_geom": 0.166667,
+      "blind_render": 0.166667,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 5.0,
+      "hu": 7.5,
+      "blind_geom": 0.208333,
+      "blind_render": 0.208333,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 10.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 10.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 10.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 10.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 10.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 15.0,
+      "hu": 1.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 15.0,
+      "hu": 3.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 15.0,
+      "hu": 4.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 15.0,
+      "hu": 6.0,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    },
+    {
+      "scene_idx": 39,
+      "seed": 20569760,
+      "z_t": 15.0,
+      "hu": 7.5,
+      "blind_geom": 1.0,
+      "blind_render": 1.0,
+      "feasible": true
+    }
+  ],
+  "grid": {
+    "0.3": {
+      "1.5": {
+        "blind_geom": 0.2969,
+        "blind_render": 0.2819,
+        "max_abs": 0.0149,
+        "D4_pass": true,
+        "feas_frac": 0.725
+      },
+      "3.0": {
+        "blind_geom": 0.2281,
+        "blind_render": 0.2056,
+        "max_abs": 0.0226,
+        "D4_pass": true,
+        "feas_frac": 0.825
+      },
+      "4.5": {
+        "blind_geom": 0.183,
+        "blind_render": 0.1573,
+        "max_abs": 0.0257,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "6.0": {
+        "blind_geom": 0.1483,
+        "blind_render": 0.1226,
+        "max_abs": 0.0257,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "7.5": {
+        "blind_geom": 0.1316,
+        "blind_render": 0.1059,
+        "max_abs": 0.0257,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      }
+    },
+    "2.0": {
+      "1.5": {
+        "blind_geom": 0.601,
+        "blind_render": 0.5861,
+        "max_abs": 0.0149,
+        "D4_pass": true,
+        "feas_frac": 0.725
+      },
+      "3.0": {
+        "blind_geom": 0.384,
+        "blind_render": 0.3691,
+        "max_abs": 0.0149,
+        "D4_pass": true,
+        "feas_frac": 0.825
+      },
+      "4.5": {
+        "blind_geom": 0.2753,
+        "blind_render": 0.2507,
+        "max_abs": 0.0247,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "6.0": {
+        "blind_geom": 0.226,
+        "blind_render": 0.1993,
+        "max_abs": 0.0267,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "7.5": {
+        "blind_geom": 0.2052,
+        "blind_render": 0.1778,
+        "max_abs": 0.0274,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      }
+    },
+    "5.0": {
+      "1.5": {
+        "blind_geom": 0.9792,
+        "blind_render": 0.9792,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.725
+      },
+      "3.0": {
+        "blind_geom": 0.9792,
+        "blind_render": 0.9792,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.825
+      },
+      "4.5": {
+        "blind_geom": 0.9792,
+        "blind_render": 0.9792,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "6.0": {
+        "blind_geom": 0.5747,
+        "blind_render": 0.5747,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "7.5": {
+        "blind_geom": 0.4288,
+        "blind_render": 0.4288,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      }
+    },
+    "10.0": {
+      "1.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.725
+      },
+      "3.0": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.825
+      },
+      "4.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "6.0": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "7.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      }
+    },
+    "15.0": {
+      "1.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.725
+      },
+      "3.0": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 0.825
+      },
+      "4.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "6.0": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      },
+      "7.5": {
+        "blind_geom": 1.0,
+        "blind_render": 1.0,
+        "max_abs": 0.0,
+        "D4_pass": true,
+        "feas_frac": 1.0
+      }
+    }
+  },
+  "D4_pass": true
+}

@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "probe": "L3-07"
+  },
+  "rows": [
+    {
+      "abl": "uav_fov",
+      "fov": 45.0,
+      "z_t": 10.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3167
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 45.0,
+      "z_t": 15.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3146
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 60.0,
+      "z_t": 10.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3187
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 60.0,
+      "z_t": 15.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3167
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 90.0,
+      "z_t": 10.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.325
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 90.0,
+      "z_t": 15.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3167
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 120.0,
+      "z_t": 10.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.3208
+    },
+    {
+      "abl": "uav_fov",
+      "fov": 120.0,
+      "z_t": 15.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "feas_frac_mean": 0.325
+    }
+  ],
+  "agg": [
+    {
+      "fov": 45.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "max_abs": 0.0,
+      "D4_pass": true,
+      "feas_frac_mean": 0.3156
+    },
+    {
+      "fov": 60.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "max_abs": 0.0,
+      "D4_pass": true,
+      "feas_frac_mean": 0.3177
+    },
+    {
+      "fov": 90.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "max_abs": 0.0,
+      "D4_pass": true,
+      "feas_frac_mean": 0.3208
+    },
+    {
+      "fov": 120.0,
+      "L2_bestFeasible_geom": 1.0,
+      "L2_bestFeasible_render": 1.0,
+      "max_abs": 0.0,
+      "D4_pass": true,
+      "feas_frac_mean": 0.3229
+    }
+  ]
+}

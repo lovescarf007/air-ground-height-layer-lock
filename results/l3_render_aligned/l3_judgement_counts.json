@@ -1,0 +1,26 @@
+{
+  "L3-15-a": {
+    "platform_judgements": 1920,
+    "n_obj_dist": {
+      "1": 13,
+      "2": 14,
+      "3": 13
+    }
+  },
+  "L3-15-b": {
+    "platform_judgements": 1848,
+    "n_obj_dist": {
+      "1": 12,
+      "3": 9,
+      "2": 19
+    }
+  },
+  "L3-15-c": {
+    "platform_judgements": 2016,
+    "n_obj_dist": {
+      "3": 16,
+      "1": 12,
+      "2": 12
+    }
+  }
+}

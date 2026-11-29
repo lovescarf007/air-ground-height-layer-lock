@@ -1,0 +1,25 @@
+% 自动生成 by gen_l3_tables.py —— 请勿手改
+% LaTeX deps: \usepackage{booktabs}
+% 源: 03_structcrack/design_table_r3.json  (round6 解析列, 独立近似口径)
+%     03_structcrack/design_table_r3_render.json (渲染层复核列, 联合口径)
+% !! 口径红线: 解析列与复核列是两套口径, 不可混用为一列 !!
+\begin{table}[t]
+\centering
+\caption{L3-12: calibration of the height-layer $\rightarrow$ platform configuration lookup table. The round6 analytic column retains the independent-approximation reading; the render layer is reported separately as an audit column, not as a replacement.}
+\label{tab:l3_12_lookup}
+\begin{tabular}{cccccc}
+\toprule
+$z_t$ (m) & \multicolumn{1}{c}{round6 analytic} & \multicolumn{2}{c}{render-layer audit} & max $|\cdot|$ & rel. dev. \\
+\cmidrule(lr){3-4}
+ & $L_2$ & $L_2^{\rm geom}$ & $L_2^{\rm render}$ & (g vs r) & (r vs parse) \\
+\midrule
+  $0.3$ & 0.003 & 0.130 & 0.108 & 0.0215 & $36.0\times$ \\
+  $2.0$ & 0.006 & 0.197 & 0.170 & 0.0268 & $28.3\times$ \\
+  $5.0$ & 0.113 & 0.428 & 0.428 & 0.0268 & $3.8\times$ \\
+  $10.0$ & 0.377 & 1.000 & 1.000 & 0.0268 & $2.7\times$ \\
+  $15.0$ & 0.612 & 1.000 & 1.000 & 0.0268 & $1.6\times$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize The (g vs r) column accumulates the running maximum gap between the joint geometry and render layers; its final value 0.0268 is the self-consistency bound showing the render predicate is faithful. The rightmost column is a RATIO (not a percentage): it reaches $\approx36.0\times$ at $z_t=0.3$\,m and stays in $1.6$--$2.7\times$ for $z_t\ge10$\,m, far above the D2 threshold of $20\%$. D2 is therefore NOT claimed --- the divergence comes from the two pipelines' differing reading, not from the render predicate (see Limitation 4).}
+\end{table}

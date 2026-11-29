@@ -1,0 +1,89 @@
+# NOTICE
+
+Third-party attribution, redistribution boundaries, and contact details for the
+package accompanying *Why Overhead Vantage Points Fail on Tall Targets: A
+Height-Layer Lock in Air-Ground Coverage*.
+
+---
+
+## 1. What this package licenses
+
+| Path | License | File |
+|---|---|---|
+| `code/` | MIT | `LICENSE` |
+| `results/`, `figures/`, `scenarios/` | CC BY 4.0 | `LICENSE-DATA` |
+
+Third-party material is not covered by either license and is described below.
+
+---
+
+## 2. Third-party sources referenced by the work
+
+### 2.1 AU-AIR
+
+Bozcan and Kayacan, *AU-AIR: A Multi-modal Unmanned Aerial Vehicle Dataset for
+Low Altitude Object Detection*, IEEE ICRA 2020, arXiv:2001.11737.
+
+- **License:** CC BY 4.0. Redistribution is permitted with attribution.
+- **Redistribution status here:** the **raw imagery and annotations are NOT
+  included** in this package. Only aggregate, derived quantities are shipped,
+  under `results/validation/`.
+- **Obtain the raw data from the original provider** and cite the paper above.
+- **Why the aggregate is enough:** the derived tables record the altitude bins,
+  frame counts, instance counts, and median bounding-box geometry. These are the
+  quantities the manuscript uses. The original imagery is needed only to
+  recompute them from scratch.
+
+### 2.2 ISPRS / EuroSDR high-density aerial campaign, Dortmund block
+
+Nex, Gerke, Remondino, Przybilla, Bäumker and Zurhorst, *ISPRS Benchmark for
+Multi-platform Photogrammetry*, ISPRS Annals, 2015.
+
+- **License:** non-standard. Registration is required, and the terms of use
+  forbid redistribution (`redistributable: false`, `commercial_use: false`).
+- **Redistribution status here:** **no raw data of this campaign is included in
+  this package, in any form.** No imagery, no ground control points, no laser
+  scanning point clouds.
+- **What may ship, and only after our own computation:** visibility curves and
+  aggregate statistics that we compute ourselves from a locally held copy. These
+  are our outputs, not a redistribution of the source data.
+- **Attribution requirement:** the provider's acknowledgement text must be
+  reproduced verbatim in any publication that uses the campaign, together with
+  the citation above.
+
+> If a `results/validation/dortmund_*` file is absent from this package, the
+> corresponding validation had not been completed at the time of deposit. The
+> manuscript states which validation results are present.
+
+---
+
+## 3. What this package deliberately excludes
+
+| Excluded material | Reason |
+|---|---|
+| Raw imagery and annotations of AU-AIR | Kept as derived aggregates only, to keep the package small and the licensing unambiguous |
+| Any raw data of the ISPRS/EuroSDR campaign | Redistribution is prohibited by the provider's terms |
+| Datasets, models or metrics from a companion study on heterogeneous cross-view association | The two studies are independent by design; no asset is shared |
+| The scene engine, `gen_data.py` and `occlusion.py` | Shared with an unrelated tracking study by the same authors and written in that study's working vocabulary; shipped output only |
+| The image renderer `carlaair_render` | Site-specific, graphics-card dependent, and provided by the site that produced the image-level grid |
+| Robot middleware, simulator binaries and workspace configuration from the shared research platform | Out of scope for this manuscript |
+| Superseded result snapshots and archived pre-fix runs | They would conflict with the values reported in the paper and break provenance |
+
+### 3.1 On the two modules that are shipped from the authors' own toolchain
+
+`code/risk_gate.py` and `code/soft_render.py` are the authors' own gate logic and
+renderer. They are redistributed verbatim under the same MIT license as the rest
+of `code/`, comments included, so that the visibility bookkeeping behind the L0,
+L1 and L2 partition can be audited line by line. Their comments are working notes
+and are not claims of this manuscript. Neither file carries any dataset, model
+weight or evaluation metric, and neither imports anything beyond `numpy` and the
+Python standard library at import time.
+
+---
+
+## 4. Contact
+
+Correspondence about this package, including requests for clarification or for
+material that is not redistributed here, should be addressed to the corresponding
+author of the manuscript, whose affiliation and e-mail address appear on the title
+page of the paper.

@@ -1,0 +1,149 @@
+{
+  "kind": "P5_precision_boundary_render_layer",
+  "seed_base": 20260919,
+  "scenes": 40,
+  "elapsed_s": 546.6,
+  "verdicts": [
+    {
+      "probe": "L3-06",
+      "D4_pass": true,
+      "note": "盲带随 zt 单调升、随 hu 微调；渲染层矩阵逐格≈几何级"
+    },
+    {
+      "probe": "L3-05",
+      "D5_pass": true,
+      "D5_detail": [
+        {
+          "z_t": 10.0,
+          "pitch2": -30.0,
+          "eff_h2": 3.0,
+          "uav2_unique_render_eff": 0.0576,
+          "uav2_unique_render_mirror": 0.1292,
+          "D5_pass": false,
+          "counts_for_D5": false
+        },
+        {
+          "z_t": 10.0,
+          "pitch2": 55.0,
+          "eff_h2": 30.0,
+          "uav2_unique_render_eff": 0.2267,
+          "uav2_unique_render_mirror": 0.0,
+          "D5_pass": true,
+          "counts_for_D5": true
+        },
+        {
+          "z_t": 15.0,
+          "pitch2": -30.0,
+          "eff_h2": 3.0,
+          "uav2_unique_render_eff": 0.0146,
+          "uav2_unique_render_mirror": 0.041,
+          "D5_pass": false,
+          "counts_for_D5": false
+        },
+        {
+          "z_t": 15.0,
+          "pitch2": 55.0,
+          "eff_h2": 30.0,
+          "uav2_unique_render_eff": 0.401,
+          "uav2_unique_render_mirror": 0.0,
+          "D5_pass": true,
+          "counts_for_D5": true
+        }
+      ],
+      "note": "高度分离第二视角独特贡献 > 同高度镜像：破高度约束(Prop 2)"
+    },
+    {
+      "probe": "L3-07",
+      "D4_pass": true,
+      "agg": [
+        {
+          "fov": 45.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3156
+        },
+        {
+          "fov": 60.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3177
+        },
+        {
+          "fov": 90.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208
+        },
+        {
+          "fov": 120.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3229
+        }
+      ],
+      "note": "uav_fov 改变投影但不闭合裂缝；渲染层 L2 趋势=几何级"
+    },
+    {
+      "probe": "L3-09",
+      "D4_pass": true,
+      "agg": [
+        {
+          "fov": 45.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3208
+        },
+        {
+          "fov": 60.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3156
+        },
+        {
+          "fov": 90.0,
+          "L2_bestFeasible_geom": 1.0,
+          "L2_bestFeasible_render": 1.0,
+          "max_abs": 0.0,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3177
+        },
+        {
+          "fov": 120.0,
+          "L2_bestFeasible_geom": 0.93,
+          "L2_bestFeasible_render": 0.9321,
+          "max_abs": 0.0021,
+          "D4_pass": true,
+          "feas_frac_mean": 0.3167
+        }
+      ],
+      "note": "ugv_fov 改变 UGV 投影；渲染层 L2 趋势=几何级"
+    },
+    {
+      "probe": "L3-11",
+      "D3": {
+        "L2_invariant_across_clearance": true,
+        "feas_frac_monotonic_down": true,
+        "D4_pass": true
+      },
+      "note": "clearance 升→feas 单调降；Δ=C_A−C_B 跨档不变"
+    },
+    {
+      "probe": "L3-12",
+      "D2_pass": false,
+      "max_rel_dev": 35.0,
+      "note": "解析/实测偏差 ≤20% 验收"
+    }
+  ]
+}

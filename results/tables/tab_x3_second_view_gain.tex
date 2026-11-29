@@ -1,0 +1,22 @@
+% 自动生成 by gen_l3_tables.py —— 请勿手改
+% LaTeX deps: \usepackage{booktabs}
+% 源: 02_evidence/l3_p5/l3_05_height_diverse.json (D5_detail + 2560 rows)
+% 控宽（2026-10-10）：6 列含长文本单元格，10pt 下溢出 20.7pt，降一档字号。
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{L3-05: unique visibility contributed by the second viewpoint, render layer. At $z_t\ge10$\,m a single UAV is already genuinely blind; placing the second camera \emph{above} the target looking down recovers a substantial exclusive contribution, whereas placing it below is worse than simply duplicating the altitude of the first UAV.}
+\label{tab:x3_second_view_gain}
+\begin{tabular}{cccccc}
+\toprule
+$z_t$ (m) & attitude & $h_2$ (m) & unique $L_2^{\rm render}$ & mirror $h_2{=}6$\,m & D5 \\
+\midrule
+  $10$ & down $+55^\circ$ & $30$ (above target) & 0.2267 & 0.0000 & \checkmark \\
+  $15$ & down $+55^\circ$ & $30$ (above target) & 0.4010 & 0.0000 & \checkmark \\
+  $10$ & up $-30^\circ$ & $3$ (below target) & 0.0576 & 0.1292 & n/a \\
+  $15$ & up $-30^\circ$ & $3$ (below target) & 0.0146 & 0.0410 & n/a \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize ``Unique'' is the visible mass reached by the second UAV and by no other platform. The mirror column is the same measurement with $h_2$ collapsed to the reference altitude $6$\,m, i.e\ the naive idea of just adding a second camera at the same height. Up-looking configurations are marked n/a for D5 not because they fail numerically but because they are dominated: their unique contribution (0.0576, 0.0146) is \emph{below} the same-altitude mirror (0.1292, 0.0410), so altitude separation --- not merely a second viewpoint --- is what closes the crack. This is the caveat we report rather than hide. $N=40$ scenes per row, all recomputed from raw scene logs.}
+\end{table}

@@ -1,0 +1,45 @@
+% 自动生成 by gen_l3_tables.py —— 请勿手改
+% LaTeX deps: \usepackage{booktabs}
+%             \usepackage{graphicx}   (for \resizebox)
+% 源: 02_evidence/l3_delta_full/l3_delta_summary.json + 90 份 per-cell CSV (N=40/格)
+% 逐格统计量全部由 per-cell CSV 的 40 行原始数据重算；bootstrap CI 沿用 summary 值。
+\begin{table}[t]
+\centering
+\caption{Main result over the full $6\times3\times5$ grid ($c_{\rm ceil} \times$ density $\times z_t$, $N=40$ scenes per cell, $90$ cells in total). $\Delta$ is the extremal signed change in coverage between configurations A and B (Eq.~\eqref{eq:delta}); $\bar{\Delta}$ is the non-extremal cross-layer discriminator of Eq.~\eqref{eq:bardelta}, given its own two columns --- the two are never interchangeable. The gap column is the per-scene mean absolute difference $|\Delta^{\rm render}-\Delta^{\rm geom}|$, i.e. the self-consistency gap between the two predicates.}
+\label{tab:x1_delta_full_grid}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+$c_{\rm ceil}$ & density & $\Delta^{\rm geom}$ & $\Delta^{\rm render}$ & $\bar{\Delta}^{\rm geom}$ & $\bar{\Delta}^{\rm render}$ & mean gap & max gap & sat. & CI$\not\ni0$ & cells \\
+\midrule
+  $0$ & sparse & 0.0000 & 0.0000 & -0.0038 & -0.0038 & 0.0000 & 0.0000 & 0 & 0 & 5 \\
+   & medium & 0.0002 & 0.0000 & -0.0095 & -0.0096 & 0.0002 & 0.0010 & 0 & 0 & 5 \\
+   & dense & 0.0000 & 0.0000 & -0.0145 & -0.0145 & 0.0000 & 0.0000 & 0 & 0 & 5 \\
+\midrule
+  $4$ & sparse & 0.7374 & 0.7360 & 0.3728 & 0.3718 & 0.0022 & 0.0090 & 2 & 5 & 5 \\
+   & medium & 0.7992 & 0.8032 & 0.4251 & 0.4310 & 0.0132 & 0.0403 & 2 & 5 & 5 \\
+   & dense & 0.7914 & 0.7999 & 0.4185 & 0.4283 & 0.0121 & 0.0358 & 2 & 5 & 5 \\
+\midrule
+  $6$ & sparse & 0.6256 & 0.6253 & 0.2885 & 0.2885 & 0.0048 & 0.0156 & 2 & 5 & 5 \\
+   & medium & 0.6250 & 0.6240 & 0.2915 & 0.2912 & 0.0081 & 0.0271 & 2 & 5 & 5 \\
+   & dense & 0.6512 & 0.6440 & 0.3000 & 0.2977 & 0.0149 & 0.0569 & 2 & 5 & 5 \\
+\midrule
+  $8$ & sparse & 0.4744 & 0.4729 & 0.2422 & 0.2416 & 0.0015 & 0.0052 & 2 & 4 & 5 \\
+   & medium & 0.4888 & 0.4877 & 0.2405 & 0.2406 & 0.0025 & 0.0073 & 2 & 5 & 5 \\
+   & dense & 0.5063 & 0.5032 & 0.2355 & 0.2343 & 0.0065 & 0.0170 & 2 & 5 & 5 \\
+\midrule
+  $12$ & sparse & 0.4106 & 0.4101 & 0.1869 & 0.1867 & 0.0008 & 0.0021 & 1 & 3 & 5 \\
+   & medium & 0.4122 & 0.4117 & 0.1855 & 0.1848 & 0.0025 & 0.0094 & 1 & 4 & 5 \\
+   & dense & 0.4251 & 0.4212 & 0.1882 & 0.1862 & 0.0053 & 0.0149 & 1 & 5 & 5 \\
+\midrule
+  $20$ & sparse & 0.2097 & 0.2087 & 0.1112 & 0.1111 & 0.0014 & 0.0069 & 0 & 3 & 5 \\
+   & medium & 0.1867 & 0.1864 & 0.1028 & 0.1018 & 0.0003 & 0.0014 & 0 & 2 & 5 \\
+   & dense & 0.2144 & 0.2132 & 0.1030 & 0.1023 & 0.0023 & 0.0094 & 0 & 3 & 5 \\
+\midrule
+  \multicolumn{2}{l}{\textbf{Overall}} & 0.4199 & 0.4193 & 0.2036 & 0.2039 & 0.0044 & 0.0569 & 21 & 64 & 90 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize All statistics are recomputed from the raw per-cell CSVs rather than read off the aggregates, and every cell clears its internal self-check ($3600/3600$). Saturated cells sit at $\Delta=1$, and the extremal $\Delta$ is negative on no cell at all. The non-extremal $\bar{\Delta}$ --- reported in its own two columns because it is a cross-layer discriminator, not a planner quantity --- behaves differently: its grid mean is $0.2036$ (geom) and $0.2039$ (render), and it is negative on 15 of 90 cells (all at $c_{\rm ceil}=0$), so the non-negativity claim must not be transferred from $\Delta$ to $\bar{\Delta}$. Cells whose bootstrap $95\%$ CI excludes zero are $64/90$ (71\%), whereas cells reaching significance under the stricter, distribution-free one-sided sign test are $40/90$ --- identical under the two predicates, and a strict subset of the CI set. We report both criteria rather than the more favourable one, so the sign of $\Delta$ is resolved on most of the grid but not all of it --- we do not claim universality. The largest self-consistency gap is 0.0569 at cell \texttt{c6\_dense\_z2}. Because this table collapses the $z_t$ dimension, the complete $90$-cell per-level listing is given cell by cell in Table~\ref{tab:x1_detail_full_grid} of Appendix~\ref{app:x1_detail}; the machine-readable form carrying all $20$ fields is \texttt{tab\_x1\_delta\_full\_grid.csv}.}
+\end{table}

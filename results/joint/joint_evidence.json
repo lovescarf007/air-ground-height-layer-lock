@@ -1,0 +1,7801 @@
+{
+  "meta": {
+    "kind": "structcrack_joint_2x2",
+    "note": "L2(双盲)=1-union，精确恒等式，无独立性假设；C_A/C_B 是同一并集量在「最优站位/最优可行站位」下的两个版本",
+    "seed_rule": "base + scene*7919 + cfg*1009 + z_idx*101",
+    "seed_base": 20260919,
+    "scenes": 40,
+    "heights": [
+      0.3,
+      2.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "uav_hs": [
+      3.0,
+      4.5,
+      6.0,
+      7.5,
+      9.0,
+      12.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0
+    ],
+    "ceilings": [
+      0.0,
+      4.0,
+      6.0,
+      8.0,
+      12.0,
+      20.0
+    ],
+    "densities": [
+      "sparse",
+      "medium",
+      "dense"
+    ],
+    "clearance": 0.6,
+    "uav_h_min": 1.0,
+    "uav_h_max": 40.0,
+    "unified": {
+      "frames": 12,
+      "dt": 0.25,
+      "max_objs": 3,
+      "motive": "mix",
+      "jitter": 0.3,
+      "uav_pitch": 55.0,
+      "uav_side": 60.0,
+      "follow_lag": 0.35,
+      "W": 320,
+      "H": 200
+    },
+    "gen_dir": "D:\\migrate_to_4090\\code\\occl_coop_track\\tools",
+    "occ_dir": "D:\\migrate_to_4090_round2\\40_仿真采集\\nodes",
+    "elapsed_s": 316.0
+  },
+  "rows": [
+    {
+      "cfg": "ceil0_sparse",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.004861,
+        "std": 0.01978,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.004861,
+        "std": 0.01978,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.026528,
+        "std": 0.040227,
+        "ci_lo": 0.015174,
+        "ci_hi": 0.039618,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.995139,
+        "std": 0.01978,
+        "ci_lo": 0.988194,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.995139,
+        "std": 0.01978,
+        "ci_lo": 0.988194,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.973472,
+        "std": 0.040227,
+        "ci_lo": 0.960382,
+        "ci_hi": 0.984826,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.821528,
+        "std": 0.198661,
+        "ci_lo": 0.759028,
+        "ci_hi": 0.882292,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.762153,
+        "std": 0.22781,
+        "ci_lo": 0.690972,
+        "ci_hi": 0.83125,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.588542,
+        "std": 0.369568,
+        "ci_lo": 0.475,
+        "ci_hi": 0.702778,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.007292,
+      "L2_typology_frac": {
+        "occ": 0.4286,
+        "cov": 0.0,
+        "mix": 0.5714
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0042,
+        "ugv_fov": 0.2948,
+        "uav_occ": 0.0354,
+        "uav_fov": 0.175
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.99,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_sparse",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.004167,
+        "std": 0.022284,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.004167,
+        "std": 0.022284,
+        "ci_lo": 0.0,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.083611,
+        "std": 0.068047,
+        "ci_lo": 0.063645,
+        "ci_hi": 0.10507,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.995833,
+        "std": 0.022284,
+        "ci_lo": 0.988194,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.995833,
+        "std": 0.022284,
+        "ci_lo": 0.988194,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.916389,
+        "std": 0.068047,
+        "ci_lo": 0.89493,
+        "ci_hi": 0.936355,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.916667,
+        "std": 0.133736,
+        "ci_lo": 0.874306,
+        "ci_hi": 0.956944,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.439931,
+        "std": 0.274453,
+        "ci_lo": 0.355556,
+        "ci_hi": 0.526398,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.360764,
+        "std": 0.322265,
+        "ci_lo": 0.263889,
+        "ci_hi": 0.464236,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.005682,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 1.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0303,
+        "ugv_fov": 0.5426,
+        "uav_occ": 0.0208,
+        "uav_fov": 0.0881
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.995,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_sparse",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.330347,
+        "std": 0.044496,
+        "ci_lo": 0.317256,
+        "ci_hi": 0.344549,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.669653,
+        "std": 0.044496,
+        "ci_lo": 0.655451,
+        "ci_hi": 0.682744,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.979167,
+        "std": 0.077234,
+        "ci_lo": 0.954167,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.029167,
+        "std": 0.105999,
+        "ci_lo": 0.0,
+        "ci_hi": 0.066667,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.008333,
+        "std": 0.052705,
+        "ci_lo": 0.0,
+        "ci_hi": 0.025,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0142,
+        "ugv_fov": 0.9492,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0285
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.99,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_sparse",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.612812,
+        "std": 0.022306,
+        "ci_lo": 0.606458,
+        "ci_hi": 0.620244,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.387188,
+        "std": 0.022306,
+        "ci_lo": 0.379756,
+        "ci_hi": 0.393542,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0095,
+        "ugv_fov": 0.9905,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.99,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_sparse",
+      "ceiling": 0.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.781389,
+        "std": 0.019069,
+        "ci_lo": 0.775312,
+        "ci_hi": 0.78698,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.218611,
+        "std": 0.019069,
+        "ci_lo": 0.21302,
+        "ci_hi": 0.224687,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.05,
+        "ugv_fov": 0.95,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.9925,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_medium",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.018056,
+        "std": 0.059194,
+        "ci_lo": 0.004167,
+        "ci_hi": 0.038194,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.017014,
+        "std": 0.053606,
+        "ci_lo": 0.004167,
+        "ci_hi": 0.035764,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.058368,
+        "std": 0.075459,
+        "ci_lo": 0.037187,
+        "ci_hi": 0.082639,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.981944,
+        "std": 0.059194,
+        "ci_lo": 0.961806,
+        "ci_hi": 0.995833,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.982986,
+        "std": 0.053606,
+        "ci_lo": 0.964236,
+        "ci_hi": 0.995833,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.941632,
+        "std": 0.075459,
+        "ci_lo": 0.917361,
+        "ci_hi": 0.962813,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.867361,
+        "std": 0.207488,
+        "ci_lo": 0.799306,
+        "ci_hi": 0.925694,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.673264,
+        "std": 0.287731,
+        "ci_lo": 0.585417,
+        "ci_hi": 0.757648,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.558681,
+        "std": 0.356417,
+        "ci_lo": 0.448264,
+        "ci_hi": 0.664939,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.023026,
+      "L2_typology_frac": {
+        "occ": 0.7619,
+        "cov": 0.0,
+        "mix": 0.2381
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0965,
+        "ugv_fov": 0.3037,
+        "uav_occ": 0.0658,
+        "uav_fov": 0.0877
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.9725,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_medium",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.005208,
+        "std": 0.019309,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.005208,
+        "std": 0.019309,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.011806,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.082917,
+        "std": 0.064092,
+        "ci_lo": 0.063888,
+        "ci_hi": 0.103577,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.994792,
+        "std": 0.019309,
+        "ci_lo": 0.988194,
+        "ci_hi": 0.999306,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.994792,
+        "std": 0.019309,
+        "ci_lo": 0.988194,
+        "ci_hi": 0.999306,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.917083,
+        "std": 0.064092,
+        "ci_lo": 0.896423,
+        "ci_hi": 0.936112,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.877778,
+        "std": 0.150156,
+        "ci_lo": 0.831597,
+        "ci_hi": 0.921528,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.408333,
+        "std": 0.271252,
+        "ci_lo": 0.327431,
+        "ci_hi": 0.493403,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.291319,
+        "std": 0.294199,
+        "ci_lo": 0.202422,
+        "ci_hi": 0.385773,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.007028,
+      "L2_typology_frac": {
+        "occ": 0.1429,
+        "cov": 0.0,
+        "mix": 0.8571
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0934,
+        "ugv_fov": 0.494,
+        "uav_occ": 0.0361,
+        "uav_fov": 0.1114
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.9725,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_medium",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.344653,
+        "std": 0.05173,
+        "ci_lo": 0.329931,
+        "ci_hi": 0.360903,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.655347,
+        "std": 0.05173,
+        "ci_lo": 0.639097,
+        "ci_hi": 0.670069,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.00625,
+        "std": 0.029159,
+        "ci_lo": 0.0,
+        "ci_hi": 0.016667,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.00625,
+        "std": 0.029159,
+        "ci_lo": 0.0,
+        "ci_hi": 0.016667,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0802,
+        "ugv_fov": 0.9103,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.975,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_medium",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.616979,
+        "std": 0.021428,
+        "ci_lo": 0.610624,
+        "ci_hi": 0.62382,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.383021,
+        "std": 0.021428,
+        "ci_lo": 0.37618,
+        "ci_hi": 0.389376,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1147,
+        "ugv_fov": 0.8853,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.985,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_medium",
+      "ceiling": 0.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.784549,
+        "std": 0.016118,
+        "ci_lo": 0.779514,
+        "ci_hi": 0.789375,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.215451,
+        "std": 0.016118,
+        "ci_lo": 0.210625,
+        "ci_hi": 0.220486,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0976,
+        "ugv_fov": 0.9024,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.98,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_dense",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.032639,
+        "std": 0.064653,
+        "ci_lo": 0.014583,
+        "ci_hi": 0.053819,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.032639,
+        "std": 0.064653,
+        "ci_lo": 0.014583,
+        "ci_hi": 0.053819,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.085347,
+        "std": 0.12127,
+        "ci_lo": 0.05,
+        "ci_hi": 0.123959,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.967361,
+        "std": 0.064653,
+        "ci_lo": 0.946181,
+        "ci_hi": 0.985417,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.967361,
+        "std": 0.064653,
+        "ci_lo": 0.946181,
+        "ci_hi": 0.985417,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.914653,
+        "std": 0.12127,
+        "ci_lo": 0.876041,
+        "ci_hi": 0.95,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.804861,
+        "std": 0.225294,
+        "ci_lo": 0.731241,
+        "ci_hi": 0.869444,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.680208,
+        "std": 0.32014,
+        "ci_lo": 0.582639,
+        "ci_hi": 0.778134,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.517708,
+        "std": 0.386132,
+        "ci_lo": 0.404149,
+        "ci_hi": 0.635434,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.040509,
+      "L2_typology_frac": {
+        "occ": 0.6286,
+        "cov": 0.0,
+        "mix": 0.3714
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1227,
+        "ugv_fov": 0.3056,
+        "uav_occ": 0.1505,
+        "uav_fov": 0.0637
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.955,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_dense",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.017708,
+        "std": 0.049927,
+        "ci_lo": 0.004514,
+        "ci_hi": 0.034036,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.017708,
+        "std": 0.049927,
+        "ci_lo": 0.004514,
+        "ci_hi": 0.034036,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.115764,
+        "std": 0.10785,
+        "ci_lo": 0.085,
+        "ci_hi": 0.149029,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.982292,
+        "std": 0.049927,
+        "ci_lo": 0.965964,
+        "ci_hi": 0.995486,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.982292,
+        "std": 0.049927,
+        "ci_lo": 0.965964,
+        "ci_hi": 0.995486,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.884236,
+        "std": 0.10785,
+        "ci_lo": 0.850971,
+        "ci_hi": 0.915,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.875347,
+        "std": 0.190733,
+        "ci_lo": 0.815625,
+        "ci_hi": 0.930217,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.402431,
+        "std": 0.318917,
+        "ci_lo": 0.306944,
+        "ci_hi": 0.501389,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.295486,
+        "std": 0.296835,
+        "ci_lo": 0.210069,
+        "ci_hi": 0.389236,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.012658,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0833,
+        "mix": 0.9167
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1097,
+        "ugv_fov": 0.4937,
+        "uav_occ": 0.0549,
+        "uav_fov": 0.0654
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.9575,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_dense",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.355104,
+        "std": 0.0589,
+        "ci_lo": 0.337778,
+        "ci_hi": 0.373613,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.644896,
+        "std": 0.0589,
+        "ci_lo": 0.626387,
+        "ci_hi": 0.662222,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.991667,
+        "std": 0.052705,
+        "ci_lo": 0.975,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.019444,
+        "std": 0.063903,
+        "ci_lo": 0.002778,
+        "ci_hi": 0.041667,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.011111,
+        "std": 0.038675,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.025,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.2155,
+        "ugv_fov": 0.7577,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0115
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.965,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_dense",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.619792,
+        "std": 0.025406,
+        "ci_lo": 0.612535,
+        "ci_hi": 0.628334,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.380208,
+        "std": 0.025406,
+        "ci_lo": 0.371666,
+        "ci_hi": 0.387465,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1014,
+        "ugv_fov": 0.8986,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.97,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil0_dense",
+      "ceiling": 0.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.783056,
+        "std": 0.016292,
+        "ci_lo": 0.777915,
+        "ci_hi": 0.787813,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.216944,
+        "std": 0.016292,
+        "ci_lo": 0.212188,
+        "ci_hi": 0.222085,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1235,
+        "ugv_fov": 0.8765,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.975,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil4_sparse",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.138492,
+        "std": 0.178453,
+        "ci_lo": 0.082143,
+        "ci_hi": 0.196032,
+        "n": 35
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.001042,
+        "std": 0.006588,
+        "ci_lo": 0.0,
+        "ci_hi": 0.003125,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.033056,
+        "std": 0.053748,
+        "ci_lo": 0.018056,
+        "ci_hi": 0.050833,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.861508,
+        "std": 0.178453,
+        "ci_lo": 0.803968,
+        "ci_hi": 0.917857,
+        "n": 35
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.998958,
+        "std": 0.006588,
+        "ci_lo": 0.996875,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.966944,
+        "std": 0.053748,
+        "ci_lo": 0.949167,
+        "ci_hi": 0.981944,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.617857,
+        "std": 0.382836,
+        "ci_lo": 0.494841,
+        "ci_hi": 0.739286,
+        "n": 35
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.763492,
+        "std": 0.251775,
+        "ci_lo": 0.684107,
+        "ci_hi": 0.841667,
+        "n": 35
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.519841,
+        "std": 0.448046,
+        "ci_lo": 0.376171,
+        "ci_hi": 0.659137,
+        "n": 35
+      },
+      "L2_pooled_at_best_feasible": 0.174444,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9682,
+        "mix": 0.0318
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0044,
+        "ugv_fov": 0.2933,
+        "uav_occ": 0.0044,
+        "uav_fov": 0.4711
+      },
+      "n_scenes_no_feasible": 5,
+      "feasible_hu_frac": 0.0875,
+      "frac_empty_feasible": 0.125
+    },
+    {
+      "cfg": "ceil4_sparse",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.39892,
+        "std": 0.294714,
+        "ci_lo": 0.299769,
+        "ci_hi": 0.494994,
+        "n": 36
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.004861,
+        "std": 0.030744,
+        "ci_lo": 0.0,
+        "ci_hi": 0.014583,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.064688,
+        "std": 0.057531,
+        "ci_lo": 0.047569,
+        "ci_hi": 0.083196,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.60108,
+        "std": 0.294714,
+        "ci_lo": 0.505006,
+        "ci_hi": 0.700231,
+        "n": 36
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.995139,
+        "std": 0.030744,
+        "ci_lo": 0.985417,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.935312,
+        "std": 0.057531,
+        "ci_lo": 0.916804,
+        "ci_hi": 0.952431,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.373843,
+        "std": 0.41528,
+        "ci_lo": 0.245756,
+        "ci_hi": 0.516995,
+        "n": 36
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.454861,
+        "std": 0.303626,
+        "ci_lo": 0.358015,
+        "ci_hi": 0.55787,
+        "n": 36
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.227623,
+        "std": 0.35041,
+        "ci_lo": 0.123437,
+        "ci_hi": 0.35108,
+        "n": 36
+      },
+      "L2_pooled_at_best_feasible": 0.451389,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.941,
+        "mix": 0.059
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0208,
+        "ugv_fov": 0.5243,
+        "uav_occ": 0.0093,
+        "uav_fov": 0.7407
+      },
+      "n_scenes_no_feasible": 4,
+      "feasible_hu_frac": 0.09,
+      "frac_empty_feasible": 0.1
+    },
+    {
+      "cfg": "ceil4_sparse",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.986111,
+        "std": 0.042776,
+        "ci_lo": 0.970679,
+        "ci_hi": 0.998457,
+        "n": 36
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.337292,
+        "std": 0.050054,
+        "ci_lo": 0.322569,
+        "ci_hi": 0.353507,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.013889,
+        "std": 0.042776,
+        "ci_lo": 0.001543,
+        "ci_hi": 0.029321,
+        "n": 36
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.662708,
+        "std": 0.050054,
+        "ci_lo": 0.646493,
+        "ci_hi": 0.677431,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.013889,
+        "std": 0.042776,
+        "ci_lo": 0.001543,
+        "ci_hi": 0.029321,
+        "n": 36
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "L2_pooled_at_best_feasible": 0.979167,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9858,
+        "mix": 0.0142
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0139,
+        "ugv_fov": 0.9653,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 4,
+      "feasible_hu_frac": 0.09,
+      "frac_empty_feasible": 0.1
+    },
+    {
+      "cfg": "ceil4_sparse",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 39
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.612882,
+        "std": 0.021763,
+        "ci_lo": 0.606632,
+        "ci_hi": 0.62014,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 39
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.387118,
+        "std": 0.021763,
+        "ci_lo": 0.37986,
+        "ci_hi": 0.393368,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 39
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 39
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 39
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.973,
+        "mix": 0.027
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.027,
+        "ugv_fov": 0.973,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 1,
+      "feasible_hu_frac": 0.0975,
+      "frac_empty_feasible": 0.025
+    },
+    {
+      "cfg": "ceil4_sparse",
+      "ceiling": 4.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 36
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.780799,
+        "std": 0.015713,
+        "ci_lo": 0.776042,
+        "ci_hi": 0.785556,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.219201,
+        "std": 0.015713,
+        "ci_lo": 0.214444,
+        "ci_hi": 0.223958,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 36
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9251,
+        "mix": 0.0749
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0749,
+        "ugv_fov": 0.9251,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 4,
+      "feasible_hu_frac": 0.09,
+      "frac_empty_feasible": 0.1
+    },
+    {
+      "cfg": "ceil4_medium",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.257663,
+        "std": 0.294852,
+        "ci_lo": 0.159483,
+        "ci_hi": 0.364476,
+        "n": 29
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.025347,
+        "std": 0.071852,
+        "ci_lo": 0.005556,
+        "ci_hi": 0.049653,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.069479,
+        "std": 0.122828,
+        "ci_lo": 0.036353,
+        "ci_hi": 0.11028,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.742337,
+        "std": 0.294852,
+        "ci_lo": 0.635524,
+        "ci_hi": 0.840517,
+        "n": 29
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.974653,
+        "std": 0.071852,
+        "ci_lo": 0.950347,
+        "ci_hi": 0.994444,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.930521,
+        "std": 0.122828,
+        "ci_lo": 0.88972,
+        "ci_hi": 0.963647,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.537835,
+        "std": 0.38141,
+        "ci_lo": 0.402287,
+        "ci_hi": 0.673372,
+        "n": 29
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.6159,
+        "std": 0.321557,
+        "ci_lo": 0.500946,
+        "ci_hi": 0.729406,
+        "n": 29
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.411398,
+        "std": 0.421801,
+        "ci_lo": 0.262931,
+        "ci_hi": 0.561303,
+        "n": 29
+      },
+      "L2_pooled_at_best_feasible": 0.319672,
+      "L2_typology_frac": {
+        "occ": 0.1282,
+        "cov": 0.4957,
+        "mix": 0.3761
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1585,
+        "ugv_fov": 0.3005,
+        "uav_occ": 0.0888,
+        "uav_fov": 0.4658
+      },
+      "n_scenes_no_feasible": 11,
+      "feasible_hu_frac": 0.0725,
+      "frac_empty_feasible": 0.275
+    },
+    {
+      "cfg": "ceil4_medium",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.46047,
+        "std": 0.279155,
+        "ci_lo": 0.358974,
+        "ci_hi": 0.565171,
+        "n": 26
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.058681,
+        "std": 0.142735,
+        "ci_lo": 0.020833,
+        "ci_hi": 0.10625,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.129688,
+        "std": 0.144452,
+        "ci_lo": 0.089892,
+        "ci_hi": 0.17639,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.53953,
+        "std": 0.279155,
+        "ci_lo": 0.434829,
+        "ci_hi": 0.641026,
+        "n": 26
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.941319,
+        "std": 0.142735,
+        "ci_lo": 0.89375,
+        "ci_hi": 0.979167,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.870313,
+        "std": 0.144452,
+        "ci_lo": 0.82361,
+        "ci_hi": 0.910108,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.34562,
+        "std": 0.323687,
+        "ci_lo": 0.227017,
+        "ci_hi": 0.467441,
+        "n": 26
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.376068,
+        "std": 0.284852,
+        "ci_lo": 0.27297,
+        "ci_hi": 0.482919,
+        "n": 26
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.182158,
+        "std": 0.271465,
+        "ci_lo": 0.088662,
+        "ci_hi": 0.29168,
+        "n": 26
+      },
+      "L2_pooled_at_best_feasible": 0.488562,
+      "L2_typology_frac": {
+        "occ": 0.0067,
+        "cov": 0.7793,
+        "mix": 0.214
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.067,
+        "ugv_fov": 0.5458,
+        "uav_occ": 0.0703,
+        "uav_fov": 0.6242
+      },
+      "n_scenes_no_feasible": 14,
+      "feasible_hu_frac": 0.065,
+      "frac_empty_feasible": 0.35
+    },
+    {
+      "cfg": "ceil4_medium",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.959677,
+        "std": 0.099339,
+        "ci_lo": 0.922021,
+        "ci_hi": 0.989247,
+        "n": 31
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.356181,
+        "std": 0.067353,
+        "ci_lo": 0.336701,
+        "ci_hi": 0.377119,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.040323,
+        "std": 0.099339,
+        "ci_lo": 0.010753,
+        "ci_hi": 0.077979,
+        "n": 31
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.643819,
+        "std": 0.067353,
+        "ci_lo": 0.622881,
+        "ci_hi": 0.663299,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.040323,
+        "std": 0.099339,
+        "ci_lo": 0.010753,
+        "ci_hi": 0.077979,
+        "n": 31
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "L2_pooled_at_best_feasible": 0.945312,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9215,
+        "mix": 0.0785
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0742,
+        "ugv_fov": 0.8711,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 9,
+      "feasible_hu_frac": 0.0775,
+      "frac_empty_feasible": 0.225
+    },
+    {
+      "cfg": "ceil4_medium",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 31
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.616076,
+        "std": 0.021422,
+        "ci_lo": 0.609896,
+        "ci_hi": 0.623125,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.383924,
+        "std": 0.021422,
+        "ci_lo": 0.376875,
+        "ci_hi": 0.390104,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 31
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9303,
+        "mix": 0.0697
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0697,
+        "ugv_fov": 0.9303,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 9,
+      "feasible_hu_frac": 0.0775,
+      "frac_empty_feasible": 0.225
+    },
+    {
+      "cfg": "ceil4_medium",
+      "ceiling": 4.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 28
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.782882,
+        "std": 0.017896,
+        "ci_lo": 0.777117,
+        "ci_hi": 0.78816,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.217118,
+        "std": 0.017896,
+        "ci_lo": 0.21184,
+        "ci_hi": 0.222883,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8796,
+        "mix": 0.1204
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1204,
+        "ugv_fov": 0.8796,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 12,
+      "feasible_hu_frac": 0.07,
+      "frac_empty_feasible": 0.3
+    },
+    {
+      "cfg": "ceil4_dense",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.234195,
+        "std": 0.242523,
+        "ci_lo": 0.148455,
+        "ci_hi": 0.321839,
+        "n": 29
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.039931,
+        "std": 0.082928,
+        "ci_lo": 0.015972,
+        "ci_hi": 0.067014,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.091736,
+        "std": 0.107418,
+        "ci_lo": 0.059926,
+        "ci_hi": 0.126113,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.765805,
+        "std": 0.242523,
+        "ci_lo": 0.678161,
+        "ci_hi": 0.851545,
+        "n": 29
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.960069,
+        "std": 0.082928,
+        "ci_lo": 0.932986,
+        "ci_hi": 0.984028,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.908264,
+        "std": 0.107418,
+        "ci_lo": 0.873887,
+        "ci_hi": 0.940074,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.52251,
+        "std": 0.411767,
+        "ci_lo": 0.378352,
+        "ci_hi": 0.664284,
+        "n": 29
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.652299,
+        "std": 0.296225,
+        "ci_lo": 0.543582,
+        "ci_hi": 0.75528,
+        "n": 29
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.409004,
+        "std": 0.439309,
+        "ci_lo": 0.252395,
+        "ci_hi": 0.567529,
+        "n": 29
+      },
+      "L2_pooled_at_best_feasible": 0.298023,
+      "L2_typology_frac": {
+        "occ": 0.0427,
+        "cov": 0.7773,
+        "mix": 0.1801
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1003,
+        "ugv_fov": 0.3319,
+        "uav_occ": 0.0734,
+        "uav_fov": 0.5085
+      },
+      "n_scenes_no_feasible": 11,
+      "feasible_hu_frac": 0.0725,
+      "frac_empty_feasible": 0.275
+    },
+    {
+      "cfg": "ceil4_dense",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.456845,
+        "std": 0.331018,
+        "ci_lo": 0.336793,
+        "ci_hi": 0.581349,
+        "n": 28
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.057292,
+        "std": 0.106296,
+        "ci_lo": 0.027778,
+        "ci_hi": 0.092361,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.133958,
+        "std": 0.146342,
+        "ci_lo": 0.091733,
+        "ci_hi": 0.180556,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.543155,
+        "std": 0.331018,
+        "ci_lo": 0.418651,
+        "ci_hi": 0.663207,
+        "n": 28
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.942708,
+        "std": 0.106296,
+        "ci_lo": 0.907639,
+        "ci_hi": 0.972222,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.866042,
+        "std": 0.146342,
+        "ci_lo": 0.819444,
+        "ci_hi": 0.908267,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.308036,
+        "std": 0.406566,
+        "ci_lo": 0.159226,
+        "ci_hi": 0.458333,
+        "n": 28
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.408234,
+        "std": 0.246615,
+        "ci_lo": 0.319444,
+        "ci_hi": 0.498524,
+        "n": 28
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.173115,
+        "std": 0.268079,
+        "ci_lo": 0.082837,
+        "ci_hi": 0.279278,
+        "n": 28
+      },
+      "L2_pooled_at_best_feasible": 0.512346,
+      "L2_typology_frac": {
+        "occ": 0.1024,
+        "cov": 0.7078,
+        "mix": 0.1898
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1157,
+        "ugv_fov": 0.4799,
+        "uav_occ": 0.1235,
+        "uav_fov": 0.6728
+      },
+      "n_scenes_no_feasible": 12,
+      "feasible_hu_frac": 0.07,
+      "frac_empty_feasible": 0.3
+    },
+    {
+      "cfg": "ceil4_dense",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.983974,
+        "std": 0.05675,
+        "ci_lo": 0.959402,
+        "ci_hi": 1.0,
+        "n": 26
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.337743,
+        "std": 0.046294,
+        "ci_lo": 0.324513,
+        "ci_hi": 0.352954,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.016026,
+        "std": 0.05675,
+        "ci_lo": 0.0,
+        "ci_hi": 0.040598,
+        "n": 26
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.662257,
+        "std": 0.046294,
+        "ci_lo": 0.647046,
+        "ci_hi": 0.675487,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 26
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.016026,
+        "std": 0.05675,
+        "ci_lo": 0.0,
+        "ci_hi": 0.040598,
+        "n": 26
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 26
+      },
+      "L2_pooled_at_best_feasible": 0.97449,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8656,
+        "mix": 0.1344
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1293,
+        "ugv_fov": 0.8452,
+        "uav_occ": 0.0017,
+        "uav_fov": 0.9983
+      },
+      "n_scenes_no_feasible": 14,
+      "feasible_hu_frac": 0.065,
+      "frac_empty_feasible": 0.35
+    },
+    {
+      "cfg": "ceil4_dense",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 34
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.615938,
+        "std": 0.023681,
+        "ci_lo": 0.609339,
+        "ci_hi": 0.623613,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 34
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.384063,
+        "std": 0.023681,
+        "ci_lo": 0.376387,
+        "ci_hi": 0.390661,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 34
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 34
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 34
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.806,
+        "mix": 0.194
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.194,
+        "ugv_fov": 0.806,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 6,
+      "feasible_hu_frac": 0.085,
+      "frac_empty_feasible": 0.15
+    },
+    {
+      "cfg": "ceil4_dense",
+      "ceiling": 4.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 28
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.782257,
+        "std": 0.016825,
+        "ci_lo": 0.777083,
+        "ci_hi": 0.787397,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.217743,
+        "std": 0.016825,
+        "ci_lo": 0.212603,
+        "ci_hi": 0.222917,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 28
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8939,
+        "mix": 0.1061
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1061,
+        "ugv_fov": 0.8939,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 12,
+      "feasible_hu_frac": 0.07,
+      "frac_empty_feasible": 0.3
+    },
+    {
+      "cfg": "ceil6_sparse",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.076042,
+        "std": 0.130857,
+        "ci_lo": 0.037847,
+        "ci_hi": 0.120148,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.006944,
+        "std": 0.029337,
+        "ci_lo": 0.0,
+        "ci_hi": 0.017361,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.048333,
+        "std": 0.066297,
+        "ci_lo": 0.029131,
+        "ci_hi": 0.069655,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.923958,
+        "std": 0.130857,
+        "ci_lo": 0.879852,
+        "ci_hi": 0.962153,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.993056,
+        "std": 0.029337,
+        "ci_lo": 0.982639,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.951667,
+        "std": 0.066297,
+        "ci_lo": 0.930345,
+        "ci_hi": 0.970869,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.766319,
+        "std": 0.293465,
+        "ci_lo": 0.673264,
+        "ci_hi": 0.853819,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.695486,
+        "std": 0.262986,
+        "ci_lo": 0.610764,
+        "ci_hi": 0.775,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.537847,
+        "std": 0.372319,
+        "ci_lo": 0.422222,
+        "ci_hi": 0.654167,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.092157,
+      "L2_typology_frac": {
+        "occ": 0.0213,
+        "cov": 0.7128,
+        "mix": 0.266
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0324,
+        "ugv_fov": 0.3294,
+        "uav_occ": 0.0471,
+        "uav_fov": 0.2353
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.235,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_sparse",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.106944,
+        "std": 0.179999,
+        "ci_lo": 0.055208,
+        "ci_hi": 0.164931,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.009722,
+        "std": 0.044724,
+        "ci_lo": 0.0,
+        "ci_hi": 0.025694,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.072917,
+        "std": 0.079573,
+        "ci_lo": 0.049583,
+        "ci_hi": 0.097433,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.893056,
+        "std": 0.179999,
+        "ci_lo": 0.835069,
+        "ci_hi": 0.944792,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.990278,
+        "std": 0.044724,
+        "ci_lo": 0.974306,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.927083,
+        "std": 0.079573,
+        "ci_lo": 0.902567,
+        "ci_hi": 0.950417,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.726042,
+        "std": 0.359917,
+        "ci_lo": 0.613186,
+        "ci_hi": 0.832995,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.49375,
+        "std": 0.290263,
+        "ci_lo": 0.408672,
+        "ci_hi": 0.585078,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.326736,
+        "std": 0.366926,
+        "ci_lo": 0.220139,
+        "ci_hi": 0.442014,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.143939,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8722,
+        "mix": 0.1278
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.026,
+        "ugv_fov": 0.5054,
+        "uav_occ": 0.0206,
+        "uav_fov": 0.3442
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.255,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_sparse",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.961806,
+        "std": 0.106879,
+        "ci_lo": 0.925694,
+        "ci_hi": 0.990278,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.356354,
+        "std": 0.067601,
+        "ci_lo": 0.335555,
+        "ci_hi": 0.377397,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.038194,
+        "std": 0.106879,
+        "ci_lo": 0.009722,
+        "ci_hi": 0.074306,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.643646,
+        "std": 0.067601,
+        "ci_lo": 0.622603,
+        "ci_hi": 0.664445,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.011111,
+        "std": 0.049849,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.027101,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.027083,
+        "std": 0.097752,
+        "ci_lo": 0.001389,
+        "ci_hi": 0.061128,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.954023,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9357,
+        "mix": 0.0643
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0613,
+        "ugv_fov": 0.9071,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9856
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2425,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_sparse",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.615521,
+        "std": 0.023918,
+        "ci_lo": 0.608611,
+        "ci_hi": 0.623194,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.384479,
+        "std": 0.023918,
+        "ci_lo": 0.376806,
+        "ci_hi": 0.391389,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.95,
+        "mix": 0.05
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.05,
+        "ugv_fov": 0.95,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2375,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_sparse",
+      "ceiling": 6.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.776354,
+        "std": 0.019066,
+        "ci_lo": 0.770625,
+        "ci_hi": 0.782187,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.223646,
+        "std": 0.019066,
+        "ci_lo": 0.217813,
+        "ci_hi": 0.229375,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9804,
+        "mix": 0.0196
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0196,
+        "ugv_fov": 0.9804,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.225,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_medium",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.047222,
+        "std": 0.087661,
+        "ci_lo": 0.022908,
+        "ci_hi": 0.075703,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.013194,
+        "std": 0.039902,
+        "ci_lo": 0.002778,
+        "ci_hi": 0.026736,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.048229,
+        "std": 0.0501,
+        "ci_lo": 0.033505,
+        "ci_hi": 0.064273,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.952778,
+        "std": 0.087661,
+        "ci_lo": 0.924297,
+        "ci_hi": 0.977092,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.986806,
+        "std": 0.039902,
+        "ci_lo": 0.973264,
+        "ci_hi": 0.997222,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.951771,
+        "std": 0.0501,
+        "ci_lo": 0.935727,
+        "ci_hi": 0.966495,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.669444,
+        "std": 0.281496,
+        "ci_lo": 0.580903,
+        "ci_hi": 0.755556,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.658681,
+        "std": 0.266915,
+        "ci_lo": 0.574653,
+        "ci_hi": 0.740972,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.375347,
+        "std": 0.364254,
+        "ci_lo": 0.264583,
+        "ci_hi": 0.489592,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.059109,
+      "L2_typology_frac": {
+        "occ": 0.2787,
+        "cov": 0.3443,
+        "mix": 0.377
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0979,
+        "ugv_fov": 0.2791,
+        "uav_occ": 0.1308,
+        "uav_fov": 0.2074
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.235,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_medium",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.157639,
+        "std": 0.214118,
+        "ci_lo": 0.096181,
+        "ci_hi": 0.227092,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.041319,
+        "std": 0.080032,
+        "ci_lo": 0.018403,
+        "ci_hi": 0.067708,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.110903,
+        "std": 0.105493,
+        "ci_lo": 0.079757,
+        "ci_hi": 0.143681,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.842361,
+        "std": 0.214118,
+        "ci_lo": 0.772908,
+        "ci_hi": 0.903819,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.958681,
+        "std": 0.080032,
+        "ci_lo": 0.932292,
+        "ci_hi": 0.981597,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.889097,
+        "std": 0.105493,
+        "ci_lo": 0.856319,
+        "ci_hi": 0.920243,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.629861,
+        "std": 0.344965,
+        "ci_lo": 0.524306,
+        "ci_hi": 0.734036,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.489236,
+        "std": 0.312858,
+        "ci_lo": 0.390972,
+        "ci_hi": 0.582648,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.276736,
+        "std": 0.294433,
+        "ci_lo": 0.189931,
+        "ci_hi": 0.368403,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.191667,
+      "L2_typology_frac": {
+        "occ": 0.0435,
+        "cov": 0.5054,
+        "mix": 0.4511
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0979,
+        "ugv_fov": 0.4271,
+        "uav_occ": 0.0979,
+        "uav_fov": 0.3365
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2225,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_medium",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.974653,
+        "std": 0.078308,
+        "ci_lo": 0.946875,
+        "ci_hi": 0.995139,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.339479,
+        "std": 0.056414,
+        "ci_lo": 0.322568,
+        "ci_hi": 0.357708,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.025347,
+        "std": 0.078308,
+        "ci_lo": 0.004861,
+        "ci_hi": 0.053125,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.660521,
+        "std": 0.056414,
+        "ci_lo": 0.642292,
+        "ci_hi": 0.677432,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.008681,
+        "std": 0.031872,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.020139,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.016667,
+        "std": 0.073574,
+        "ci_lo": 0.0,
+        "ci_hi": 0.041667,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.963203,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9438,
+        "mix": 0.0562
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0541,
+        "ugv_fov": 0.9199,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9892
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2275,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_medium",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.614861,
+        "std": 0.022365,
+        "ci_lo": 0.608403,
+        "ci_hi": 0.622223,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.385139,
+        "std": 0.022365,
+        "ci_lo": 0.377777,
+        "ci_hi": 0.391597,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8983,
+        "mix": 0.1017
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1017,
+        "ugv_fov": 0.8983,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.23,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_medium",
+      "ceiling": 6.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.784306,
+        "std": 0.014773,
+        "ci_lo": 0.779687,
+        "ci_hi": 0.788611,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.215694,
+        "std": 0.014773,
+        "ci_lo": 0.211389,
+        "ci_hi": 0.220312,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9276,
+        "mix": 0.0724
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0724,
+        "ugv_fov": 0.9276,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.24,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_dense",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.110417,
+        "std": 0.182584,
+        "ci_lo": 0.058681,
+        "ci_hi": 0.171528,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.020139,
+        "std": 0.077359,
+        "ci_lo": 0.0,
+        "ci_hi": 0.046528,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.078021,
+        "std": 0.114397,
+        "ci_lo": 0.046318,
+        "ci_hi": 0.115701,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.889583,
+        "std": 0.182584,
+        "ci_lo": 0.828472,
+        "ci_hi": 0.941319,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.979861,
+        "std": 0.077359,
+        "ci_lo": 0.953472,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.921979,
+        "std": 0.114397,
+        "ci_lo": 0.884299,
+        "ci_hi": 0.953682,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.651389,
+        "std": 0.302199,
+        "ci_lo": 0.557292,
+        "ci_hi": 0.742014,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.651736,
+        "std": 0.317953,
+        "ci_lo": 0.555894,
+        "ci_hi": 0.745833,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.413542,
+        "std": 0.40344,
+        "ci_lo": 0.296519,
+        "ci_hi": 0.535434,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.136179,
+      "L2_typology_frac": {
+        "occ": 0.1642,
+        "cov": 0.4552,
+        "mix": 0.3806
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1159,
+        "ugv_fov": 0.312,
+        "uav_occ": 0.1494,
+        "uav_fov": 0.252
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2375,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_dense",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.235417,
+        "std": 0.217928,
+        "ci_lo": 0.167361,
+        "ci_hi": 0.303125,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.060764,
+        "std": 0.098194,
+        "ci_lo": 0.031597,
+        "ci_hi": 0.092361,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.15191,
+        "std": 0.112045,
+        "ci_lo": 0.117983,
+        "ci_hi": 0.186772,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.764583,
+        "std": 0.217928,
+        "ci_lo": 0.696875,
+        "ci_hi": 0.832639,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.939236,
+        "std": 0.098194,
+        "ci_lo": 0.907639,
+        "ci_hi": 0.968403,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.84809,
+        "std": 0.112045,
+        "ci_lo": 0.813228,
+        "ci_hi": 0.882017,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.545486,
+        "std": 0.347827,
+        "ci_lo": 0.439922,
+        "ci_hi": 0.653837,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.461806,
+        "std": 0.286935,
+        "ci_lo": 0.378802,
+        "ci_hi": 0.550694,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.242708,
+        "std": 0.346901,
+        "ci_lo": 0.143056,
+        "ci_hi": 0.355217,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.27178,
+      "L2_typology_frac": {
+        "occ": 0.1533,
+        "cov": 0.3275,
+        "mix": 0.5192
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1866,
+        "ugv_fov": 0.4081,
+        "uav_occ": 0.1458,
+        "uav_fov": 0.3778
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.225,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_dense",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.990972,
+        "std": 0.024474,
+        "ci_lo": 0.982292,
+        "ci_hi": 0.997569,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.350174,
+        "std": 0.054897,
+        "ci_lo": 0.333367,
+        "ci_hi": 0.367326,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.009028,
+        "std": 0.024474,
+        "ci_lo": 0.002431,
+        "ci_hi": 0.017708,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.649826,
+        "std": 0.054897,
+        "ci_lo": 0.632674,
+        "ci_hi": 0.666633,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.009028,
+        "std": 0.024474,
+        "ci_lo": 0.002431,
+        "ci_hi": 0.017708,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.9875,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8776,
+        "mix": 0.1224
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1219,
+        "ugv_fov": 0.8781,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9875
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_dense",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.612326,
+        "std": 0.017881,
+        "ci_lo": 0.607222,
+        "ci_hi": 0.618056,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.387674,
+        "std": 0.017881,
+        "ci_lo": 0.381944,
+        "ci_hi": 0.392778,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8878,
+        "mix": 0.1122
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1122,
+        "ugv_fov": 0.8878,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2275,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil6_dense",
+      "ceiling": 6.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.785625,
+        "std": 0.013909,
+        "ci_lo": 0.781109,
+        "ci_hi": 0.789722,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.214375,
+        "std": 0.013909,
+        "ci_lo": 0.210278,
+        "ci_hi": 0.218891,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.7677,
+        "mix": 0.2323
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.2323,
+        "ugv_fov": 0.7677,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.2275,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_sparse",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.014583,
+        "std": 0.056259,
+        "ci_lo": 0.0,
+        "ci_hi": 0.033333,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.00625,
+        "std": 0.029159,
+        "ci_lo": 0.0,
+        "ci_hi": 0.016667,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.034444,
+        "std": 0.051856,
+        "ci_lo": 0.020068,
+        "ci_hi": 0.052293,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.985417,
+        "std": 0.056259,
+        "ci_lo": 0.966667,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.99375,
+        "std": 0.029159,
+        "ci_lo": 0.983333,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.965556,
+        "std": 0.051856,
+        "ci_lo": 0.947707,
+        "ci_hi": 0.979932,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.848264,
+        "std": 0.215817,
+        "ci_lo": 0.779167,
+        "ci_hi": 0.910069,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.750347,
+        "std": 0.254189,
+        "ci_lo": 0.673255,
+        "ci_hi": 0.826745,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.613194,
+        "std": 0.383852,
+        "ci_lo": 0.494427,
+        "ci_hi": 0.727083,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.015152,
+      "L2_typology_frac": {
+        "occ": 0.2143,
+        "cov": 0.6429,
+        "mix": 0.1429
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.039,
+        "ugv_fov": 0.3019,
+        "uav_occ": 0.0119,
+        "uav_fov": 0.1688
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.3925,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_sparse",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.031944,
+        "std": 0.093154,
+        "ci_lo": 0.007292,
+        "ci_hi": 0.063889,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.002083,
+        "std": 0.013176,
+        "ci_lo": 0.0,
+        "ci_hi": 0.00625,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.072917,
+        "std": 0.063808,
+        "ci_lo": 0.054339,
+        "ci_hi": 0.093161,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.968056,
+        "std": 0.093154,
+        "ci_lo": 0.936111,
+        "ci_hi": 0.992708,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.997917,
+        "std": 0.013176,
+        "ci_lo": 0.99375,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.927083,
+        "std": 0.063808,
+        "ci_lo": 0.906839,
+        "ci_hi": 0.945661,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.8,
+        "std": 0.238597,
+        "ci_lo": 0.723958,
+        "ci_hi": 0.871181,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.490972,
+        "std": 0.245861,
+        "ci_lo": 0.416319,
+        "ci_hi": 0.567023,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.322917,
+        "std": 0.31362,
+        "ci_lo": 0.229167,
+        "ci_hi": 0.418056,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.037281,
+      "L2_typology_frac": {
+        "occ": 0.0882,
+        "cov": 0.5882,
+        "mix": 0.3235
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0186,
+        "ugv_fov": 0.511,
+        "uav_occ": 0.0285,
+        "uav_fov": 0.205
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.3925,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_sparse",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.333681,
+        "std": 0.343008,
+        "ci_lo": 0.229158,
+        "ci_hi": 0.443759,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.337465,
+        "std": 0.043023,
+        "ci_lo": 0.324861,
+        "ci_hi": 0.351253,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.666319,
+        "std": 0.343008,
+        "ci_lo": 0.556241,
+        "ci_hi": 0.770842,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.662535,
+        "std": 0.043023,
+        "ci_lo": 0.648747,
+        "ci_hi": 0.675139,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.661458,
+        "std": 0.351149,
+        "ci_lo": 0.55,
+        "ci_hi": 0.767023,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.004861,
+        "std": 0.030744,
+        "ci_lo": 0.0,
+        "ci_hi": 0.014583,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.428728,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 1.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0121,
+        "ugv_fov": 0.9803,
+        "uav_occ": 0.0,
+        "uav_fov": 0.4364
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.395,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_sparse",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.618021,
+        "std": 0.025155,
+        "ci_lo": 0.61066,
+        "ci_hi": 0.626181,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.381979,
+        "std": 0.025155,
+        "ci_lo": 0.373819,
+        "ci_hi": 0.38934,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 1.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0,
+        "ugv_fov": 1.0,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.395,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_sparse",
+      "ceiling": 8.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.78066,
+        "std": 0.01568,
+        "ci_lo": 0.775729,
+        "ci_hi": 0.785347,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.21934,
+        "std": 0.01568,
+        "ci_lo": 0.214653,
+        "ci_hi": 0.224271,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9863,
+        "mix": 0.0137
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0137,
+        "ugv_fov": 0.9863,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.385,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_medium",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.027778,
+        "std": 0.080311,
+        "ci_lo": 0.006944,
+        "ci_hi": 0.054861,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.013542,
+        "std": 0.058461,
+        "ci_lo": 0.0,
+        "ci_hi": 0.034375,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.054167,
+        "std": 0.088921,
+        "ci_lo": 0.029164,
+        "ci_hi": 0.083231,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.972222,
+        "std": 0.080311,
+        "ci_lo": 0.945139,
+        "ci_hi": 0.993056,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.986458,
+        "std": 0.058461,
+        "ci_lo": 0.965625,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.945833,
+        "std": 0.088921,
+        "ci_lo": 0.916769,
+        "ci_hi": 0.970836,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.824653,
+        "std": 0.205084,
+        "ci_lo": 0.758333,
+        "ci_hi": 0.885078,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.750347,
+        "std": 0.271009,
+        "ci_lo": 0.662153,
+        "ci_hi": 0.82987,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.602778,
+        "std": 0.378392,
+        "ci_lo": 0.482977,
+        "ci_hi": 0.719106,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.035865,
+      "L2_typology_frac": {
+        "occ": 0.2941,
+        "cov": 0.3529,
+        "mix": 0.3529
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0633,
+        "ugv_fov": 0.2785,
+        "uav_occ": 0.0759,
+        "uav_fov": 0.1361
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.375,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_medium",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.050347,
+        "std": 0.117249,
+        "ci_lo": 0.017361,
+        "ci_hi": 0.088898,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.019097,
+        "std": 0.072182,
+        "ci_lo": 0.0,
+        "ci_hi": 0.043403,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.105,
+        "std": 0.099786,
+        "ci_lo": 0.075762,
+        "ci_hi": 0.137466,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.949653,
+        "std": 0.117249,
+        "ci_lo": 0.911102,
+        "ci_hi": 0.982639,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.980903,
+        "std": 0.072182,
+        "ci_lo": 0.956597,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.895,
+        "std": 0.099786,
+        "ci_lo": 0.862534,
+        "ci_hi": 0.924238,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.800694,
+        "std": 0.27584,
+        "ci_lo": 0.711458,
+        "ci_hi": 0.881597,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.444444,
+        "std": 0.260351,
+        "ci_lo": 0.365972,
+        "ci_hi": 0.527083,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.295486,
+        "std": 0.303997,
+        "ci_lo": 0.205894,
+        "ci_hi": 0.389931,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.056548,
+      "L2_typology_frac": {
+        "occ": 0.1579,
+        "cov": 0.2105,
+        "mix": 0.6316
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1052,
+        "ugv_fov": 0.4563,
+        "uav_occ": 0.0585,
+        "uav_fov": 0.1508
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.385,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_medium",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.398611,
+        "std": 0.350944,
+        "ci_lo": 0.291667,
+        "ci_hi": 0.503472,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.347639,
+        "std": 0.061649,
+        "ci_lo": 0.329826,
+        "ci_hi": 0.366493,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.601389,
+        "std": 0.350944,
+        "ci_lo": 0.496528,
+        "ci_hi": 0.708333,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.652361,
+        "std": 0.061649,
+        "ci_lo": 0.633507,
+        "ci_hi": 0.670174,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.578472,
+        "std": 0.374314,
+        "ci_lo": 0.468056,
+        "ci_hi": 0.690972,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.022917,
+        "std": 0.093912,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.05625,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.478125,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8911,
+        "mix": 0.1089
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.124,
+        "ugv_fov": 0.8479,
+        "uav_occ": 0.0,
+        "uav_fov": 0.5062
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.365,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_medium",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.610208,
+        "std": 0.019527,
+        "ci_lo": 0.605,
+        "ci_hi": 0.616668,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.389792,
+        "std": 0.019527,
+        "ci_lo": 0.383332,
+        "ci_hi": 0.395,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9107,
+        "mix": 0.0893
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0893,
+        "ugv_fov": 0.9107,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.3625,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_medium",
+      "ceiling": 8.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.783958,
+        "std": 0.014955,
+        "ci_lo": 0.77934,
+        "ci_hi": 0.788438,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.216042,
+        "std": 0.014955,
+        "ci_lo": 0.211563,
+        "ci_hi": 0.22066,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8977,
+        "mix": 0.1023
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1023,
+        "ugv_fov": 0.8977,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.3675,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_dense",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.077778,
+        "std": 0.153916,
+        "ci_lo": 0.036111,
+        "ci_hi": 0.129514,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.032639,
+        "std": 0.072035,
+        "ci_lo": 0.012847,
+        "ci_hi": 0.056606,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.097604,
+        "std": 0.11602,
+        "ci_lo": 0.062813,
+        "ci_hi": 0.136216,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.922222,
+        "std": 0.153916,
+        "ci_lo": 0.870486,
+        "ci_hi": 0.963889,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.967361,
+        "std": 0.072035,
+        "ci_lo": 0.943394,
+        "ci_hi": 0.987153,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.902396,
+        "std": 0.11602,
+        "ci_lo": 0.863784,
+        "ci_hi": 0.937187,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.680208,
+        "std": 0.255508,
+        "ci_lo": 0.599991,
+        "ci_hi": 0.755208,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.672917,
+        "std": 0.253574,
+        "ci_lo": 0.594089,
+        "ci_hi": 0.754514,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.430903,
+        "std": 0.347621,
+        "ci_lo": 0.325339,
+        "ci_hi": 0.542708,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.083333,
+      "L2_typology_frac": {
+        "occ": 0.236,
+        "cov": 0.1011,
+        "mix": 0.6629
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.059,
+        "ugv_fov": 0.2949,
+        "uav_occ": 0.1723,
+        "uav_fov": 0.1433
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.365,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_dense",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.102083,
+        "std": 0.165312,
+        "ci_lo": 0.054514,
+        "ci_hi": 0.155911,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.082639,
+        "std": 0.154627,
+        "ci_lo": 0.038533,
+        "ci_hi": 0.1323,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.152153,
+        "std": 0.160956,
+        "ci_lo": 0.103815,
+        "ci_hi": 0.205383,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.897917,
+        "std": 0.165312,
+        "ci_lo": 0.844089,
+        "ci_hi": 0.945486,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.917361,
+        "std": 0.154627,
+        "ci_lo": 0.8677,
+        "ci_hi": 0.961467,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.847847,
+        "std": 0.160956,
+        "ci_lo": 0.794617,
+        "ci_hi": 0.896185,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.765972,
+        "std": 0.305338,
+        "ci_lo": 0.670486,
+        "ci_hi": 0.855911,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.425694,
+        "std": 0.312764,
+        "ci_lo": 0.334375,
+        "ci_hi": 0.524306,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.29375,
+        "std": 0.317332,
+        "ci_lo": 0.198958,
+        "ci_hi": 0.394106,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.105023,
+      "L2_typology_frac": {
+        "occ": 0.4022,
+        "cov": 0.087,
+        "mix": 0.5109
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1861,
+        "ugv_fov": 0.4349,
+        "uav_occ": 0.1587,
+        "uav_fov": 0.0628
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.3625,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_dense",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.467014,
+        "std": 0.35546,
+        "ci_lo": 0.360755,
+        "ci_hi": 0.576745,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.359167,
+        "std": 0.062782,
+        "ci_lo": 0.341215,
+        "ci_hi": 0.378162,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.532986,
+        "std": 0.35546,
+        "ci_lo": 0.423255,
+        "ci_hi": 0.639245,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.640833,
+        "std": 0.062782,
+        "ci_lo": 0.621838,
+        "ci_hi": 0.658785,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.517014,
+        "std": 0.368104,
+        "ci_lo": 0.403446,
+        "ci_hi": 0.626736,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.015972,
+        "std": 0.079789,
+        "ci_lo": 0.000694,
+        "ci_hi": 0.044444,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.531977,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.867,
+        "mix": 0.133
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1192,
+        "ugv_fov": 0.8643,
+        "uav_occ": 0.0,
+        "uav_fov": 0.5484
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.365,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_dense",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.617674,
+        "std": 0.019553,
+        "ci_lo": 0.611944,
+        "ci_hi": 0.623751,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.382326,
+        "std": 0.019553,
+        "ci_lo": 0.376249,
+        "ci_hi": 0.388056,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8706,
+        "mix": 0.1294
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1294,
+        "ugv_fov": 0.8706,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.36,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil8_dense",
+      "ceiling": 8.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.781458,
+        "std": 0.017494,
+        "ci_lo": 0.776041,
+        "ci_hi": 0.786529,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.218542,
+        "std": 0.017494,
+        "ci_lo": 0.213471,
+        "ci_hi": 0.223959,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9156,
+        "mix": 0.0844
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0844,
+        "ugv_fov": 0.9156,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.365,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_sparse",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.018056,
+        "std": 0.06791,
+        "ci_lo": 0.0,
+        "ci_hi": 0.041667,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.00625,
+        "std": 0.039528,
+        "ci_lo": 0.0,
+        "ci_hi": 0.01875,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.040139,
+        "std": 0.067626,
+        "ci_lo": 0.020694,
+        "ci_hi": 0.063161,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.981944,
+        "std": 0.06791,
+        "ci_lo": 0.958333,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.99375,
+        "std": 0.039528,
+        "ci_lo": 0.98125,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.959861,
+        "std": 0.067626,
+        "ci_lo": 0.936839,
+        "ci_hi": 0.979306,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.823264,
+        "std": 0.216289,
+        "ci_lo": 0.754158,
+        "ci_hi": 0.887856,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.754514,
+        "std": 0.233115,
+        "ci_lo": 0.682986,
+        "ci_hi": 0.827439,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.595833,
+        "std": 0.387995,
+        "ci_lo": 0.477769,
+        "ci_hi": 0.719097,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.017778,
+      "L2_typology_frac": {
+        "occ": 0.1875,
+        "cov": 0.5,
+        "mix": 0.3125
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0178,
+        "ugv_fov": 0.2811,
+        "uav_occ": 0.0111,
+        "uav_fov": 0.2044
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.55,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_sparse",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.007986,
+        "std": 0.046213,
+        "ci_lo": 0.0,
+        "ci_hi": 0.023958,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.004167,
+        "std": 0.026352,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0125,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.070938,
+        "std": 0.069806,
+        "ci_lo": 0.050486,
+        "ci_hi": 0.093022,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.992014,
+        "std": 0.046213,
+        "ci_lo": 0.976042,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.995833,
+        "std": 0.026352,
+        "ci_lo": 0.9875,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.929063,
+        "std": 0.069806,
+        "ci_lo": 0.906978,
+        "ci_hi": 0.949514,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.884028,
+        "std": 0.167748,
+        "ci_lo": 0.829861,
+        "ci_hi": 0.933333,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.534028,
+        "std": 0.303622,
+        "ci_lo": 0.441658,
+        "ci_hi": 0.627786,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.426042,
+        "std": 0.346093,
+        "ci_lo": 0.321172,
+        "ci_hi": 0.534028,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.008772,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.125,
+        "mix": 0.875
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0088,
+        "ugv_fov": 0.4583,
+        "uav_occ": 0.0197,
+        "uav_fov": 0.1327
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5525,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_sparse",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.046528,
+        "std": 0.144151,
+        "ci_lo": 0.008681,
+        "ci_hi": 0.096181,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.332118,
+        "std": 0.044936,
+        "ci_lo": 0.319339,
+        "ci_hi": 0.346425,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.953472,
+        "std": 0.144151,
+        "ci_lo": 0.903819,
+        "ci_hi": 0.991319,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.667882,
+        "std": 0.044936,
+        "ci_lo": 0.653575,
+        "ci_hi": 0.680661,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.936111,
+        "std": 0.195909,
+        "ci_lo": 0.870833,
+        "ci_hi": 0.988194,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.023611,
+        "std": 0.091709,
+        "ci_lo": 0.0,
+        "ci_hi": 0.054861,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.00625,
+        "std": 0.039528,
+        "ci_lo": 0.0,
+        "ci_hi": 0.01875,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.065728,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 1.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0293,
+        "ugv_fov": 0.9413,
+        "uav_occ": 0.0,
+        "uav_fov": 0.088
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.535,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_sparse",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.990625,
+        "std": 0.030557,
+        "ci_lo": 0.980208,
+        "ci_hi": 0.998958,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.614965,
+        "std": 0.025135,
+        "ci_lo": 0.607882,
+        "ci_hi": 0.62323,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.009375,
+        "std": 0.030557,
+        "ci_lo": 0.001042,
+        "ci_hi": 0.019792,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.385035,
+        "std": 0.025135,
+        "ci_lo": 0.37677,
+        "ci_hi": 0.392118,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.009375,
+        "std": 0.030557,
+        "ci_lo": 0.001042,
+        "ci_hi": 0.019792,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.989865,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9534,
+        "mix": 0.0466
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0462,
+        "ugv_fov": 0.9538,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9899
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.555,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_sparse",
+      "ceiling": 12.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.781562,
+        "std": 0.017861,
+        "ci_lo": 0.775867,
+        "ci_hi": 0.786841,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.218437,
+        "std": 0.017861,
+        "ci_lo": 0.213159,
+        "ci_hi": 0.224133,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 1.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0,
+        "ugv_fov": 1.0,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5425,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_medium",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.041319,
+        "std": 0.113511,
+        "ci_lo": 0.010755,
+        "ci_hi": 0.080556,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.031944,
+        "std": 0.092728,
+        "ci_lo": 0.008333,
+        "ci_hi": 0.063542,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.065556,
+        "std": 0.126464,
+        "ci_lo": 0.02979,
+        "ci_hi": 0.107816,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.958681,
+        "std": 0.113511,
+        "ci_lo": 0.919444,
+        "ci_hi": 0.989245,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.968056,
+        "std": 0.092728,
+        "ci_lo": 0.936458,
+        "ci_hi": 0.991667,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.934444,
+        "std": 0.126464,
+        "ci_lo": 0.892184,
+        "ci_hi": 0.97021,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.851389,
+        "std": 0.209108,
+        "ci_lo": 0.785408,
+        "ci_hi": 0.9125,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.764236,
+        "std": 0.301998,
+        "ci_lo": 0.668741,
+        "ci_hi": 0.851736,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.656944,
+        "std": 0.371364,
+        "ci_lo": 0.542361,
+        "ci_hi": 0.76737,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.054795,
+      "L2_typology_frac": {
+        "occ": 0.125,
+        "cov": 0.0,
+        "mix": 0.875
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0731,
+        "ugv_fov": 0.2454,
+        "uav_occ": 0.0742,
+        "uav_fov": 0.1062
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.53,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_medium",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.034375,
+        "std": 0.069834,
+        "ci_lo": 0.014931,
+        "ci_hi": 0.057292,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.030903,
+        "std": 0.064342,
+        "ci_lo": 0.013194,
+        "ci_hi": 0.052083,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.106389,
+        "std": 0.094623,
+        "ci_lo": 0.07802,
+        "ci_hi": 0.136321,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.965625,
+        "std": 0.069834,
+        "ci_lo": 0.942708,
+        "ci_hi": 0.985069,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.969097,
+        "std": 0.064342,
+        "ci_lo": 0.947917,
+        "ci_hi": 0.986806,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.893611,
+        "std": 0.094623,
+        "ci_lo": 0.863679,
+        "ci_hi": 0.92198,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.90625,
+        "std": 0.158381,
+        "ci_lo": 0.853472,
+        "ci_hi": 0.950694,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.390278,
+        "std": 0.305682,
+        "ci_lo": 0.301372,
+        "ci_hi": 0.4875,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.330903,
+        "std": 0.311295,
+        "ci_lo": 0.237839,
+        "ci_hi": 0.43125,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.037162,
+      "L2_typology_frac": {
+        "occ": 0.1818,
+        "cov": 0.0,
+        "mix": 0.8182
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0867,
+        "ugv_fov": 0.5405,
+        "uav_occ": 0.0552,
+        "uav_fov": 0.0529
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5325,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_medium",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.052431,
+        "std": 0.162687,
+        "ci_lo": 0.010417,
+        "ci_hi": 0.107292,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.343611,
+        "std": 0.049101,
+        "ci_lo": 0.329512,
+        "ci_hi": 0.359861,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.947569,
+        "std": 0.162687,
+        "ci_lo": 0.892708,
+        "ci_hi": 0.989583,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.656389,
+        "std": 0.049101,
+        "ci_lo": 0.640139,
+        "ci_hi": 0.670488,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.940625,
+        "std": 0.176664,
+        "ci_lo": 0.880556,
+        "ci_hi": 0.986823,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.006944,
+        "std": 0.043921,
+        "ci_lo": 0.0,
+        "ci_hi": 0.020833,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.066057,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.5692,
+        "mix": 0.4308
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1128,
+        "ugv_fov": 0.877,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0762
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.52,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_medium",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.995833,
+        "std": 0.015789,
+        "ci_lo": 0.990625,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.61691,
+        "std": 0.023044,
+        "ci_lo": 0.610416,
+        "ci_hi": 0.624202,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.004167,
+        "std": 0.015789,
+        "ci_lo": 0.0,
+        "ci_hi": 0.009375,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.38309,
+        "std": 0.023044,
+        "ci_lo": 0.375798,
+        "ci_hi": 0.389584,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.004167,
+        "std": 0.015789,
+        "ci_lo": 0.0,
+        "ci_hi": 0.009375,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.994589,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8847,
+        "mix": 0.1153
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.118,
+        "ugv_fov": 0.882,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9946
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.525,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_medium",
+      "ceiling": 12.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.781528,
+        "std": 0.017912,
+        "ci_lo": 0.776007,
+        "ci_hi": 0.78691,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.218472,
+        "std": 0.017912,
+        "ci_lo": 0.21309,
+        "ci_hi": 0.223993,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9212,
+        "mix": 0.0788
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0788,
+        "ugv_fov": 0.9212,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.525,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_dense",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.045139,
+        "std": 0.100389,
+        "ci_lo": 0.017361,
+        "ci_hi": 0.077795,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.028819,
+        "std": 0.078466,
+        "ci_lo": 0.008681,
+        "ci_hi": 0.055208,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.080486,
+        "std": 0.109352,
+        "ci_lo": 0.048854,
+        "ci_hi": 0.114621,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.954861,
+        "std": 0.100389,
+        "ci_lo": 0.922205,
+        "ci_hi": 0.982639,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.971181,
+        "std": 0.078466,
+        "ci_lo": 0.944792,
+        "ci_hi": 0.991319,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.919514,
+        "std": 0.109352,
+        "ci_lo": 0.885379,
+        "ci_hi": 0.951146,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.814236,
+        "std": 0.240741,
+        "ci_lo": 0.736458,
+        "ci_hi": 0.884375,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.694097,
+        "std": 0.297626,
+        "ci_lo": 0.603125,
+        "ci_hi": 0.786128,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.553472,
+        "std": 0.358065,
+        "ci_lo": 0.440269,
+        "ci_hi": 0.664271,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.047917,
+      "L2_typology_frac": {
+        "occ": 0.3913,
+        "cov": 0.0,
+        "mix": 0.6087
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1031,
+        "ugv_fov": 0.2625,
+        "uav_occ": 0.1229,
+        "uav_fov": 0.0688
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.52,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_dense",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.060417,
+        "std": 0.103723,
+        "ci_lo": 0.030208,
+        "ci_hi": 0.096181,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.035764,
+        "std": 0.077483,
+        "ci_lo": 0.014583,
+        "ci_hi": 0.061111,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.123021,
+        "std": 0.104461,
+        "ci_lo": 0.091283,
+        "ci_hi": 0.156286,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.939583,
+        "std": 0.103723,
+        "ci_lo": 0.903819,
+        "ci_hi": 0.969792,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.964236,
+        "std": 0.077483,
+        "ci_lo": 0.938889,
+        "ci_hi": 0.985417,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.876979,
+        "std": 0.104461,
+        "ci_lo": 0.843714,
+        "ci_hi": 0.908717,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.822917,
+        "std": 0.229768,
+        "ci_lo": 0.751033,
+        "ci_hi": 0.888203,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.386458,
+        "std": 0.259816,
+        "ci_lo": 0.307986,
+        "ci_hi": 0.465972,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.269792,
+        "std": 0.25802,
+        "ci_lo": 0.192708,
+        "ci_hi": 0.353819,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.072785,
+      "L2_typology_frac": {
+        "occ": 0.1884,
+        "cov": 0.2609,
+        "mix": 0.5507
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0791,
+        "ugv_fov": 0.5274,
+        "uav_occ": 0.0854,
+        "uav_fov": 0.1139
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5225,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_dense",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.102431,
+        "std": 0.238823,
+        "ci_lo": 0.035764,
+        "ci_hi": 0.181953,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.343264,
+        "std": 0.061226,
+        "ci_lo": 0.324861,
+        "ci_hi": 0.363333,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.897569,
+        "std": 0.238823,
+        "ci_lo": 0.818047,
+        "ci_hi": 0.964236,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.656736,
+        "std": 0.061226,
+        "ci_lo": 0.636667,
+        "ci_hi": 0.675139,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.850347,
+        "std": 0.27068,
+        "ci_lo": 0.762491,
+        "ci_hi": 0.928472,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.051389,
+        "std": 0.140102,
+        "ci_lo": 0.013542,
+        "ci_hi": 0.098958,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.004167,
+        "std": 0.018393,
+        "ci_lo": 0.0,
+        "ci_hi": 0.010417,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.127137,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.6471,
+        "mix": 0.3529
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.2233,
+        "ugv_fov": 0.7233,
+        "uav_occ": 0.0,
+        "uav_fov": 0.1763
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_dense",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.981944,
+        "std": 0.0802,
+        "ci_lo": 0.954167,
+        "ci_hi": 0.997917,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.614062,
+        "std": 0.021843,
+        "ci_lo": 0.607778,
+        "ci_hi": 0.620973,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.018056,
+        "std": 0.0802,
+        "ci_lo": 0.002083,
+        "ci_hi": 0.045833,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.385937,
+        "std": 0.021843,
+        "ci_lo": 0.379027,
+        "ci_hi": 0.392222,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.018056,
+        "std": 0.0802,
+        "ci_lo": 0.002083,
+        "ci_hi": 0.045833,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.979167,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8667,
+        "mix": 0.1333
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1316,
+        "ugv_fov": 0.8684,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9792
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5025,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil12_dense",
+      "ceiling": 12.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.780035,
+        "std": 0.015122,
+        "ci_lo": 0.775312,
+        "ci_hi": 0.784549,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.219965,
+        "std": 0.015122,
+        "ci_lo": 0.215451,
+        "ci_hi": 0.224688,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 1.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9137,
+        "mix": 0.0863
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0863,
+        "ugv_fov": 0.9137,
+        "uav_occ": 0.0,
+        "uav_fov": 1.0
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.5125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_sparse",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.021875,
+        "std": 0.061222,
+        "ci_lo": 0.004861,
+        "ci_hi": 0.042361,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.013542,
+        "std": 0.040947,
+        "ci_lo": 0.003125,
+        "ci_hi": 0.027431,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.049167,
+        "std": 0.092444,
+        "ci_lo": 0.023471,
+        "ci_hi": 0.07924,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.978125,
+        "std": 0.061222,
+        "ci_lo": 0.957639,
+        "ci_hi": 0.995139,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.986458,
+        "std": 0.040947,
+        "ci_lo": 0.972569,
+        "ci_hi": 0.996875,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.950833,
+        "std": 0.092444,
+        "ci_lo": 0.92076,
+        "ci_hi": 0.976529,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.8375,
+        "std": 0.224022,
+        "ci_lo": 0.768047,
+        "ci_hi": 0.899306,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.74375,
+        "std": 0.258711,
+        "ci_lo": 0.663872,
+        "ci_hi": 0.81875,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.603125,
+        "std": 0.377188,
+        "ci_lo": 0.48783,
+        "ci_hi": 0.717031,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.028509,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0769,
+        "mix": 0.9231
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0241,
+        "ugv_fov": 0.3059,
+        "uav_occ": 0.0395,
+        "uav_fov": 0.1579
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.74,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_sparse",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.012847,
+        "std": 0.062699,
+        "ci_lo": 0.0,
+        "ci_hi": 0.035069,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.012847,
+        "std": 0.062699,
+        "ci_lo": 0.0,
+        "ci_hi": 0.035069,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.075764,
+        "std": 0.090105,
+        "ci_lo": 0.052083,
+        "ci_hi": 0.10507,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.987153,
+        "std": 0.062699,
+        "ci_lo": 0.964931,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.987153,
+        "std": 0.062699,
+        "ci_lo": 0.964931,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.924236,
+        "std": 0.090105,
+        "ci_lo": 0.89493,
+        "ci_hi": 0.947917,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.882292,
+        "std": 0.182476,
+        "ci_lo": 0.822561,
+        "ci_hi": 0.935078,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.532292,
+        "std": 0.305546,
+        "ci_lo": 0.440616,
+        "ci_hi": 0.627431,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.427431,
+        "std": 0.369365,
+        "ci_lo": 0.315972,
+        "ci_hi": 0.544097,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.015556,
+      "L2_typology_frac": {
+        "occ": 0.1429,
+        "cov": 0.0,
+        "mix": 0.8571
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0111,
+        "ugv_fov": 0.4789,
+        "uav_occ": 0.06,
+        "uav_fov": 0.0989
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.73,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_sparse",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.354965,
+        "std": 0.061262,
+        "ci_lo": 0.336944,
+        "ci_hi": 0.373854,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.645035,
+        "std": 0.061262,
+        "ci_lo": 0.626146,
+        "ci_hi": 0.663056,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.992361,
+        "std": 0.048313,
+        "ci_lo": 0.977083,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.010417,
+        "std": 0.053998,
+        "ci_lo": 0.0,
+        "ci_hi": 0.03125,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.002778,
+        "std": 0.013782,
+        "ci_lo": 0.0,
+        "ci_hi": 0.007639,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0187,
+        "ugv_fov": 0.9656,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0115
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.74,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_sparse",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.098264,
+        "std": 0.205125,
+        "ci_lo": 0.042352,
+        "ci_hi": 0.166667,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.615521,
+        "std": 0.021014,
+        "ci_lo": 0.609306,
+        "ci_hi": 0.622257,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.901736,
+        "std": 0.205125,
+        "ci_lo": 0.833333,
+        "ci_hi": 0.957648,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.384479,
+        "std": 0.021014,
+        "ci_lo": 0.377743,
+        "ci_hi": 0.390694,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.901736,
+        "std": 0.205125,
+        "ci_lo": 0.833333,
+        "ci_hi": 0.957648,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.121212,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.75,
+        "mix": 0.25
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0303,
+        "ugv_fov": 0.9697,
+        "uav_occ": 0.0,
+        "uav_fov": 0.1212
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.74,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_sparse",
+      "ceiling": 20.0,
+      "density": "sparse",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.942014,
+        "std": 0.122538,
+        "ci_lo": 0.902431,
+        "ci_hi": 0.976745,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.782326,
+        "std": 0.018732,
+        "ci_lo": 0.776249,
+        "ci_hi": 0.787986,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.057986,
+        "std": 0.122538,
+        "ci_lo": 0.023255,
+        "ci_hi": 0.097569,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.217674,
+        "std": 0.018732,
+        "ci_lo": 0.212014,
+        "ci_hi": 0.223751,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.057986,
+        "std": 0.122538,
+        "ci_lo": 0.023255,
+        "ci_hi": 0.097569,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.934524,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9947,
+        "mix": 0.0053
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.005,
+        "ugv_fov": 0.995,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9345
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.745,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_medium",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.007986,
+        "std": 0.040018,
+        "ci_lo": 0.0,
+        "ci_hi": 0.021875,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.007986,
+        "std": 0.040018,
+        "ci_lo": 0.0,
+        "ci_hi": 0.021875,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.040278,
+        "std": 0.065821,
+        "ci_lo": 0.021423,
+        "ci_hi": 0.061668,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.992014,
+        "std": 0.040018,
+        "ci_lo": 0.978125,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.992014,
+        "std": 0.040018,
+        "ci_lo": 0.978125,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.959722,
+        "std": 0.065821,
+        "ci_lo": 0.938332,
+        "ci_hi": 0.978577,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.860417,
+        "std": 0.225403,
+        "ci_lo": 0.785408,
+        "ci_hi": 0.923611,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.776389,
+        "std": 0.231484,
+        "ci_lo": 0.700686,
+        "ci_hi": 0.845139,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.644792,
+        "std": 0.357987,
+        "ci_lo": 0.531944,
+        "ci_hi": 0.755208,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.005342,
+      "L2_typology_frac": {
+        "occ": 0.8,
+        "cov": 0.0,
+        "mix": 0.2
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0353,
+        "ugv_fov": 0.2511,
+        "uav_occ": 0.062,
+        "uav_fov": 0.0919
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7425,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_medium",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.033333,
+        "std": 0.089944,
+        "ci_lo": 0.010417,
+        "ci_hi": 0.065634,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.03125,
+        "std": 0.088388,
+        "ci_lo": 0.009028,
+        "ci_hi": 0.062856,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.124271,
+        "std": 0.097409,
+        "ci_lo": 0.096144,
+        "ci_hi": 0.155247,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.966667,
+        "std": 0.089944,
+        "ci_lo": 0.934366,
+        "ci_hi": 0.989583,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.96875,
+        "std": 0.088388,
+        "ci_lo": 0.937144,
+        "ci_hi": 0.990972,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.875729,
+        "std": 0.097409,
+        "ci_lo": 0.844753,
+        "ci_hi": 0.903856,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.908333,
+        "std": 0.187181,
+        "ci_lo": 0.843047,
+        "ci_hi": 0.957292,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.344792,
+        "std": 0.252361,
+        "ci_lo": 0.269792,
+        "ci_hi": 0.425347,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.286458,
+        "std": 0.251768,
+        "ci_lo": 0.210417,
+        "ci_hi": 0.369462,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.035088,
+      "L2_typology_frac": {
+        "occ": 0.1875,
+        "cov": 0.125,
+        "mix": 0.6875
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.114,
+        "ugv_fov": 0.5077,
+        "uav_occ": 0.034,
+        "uav_fov": 0.0735
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7275,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_medium",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.330903,
+        "std": 0.053621,
+        "ci_lo": 0.315208,
+        "ci_hi": 0.348751,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.669097,
+        "std": 0.053621,
+        "ci_lo": 0.651249,
+        "ci_hi": 0.684792,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.988542,
+        "std": 0.072469,
+        "ci_lo": 0.965625,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.013542,
+        "std": 0.079162,
+        "ci_lo": 0.0,
+        "ci_hi": 0.039583,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.002083,
+        "std": 0.009197,
+        "ci_lo": 0.0,
+        "ci_hi": 0.005208,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.0,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.049,
+        "ugv_fov": 0.935,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0135
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_medium",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.046181,
+        "std": 0.169123,
+        "ci_lo": 0.004861,
+        "ci_hi": 0.105556,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.616215,
+        "std": 0.027245,
+        "ci_lo": 0.608576,
+        "ci_hi": 0.625069,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.953819,
+        "std": 0.169123,
+        "ci_lo": 0.894444,
+        "ci_hi": 0.995139,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.383785,
+        "std": 0.027245,
+        "ci_lo": 0.374931,
+        "ci_hi": 0.391424,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.953819,
+        "std": 0.169123,
+        "ci_lo": 0.894444,
+        "ci_hi": 0.995139,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.058017,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 1.0,
+        "mix": 0.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1508,
+        "ugv_fov": 0.8492,
+        "uav_occ": 0.0,
+        "uav_fov": 0.058
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7375,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_medium",
+      "ceiling": 20.0,
+      "density": "medium",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.885069,
+        "std": 0.168232,
+        "ci_lo": 0.830556,
+        "ci_hi": 0.935417,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.778056,
+        "std": 0.017493,
+        "ci_lo": 0.772604,
+        "ci_hi": 0.783299,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.114931,
+        "std": 0.168232,
+        "ci_lo": 0.064583,
+        "ci_hi": 0.169444,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.221944,
+        "std": 0.017493,
+        "ci_lo": 0.216701,
+        "ci_hi": 0.227396,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.114931,
+        "std": 0.168232,
+        "ci_lo": 0.064583,
+        "ci_hi": 0.169444,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.864444,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.9396,
+        "mix": 0.0604
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.0778,
+        "ugv_fov": 0.9222,
+        "uav_occ": 0.0,
+        "uav_fov": 0.8644
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7375,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_dense",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 0.3,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.029514,
+        "std": 0.081787,
+        "ci_lo": 0.008333,
+        "ci_hi": 0.058681,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.028125,
+        "std": 0.080832,
+        "ci_lo": 0.007292,
+        "ci_hi": 0.056944,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.058785,
+        "std": 0.099536,
+        "ci_lo": 0.030831,
+        "ci_hi": 0.092192,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.970486,
+        "std": 0.081787,
+        "ci_lo": 0.941319,
+        "ci_hi": 0.991667,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.971875,
+        "std": 0.080832,
+        "ci_lo": 0.943056,
+        "ci_hi": 0.992708,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.941215,
+        "std": 0.099536,
+        "ci_lo": 0.907808,
+        "ci_hi": 0.969169,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.774653,
+        "std": 0.240079,
+        "ci_lo": 0.697908,
+        "ci_hi": 0.843403,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.722917,
+        "std": 0.255111,
+        "ci_lo": 0.642361,
+        "ci_hi": 0.797222,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.527083,
+        "std": 0.34225,
+        "ci_lo": 0.418733,
+        "ci_hi": 0.63125,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.03953,
+      "L2_typology_frac": {
+        "occ": 0.8378,
+        "cov": 0.0,
+        "mix": 0.1622
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1271,
+        "ugv_fov": 0.2073,
+        "uav_occ": 0.1261,
+        "uav_fov": 0.1068
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7175,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_dense",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 2.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.062847,
+        "std": 0.117767,
+        "ci_lo": 0.029514,
+        "ci_hi": 0.100703,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.053125,
+        "std": 0.105207,
+        "ci_lo": 0.023611,
+        "ci_hi": 0.087161,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.123819,
+        "std": 0.136128,
+        "ci_lo": 0.085312,
+        "ci_hi": 0.167571,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.937153,
+        "std": 0.117767,
+        "ci_lo": 0.899297,
+        "ci_hi": 0.970486,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 0.946875,
+        "std": 0.105207,
+        "ci_lo": 0.912839,
+        "ci_hi": 0.976389,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.876181,
+        "std": 0.136128,
+        "ci_lo": 0.832429,
+        "ci_hi": 0.914688,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.85,
+        "std": 0.247038,
+        "ci_lo": 0.77013,
+        "ci_hi": 0.919453,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.478125,
+        "std": 0.299273,
+        "ci_lo": 0.385408,
+        "ci_hi": 0.56875,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.390972,
+        "std": 0.315268,
+        "ci_lo": 0.295477,
+        "ci_hi": 0.486467,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.078638,
+      "L2_typology_frac": {
+        "occ": 0.194,
+        "cov": 0.0,
+        "mix": 0.806
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1256,
+        "ugv_fov": 0.412,
+        "uav_occ": 0.1162,
+        "uav_fov": 0.0575
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7125,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_dense",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 5.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.000694,
+        "std": 0.004392,
+        "ci_lo": 0.0,
+        "ci_hi": 0.002083,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.337986,
+        "std": 0.046145,
+        "ci_lo": 0.324722,
+        "ci_hi": 0.352535,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.999306,
+        "std": 0.004392,
+        "ci_lo": 0.997917,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.662014,
+        "std": 0.046145,
+        "ci_lo": 0.647465,
+        "ci_hi": 0.675278,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.995833,
+        "std": 0.026352,
+        "ci_lo": 0.9875,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.010417,
+        "std": 0.040615,
+        "ci_lo": 0.0,
+        "ci_hi": 0.025,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.006944,
+        "std": 0.024964,
+        "ci_lo": 0.0,
+        "ci_hi": 0.015295,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.001157,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.0,
+        "mix": 1.0
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1701,
+        "ugv_fov": 0.8125,
+        "uav_occ": 0.0,
+        "uav_fov": 0.0069
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.69,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_dense",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 10.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.112847,
+        "std": 0.2123,
+        "ci_lo": 0.052778,
+        "ci_hi": 0.182986,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.615625,
+        "std": 0.020285,
+        "ci_lo": 0.609964,
+        "ci_hi": 0.62191,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.887153,
+        "std": 0.2123,
+        "ci_lo": 0.817014,
+        "ci_hi": 0.947222,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.384375,
+        "std": 0.020285,
+        "ci_lo": 0.37809,
+        "ci_hi": 0.390036,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.887153,
+        "std": 0.2123,
+        "ci_lo": 0.817014,
+        "ci_hi": 0.947222,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.130631,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8448,
+        "mix": 0.1552
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1014,
+        "ugv_fov": 0.8986,
+        "uav_occ": 0.0,
+        "uav_fov": 0.1306
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.695,
+      "frac_empty_feasible": 0.0
+    },
+    {
+      "cfg": "ceil20_dense",
+      "ceiling": 20.0,
+      "density": "dense",
+      "z_t": 15.0,
+      "scenes": 40,
+      "n_uav_hs": 10,
+      "L2_at_best_feasible": {
+        "mean": 0.947222,
+        "std": 0.095409,
+        "ci_lo": 0.918056,
+        "ci_hi": 0.973958,
+        "n": 40
+      },
+      "L2_at_best_unconstrained": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_bar": {
+        "mean": 0.784965,
+        "std": 0.014634,
+        "ci_lo": 0.780589,
+        "ci_hi": 0.78934,
+        "n": 40
+      },
+      "union_at_best_feasible": {
+        "mean": 0.052778,
+        "std": 0.095409,
+        "ci_lo": 0.026042,
+        "ci_hi": 0.081944,
+        "n": 40
+      },
+      "union_at_best_unconstrained": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 40
+      },
+      "union_bar": {
+        "mean": 0.215035,
+        "std": 0.014634,
+        "ci_lo": 0.21066,
+        "ci_hi": 0.219411,
+        "n": 40
+      },
+      "C_uav_at_best_feasible": {
+        "mean": 0.052778,
+        "std": 0.095409,
+        "ci_lo": 0.026042,
+        "ci_hi": 0.081944,
+        "n": 40
+      },
+      "C_ugv_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "both_frac_at_best_feasible": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 40
+      },
+      "L2_pooled_at_best_feasible": 0.936404,
+      "L2_typology_frac": {
+        "occ": 0.0,
+        "cov": 0.8454,
+        "mix": 0.1546
+      },
+      "fail_at_best_feasible": {
+        "ugv_occ": 0.1557,
+        "ugv_fov": 0.8443,
+        "uav_occ": 0.0,
+        "uav_fov": 0.9364
+      },
+      "n_scenes_no_feasible": 0,
+      "feasible_hu_frac": 0.7,
+      "frac_empty_feasible": 0.0
+    }
+  ]
+}

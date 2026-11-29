@@ -1,0 +1,21 @@
+{
+  "kind": "n200_robustness_summary",
+  "source_dir": "l3_delta_full_n200",
+  "n_cells": 90,
+  "scenes_per_cell": 200,
+  "grid_mean_delta": 0.418978,
+  "n_cells_delta_identically_zero": 14,
+  "structural_zero_group": {
+    "definition": "cells whose Delta (geom mean) was exactly 0 at N=40",
+    "n_cells": 18,
+    "n_still_identically_zero": 14,
+    "n_with_any_positive_scene": 4,
+    "positive_scenes_per_woken_cell": {
+      "c0_medium_z2": 1,
+      "c0_dense_z0.3": 2,
+      "c20_sparse_z2": 1,
+      "c20_medium_z0.3": 5
+    },
+    "max_positive_scenes": 5
+  }
+}
