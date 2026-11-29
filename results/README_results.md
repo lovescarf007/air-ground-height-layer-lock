@@ -413,3 +413,4 @@ All raw evidence. Every number in the paper comes from a CSV or JSON file in thi
 | `results/validation/auair_altitude_bins.csv` | 467 | `668ea5ea70ea` | Derived in the validation block.  Result table (CSV), produced by script. |
 | `results/validation/auair_category_by_altitude.csv` | 354 | `4b46014566c7` | Derived in the validation block.  Result table (CSV), produced by script. |
 | `results/validation/auair_summary.json` | 4397 | `8ea7720c9081` | Derived in the validation block.  Result or evidence file (JSON), produced by script. |
+| `results/validation/benchmark_station_bound.json` | 1134 | `26b6c86cfe89` | Derived in the validation block.  Result or evidence file (JSON), produced by script. |

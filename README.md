@@ -36,11 +36,11 @@ assert it.
 
 ## 2. Size
 
-The package holds **462 files totalling 8.4 MB**. The composition
-is 364 CSV result tables, 39 Python scripts, 34 JSON evidence
+The package holds **464 files totalling 8.4 MB**. The composition
+is 364 CSV result tables, 40 Python scripts, 35 JSON evidence
 files, 10 LaTeX table fragments, and 6 Markdown documents.
 `MANIFEST.csv` lists every file with its byte count and MD5 digest
-(**462 entries**).
+(**464 entries**).
 
 No single file exceeds a few megabytes, and the whole package downloads in one
 request.
@@ -236,8 +236,12 @@ needed only for a fresh image-level campaign.
 # Derived quantities from public unmanned aerial vehicle imagery.
 python code/validation/auair_height_layers.py
 
-# Air-ground visibility pipeline for the street-level acquisition campaign.
-# Inert until the corresponding imagery is present under a local data root.
+# Station-height bound implied by the benchmark's stated ground sampling
+# distance. Sources the 40-120 m figure of Section V-C.
+python code/validation/benchmark_station_bound.py
+
+# Implementation of the station-height protocol against the photogrammetric
+# benchmark. Inert until its imagery is present under a local data root.
 python code/validation/dortmund_visibility.py
 ```
 
@@ -245,6 +249,20 @@ The first script reads annotation files that are **not** redistributed here; see
 `NOTICE` for attribution and for the download route. Its outputs are shipped
 precomputed under `results/validation/`, so the paper can be checked without the
 raw imagery.
+
+The second script reads nothing, needs no third-party package, and prints the
+arithmetic behind Section V-C: a one to three centimetre ground sampling distance
+with a 3.9 micrometre pixel and a 16 mm lens puts the aerial stations at 41 to 123
+metres, while the ground stations stand at eye height. Its record ships as
+`results/validation/benchmark_station_bound.json`, and it writes nothing unless
+`--out` is given.
+
+The second script is the protocol and not a result. Nothing it would produce
+appears in the manuscript, because the benchmark imagery does not sample the
+height band the paper is about: its aerial stations fly tens of metres above the
+roof and its ground stations stand at eye height. `NOTICE` section 2.2 states the
+same, and Section V-C of the paper gives the arithmetic. The script is included so
+that the protocol can be inspected and, by a reader who obtains the imagery, run.
 
 ---
 
@@ -266,7 +284,8 @@ gives expected values, so a user can tell success from silent failure.
 | `results/joint/joint_L2_by_cfg.csv` | `s_structcrack_joint.py` | single-platform coverage decaying to zero as height grows |
 | `results/tables/*.csv` | `gen_l3_tables.py` | the full grid quoted in the paper, with the delta locks passing |
 | `results/l3_delta_full_n200/*.csv` | the same render driver, `scenes=200` | 200 rows per cell; 14 of the 18 structurally zero cells are zero on every row; grid-mean $\Delta$ = **0.418978** |
-| `results/validation/*.csv` | `code/validation/` scripts | altitude bins and category-by-altitude counts from public imagery |
+| `results/validation/*.csv` | `code/validation/auair_height_layers.py` | altitude bins and category-by-altitude counts from public imagery |
+| `results/validation/benchmark_station_bound.json` | `code/validation/benchmark_station_bound.py` | aerial stations at **41.03** and **123.08** m for a 1 and a 3 cm GSD, quoted in the paper as 40 to 120 m; the band around the roof is unsampled at every roof height tested |
 | `figures/fig_jstars_*.pdf` | `gen_fig_JSTARS_*.py` | the five printed figures, each drawn at its final display width |
 
 A run that reports success but does not match these values indicates a partial

@@ -51,9 +51,14 @@ Multi-platform Photogrammetry*, ISPRS Annals, 2015.
   reproduced verbatim in any publication that uses the campaign, together with
   the citation above.
 
-> If a `results/validation/dortmund_*` file is absent from this package, the
-> corresponding validation had not been completed at the time of deposit. The
-> manuscript states which validation results are present.
+> **No result derived from this campaign appears in this package or in the
+> manuscript.** `code/validation/dortmund_visibility.py` ships as the
+> implementation of the protocol, not as a validation that was carried out. The
+> delivered imagery is acquired at a ground sampling distance that places the
+> aerial stations tens of metres above the roof, while the ground stations stand
+> at eye height, so the two-metre band around the target top is not sampled at
+> all. The manuscript states this in Section V-C and gives the arithmetic behind
+> it.
 
 ---
 

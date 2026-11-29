@@ -1,0 +1,50 @@
+{
+  "model": "h = GSD * f / p, nadir pinhole",
+  "pixel_pitch_m": 3.9e-06,
+  "focal_m": 0.016,
+  "gsd_m": [
+    0.01,
+    0.03
+  ],
+  "aerial_height_m": [
+    41.03,
+    123.08
+  ],
+  "quoted_range_m": [
+    40.0,
+    120.0
+  ],
+  "ground_station_m": [
+    1.5,
+    2.0
+  ],
+  "band_half_width_m": 2.0,
+  "by_roof_height": [
+    {
+      "roof_height_m": 10.0,
+      "aerial_gap_m": 31.03,
+      "ground_gap_m": 8.0,
+      "band_sampled": false
+    },
+    {
+      "roof_height_m": 15.0,
+      "aerial_gap_m": 26.03,
+      "ground_gap_m": 13.0,
+      "band_sampled": false
+    },
+    {
+      "roof_height_m": 20.0,
+      "aerial_gap_m": 21.03,
+      "ground_gap_m": 18.0,
+      "band_sampled": false
+    },
+    {
+      "roof_height_m": 25.0,
+      "aerial_gap_m": 16.03,
+      "ground_gap_m": 23.0,
+      "band_sampled": false
+    }
+  ],
+  "band_sampled": false,
+  "note": "The aerial family sits above every roof in the table and the ground family at eye height, so the two metre band around the target top is not sampled by this benchmark. The manuscript states this in Section V-C and draws no numerical result from the campaign."
+}

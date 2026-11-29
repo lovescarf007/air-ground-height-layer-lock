@@ -1,9 +1,9 @@
 ﻿path,bytes,md5,category,note
 LICENSE,1087,2d83046ea3ca1e04e4b974dd89e0d269,doc,"MIT License, covers all code under code/. "
 LICENSE-DATA,1244,553139b5f860463c56d1dc3d035e7330,doc,"CC BY 4.0, covers results/, figures/ and scenarios/. "
-NOTICE,4520,5ad6e4f3b9220011830ee40ce7ad50a1,doc,Third-party attribution and redistribution boundaries. 
-README.md,15263,f72e3b917791cbb86cac7ddc6aa50146,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
-code/README_code.md,7068,27aaaca5fe5608912d0c36990ce851fe,doc,"Per-directory README, generated from MANIFEST.csv."
+NOTICE,4857,0866163efa058dbdc1f81d2ba0e54c73,doc,Third-party attribution and redistribution boundaries. 
+README.md,16629,9c0123e79b959c515cf788e6776eb4d0,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
+code/README_code.md,7381,81e937df9dea7719d96774cf7bec6c9b,doc,"Per-directory README, generated from MANIFEST.csv."
 code/design_table_r3.json,2742,2186114a006f2b908e6f542138aba4f6,code,"Result or evidence file (JSON), produced by script."
 code/design_table_r3_render.json,3566,9fddbbb21966a2c46f419c50a6629aba,code,"Result or evidence file (JSON), produced by script."
 code/feasibility_gate.py,11159,e2cfa7e8df38404859a1df5e0a512aee,code,"Imported but never invoked. It contains the UGV reachability, pitch and minimum-pixel predicates. It is shipped for auditability only and is not a dependency of the main experiment; the predicate used by the main experiment is re-implemented inline in s_compare_baselines.py. Section V-A of the paper states this explicitly."
@@ -44,6 +44,7 @@ code/s_structcrack_l3_render.py,7111,ecf44e9b34610a5b4e42ebcbb03df594,code,Simul
 code/s_structcrack_local.py,12390,f5f946231139cb5651e750c955d2ba81,code,Simulation or figure script; see the module docstring for detail.
 code/soft_render.py,21777,11bc777dc6bef8fcefa482e30153a7b2,code,The renderer used for the pixel-level visibility ratio rho. Shipped verbatim. Only the functions that resolve the camera basis need the external scene engine; the coverage sweeps do not call them.
 code/validation/auair_height_layers.py,16710,e70213ca65f7a79b80673ad5af385281,code,Validation block.  Derives altitude layers from the AU-AIR annotation pack and writes auair_altitude_bins.csv and auair_category_by_altitude.csv.
+code/validation/benchmark_station_bound.py,4359,dcf332142ca1daef9220d594a7e12d55,code,"Validation block.  Station-height bound implied by the benchmark's stated ground sampling distance. Source of the 40-120 m figure quoted in Section V-C; standard library only, reads no file, prints without writing unless --out is given."
 code/validation/dortmund_visibility.py,7525,bbefe510a95936df998aebc084be89fc,code,Validation block.  Air-ground visibility pipeline for the street-level campaign: ray tracing over a laser-scan mesh with virtual viewpoints to sweep station height.
 figures/README_figures.md,1105,164b5a612d939b3810bd69cc9ef8cc6b,doc,"Per-directory README, generated from MANIFEST.csv."
 figures/fig_jstars_crackgeom.pdf,20097,3981a7103b58549efa875c5afee9863d,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
@@ -51,7 +52,7 @@ figures/fig_jstars_curves.pdf,27122,36ba93cfea270f930cf97f61add64983,figures,"Fi
 figures/fig_jstars_deadzone.pdf,26545,0de80a8eb81162a31697b55cc30c99a3,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
 figures/fig_jstars_harness.pdf,44539,ef543fab3d4d9d112d1ef75d5d3a747f,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
 figures/fig_jstars_overview.pdf,29871,89889bef14b9f6a6ef67c673ec382015,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
-results/README_results.md,51923,d7b87a91f23516cbf32a7be7afa82035,doc,"Per-directory README, generated from MANIFEST.csv."
+results/README_results.md,52090,8299c0859d5ac43a604979f21bebcf44,doc,"Per-directory README, generated from MANIFEST.csv."
 results/airspace/airspace_evidence.json,17999,351268bae1429e7736bda8e918326807,results,"Result or evidence file (JSON), produced by script."
 results/airspace/airspace_rows.csv,1639,5f2ff9ac09ba54768b682f297a322c03,results,"Result table (CSV), produced by script."
 results/airspace/sensor_evidence.json,13588,e607004944880e6670a632d087e93ab5,results,"Result or evidence file (JSON), produced by script."
@@ -458,6 +459,7 @@ results/tables/tab_x3_second_view_gain.tex,1918,82885eb31a8c71eaf3e0099d4e382158
 results/validation/auair_altitude_bins.csv,467,668ea5ea70ea22143a8b793963c58576,results,"Derived in the validation block.  Result table (CSV), produced by script."
 results/validation/auair_category_by_altitude.csv,354,4b46014566c7dc4b486204caf0243066,results,"Derived in the validation block.  Result table (CSV), produced by script."
 results/validation/auair_summary.json,4397,8ea7720c90817ee3271631aaa9475e66,results,"Derived in the validation block.  Result or evidence file (JSON), produced by script."
+results/validation/benchmark_station_bound.json,1134,26b6c86cfe89ec874eb44ab890a74279,results,"Derived in the validation block.  Result or evidence file (JSON), produced by script."
 scenarios/41_tables_provenance.json,3613,f35ebd0010f11d0cc1c807477b78dadc,scenarios,Provenance register for every value in the 41 table fragments. Provenance register for every number in the 41 table fragments.
 scenarios/README_scenarios.md,963,a8dc03dce461c051b930c4738178e927,doc,"Per-directory README, generated from MANIFEST.csv."
 scenarios/l3_tables_provenance.json,13200,38d223854db8979d8e8f51ed194bb496,scenarios,"The grid is 6 flight ceilings x 3 configurations x 5 target heights x 40 repetitions, that is 3600 scenes; the grid is generated by code/gen_l3_tables.py and this file registers the source of every number. Provenance register for every number in the eight image-level tables."
