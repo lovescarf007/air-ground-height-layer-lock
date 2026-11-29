@@ -72,12 +72,13 @@ Multi-platform Photogrammetry*, ISPRS Annals, 2015.
 ### 3.1 On the two modules that are shipped from the authors' own toolchain
 
 `code/risk_gate.py` and `code/soft_render.py` are the authors' own gate logic and
-renderer. They are redistributed verbatim under the same MIT license as the rest
-of `code/`, comments included, so that the visibility bookkeeping behind the L0,
-L1 and L2 partition can be audited line by line. Their comments are working notes
-and are not claims of this manuscript. Neither file carries any dataset, model
-weight or evaluation metric, and neither imports anything beyond `numpy` and the
-Python standard library at import time.
+renderer. They are the same files that produced the reported numbers and are
+redistributed under the same MIT license as the rest of `code/`, so that the
+visibility bookkeeping behind the L0, L1 and L2 partition can be audited line by
+line. Their comments are working notes about that bookkeeping, worded in terms of
+the partition itself; they are not claims of this manuscript beyond it. Neither
+file carries any dataset, model weight or evaluation metric, and neither imports
+anything beyond `numpy` and the Python standard library at import time.
 
 ---
 

@@ -15,10 +15,10 @@ risk_gate.py 各自照抄循环，导致口径可能悄悄漂移。
 
 为什么先做这个（Round3 手册第 4 步）
 ----------------------------------
-方向 C 的卖点 = 给遮挡谱加第三根轴「目标高度层」，预言
-「UAV 对高空目标的 L1 互补率显著高于地面目标」。用最便宜的方式
-（几何遮挡分析，无渲染无训练）验证卖点硬度：对一组目标高度 h，
-逐(目标,帧) 算可见性 -> occ_level -> L0/L1/L2，看 L1 互补率、尤其是
+方向 C 的出发点 = 给遮挡谱加第三根轴「目标高度层」，其待检命题为
+「UAV 对高空目标的 L1 覆盖增益显著高于地面目标」。用最便宜的方式
+（几何遮挡分析，无渲染无训练）检验该命题：对一组目标高度 h，
+逐(目标,帧) 算可见性 -> occ_level -> L0/L1/L2，看 L1 覆盖增益、尤其是
 drone_only（UAV 见、UGV 被挡）占比随高度怎么变。
 
 L2 分型（D3 立论地基）
@@ -55,7 +55,7 @@ L2 仍显著 > 0，则覆盖型 L2 独立于遮挡存在 —— 这是整篇立�
 判定（闸门）
 ---------
   drone_only L1 占比随高度单调且显著上升（0.3m -> 5m 明显增大）=> 通过，方向 C 成立。
-  若基本持平/反转 => 卖点不够硬，需换角度（覆盖盲带 / 感知锥编排）。
+  若基本持平/反转 => 该角度不成立，需换角度（覆盖盲带 / 感知锥编排）。
 
 迁移：随 round3 包带走；4090 上改 --gen-data-dir / --occ-nodes-dir 指到对应路径，
 加大 --scenes/--frames/--density 即可复跑。
@@ -295,11 +295,11 @@ def aggregate(results, heights, gate_delta=0.05):
             'gate_delta': gate_delta,
             'PASS': passed,
             'interpretation': (
-                "drone_only L1 随目标升高显著上升且无反转 => 目标高度层确能撬动"
-                "空地非对称互补，方向 C 卖点成立，可去 4090 铺量。"
+                "drone_only L1 随目标升高显著上升且无反转 => 目标高度层确能改变"
+                "空地可见性的非对称性，可以铺量。"
                 if passed else
-                "drone_only L1 随高度变化不显著或反转 => 「L1 互补率」卖点不够硬，"
-                "需改论「覆盖盲带 / 感知锥编排」（目标飞出任一平台视锥）而非互补率。"),
+                "drone_only L1 随高度变化不显著或反转 => 「L1 覆盖增益」不成立，"
+                "需改论「覆盖盲带 / 感知锥编排」（目标飞出任一平台视锥）。"),
         }
     else:
         verdict = {'PASS': None, 'note': '未同时含 0.3m 与 5.0m 档，跳过自动判定。'}
@@ -307,7 +307,7 @@ def aggregate(results, heights, gate_delta=0.05):
 
 
 def _print(rows, verdict, heights, show_typology=True):
-    print('\n=== 风险闸门：目标高度 -> L0/L1/L2 互补率（纯几何, CPU）===')
+    print('\n=== 风险闸门：目标高度 -> L0/L1/L2 覆盖阶梯（纯几何, CPU）===')
     hdr = '%-7s %9s %9s %9s %10s %10s %10s %10s %10s'
     print(hdr % ('高度(m)', 'L0%', 'L1%', 'L2%',
                  'droneOnly%', 'ugvOnly%', 'nL1', 'nDrone', 'nUGV'))
@@ -318,7 +318,7 @@ def _print(rows, verdict, heights, show_typology=True):
                  r['frac_drone_only'] * 100, r['frac_ugv_only'] * 100,
                  r['L1'], r['drone_only'], r['ugv_only']))
     print('L1% = 恰一机可见占比（协同价值区）；droneOnly% = 其中 UAV 见/UGV 被挡（空侧补地侧缺口）')
-    print('ugvOnly% = UGV 见/UAV 被挡（地侧补空侧缺口）。卖点看 droneOnly% 随高度是否升。')
+    print('ugvOnly% = UGV 见/UAV 被挡（地侧补空侧缺口）。看 droneOnly% 随高度是否升。')
 
     has_typ = any('typ_cov' in rows[h] for h in heights)
     if show_typology and has_typ:
@@ -368,7 +368,7 @@ def main():
     ap.add_argument('--uav-h', type=float, default=6.5, help='UAV 悬停高度(米)')
     ap.add_argument('--uav-pitch', type=float, default=55.0, help='UAV 俯角(度)')
     ap.add_argument('--uav-side', type=float, default=60.0,
-                    help='UAV 站方位角(度)，以 UGV→目标 为基准。0=最互补,180=最相关')
+                    help='UAV 站方位角(度)，以 UGV→目标 为基准。0=两锥最不重叠,180=最接近共线')
     ap.add_argument('--follow-lag', type=float, default=0.35)
     ap.add_argument('--img', type=int, default=64, help='相机分辨率(仅用于视锥判定,不渲染)')
     ap.add_argument('--jitter', type=float, default=0.3,

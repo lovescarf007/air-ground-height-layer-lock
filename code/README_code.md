@@ -37,11 +37,11 @@ All simulation, analysis and figure scripts of the study. The five scripts named
 | `code/gen_l3_tables.py` | 70253 | `6f3385ae0d68` | Builds the eight image-level tables. Carries nine integrity locks and four fixtures that force Delta and Delta-bar to stay distinct. |
 | `code/gen_results_digest.py` | 29579 | `dae73f0bb9a0` | Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md. |
 | `code/gen_structcrack_report.py` | 6677 | `ea23b2758f14` | Simulation or figure script; see the module docstring for detail. |
-| `code/risk_gate.py` | 21962 | `448b89fd72ab` | The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory. |
+| `code/risk_gate.py` | 21956 | `7cabfddf9cec` | The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory. |
 | `code/s_compare_baselines.py` | 14646 | `669252038235` | Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package. |
 | `code/s_n200_summary.py` | 3930 | `de2987aa7a9e` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_airspace.py` | 14129 | `ace72901e57c` | Simulation or figure script; see the module docstring for detail. |
-| `code/s_structcrack_exact.py` | 11166 | `52ff55f8b918` | Simulation or figure script; see the module docstring for detail. |
+| `code/s_structcrack_exact.py` | 11166 | `977b004bc0dd` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_joint.py` | 14941 | `38f65867e96d` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_l3_render.py` | 7111 | `ecf44e9b3461` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_local.py` | 12390 | `f5f946231139` | Simulation or figure script; see the module docstring for detail. |

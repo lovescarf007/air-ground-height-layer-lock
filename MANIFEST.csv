@@ -1,9 +1,9 @@
 ﻿path,bytes,md5,category,note
 LICENSE,1087,2d83046ea3ca1e04e4b974dd89e0d269,doc,"MIT License, covers all code under code/. "
 LICENSE-DATA,1244,553139b5f860463c56d1dc3d035e7330,doc,"CC BY 4.0, covers results/, figures/ and scenarios/. "
-NOTICE,4414,43b22c181bd9c9bc331201a4a5d6c49b,doc,Third-party attribution and redistribution boundaries. 
+NOTICE,4520,5ad6e4f3b9220011830ee40ce7ad50a1,doc,Third-party attribution and redistribution boundaries. 
 README.md,15263,f72e3b917791cbb86cac7ddc6aa50146,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
-code/README_code.md,7068,2fca44b1f2314f21ce9aec5f521a1b87,doc,"Per-directory README, generated from MANIFEST.csv."
+code/README_code.md,7068,27aaaca5fe5608912d0c36990ce851fe,doc,"Per-directory README, generated from MANIFEST.csv."
 code/design_table_r3.json,2742,2186114a006f2b908e6f542138aba4f6,code,"Result or evidence file (JSON), produced by script."
 code/design_table_r3_render.json,3566,9fddbbb21966a2c46f419c50a6629aba,code,"Result or evidence file (JSON), produced by script."
 code/feasibility_gate.py,11159,e2cfa7e8df38404859a1df5e0a512aee,code,"Imported but never invoked. It contains the UGV reachability, pitch and minimum-pixel predicates. It is shipped for auditability only and is not a dependency of the main experiment; the predicate used by the main experiment is re-implemented inline in s_compare_baselines.py. Section V-A of the paper states this explicitly."
@@ -34,11 +34,11 @@ code/gen_l3_figures.py,38039,ed73bbb423caff885cd254e682ac9087,code,"Nine figure 
 code/gen_l3_tables.py,70253,6f3385ae0d6892f1e63f568b1ea0af45,code,Builds the eight image-level tables. Carries nine integrity locks and four fixtures that force Delta and Delta-bar to stay distinct.
 code/gen_results_digest.py,29579,dae73f0bb9a0434b9b02a5ecdea69dd4,code,Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md.
 code/gen_structcrack_report.py,6677,ea23b2758f14a80a97f3dd94c092447e,code,Simulation or figure script; see the module docstring for detail.
-code/risk_gate.py,21962,448b89fd72ab1206ca408a7897c4fdce,code,"The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory."
+code/risk_gate.py,21956,7cabfddf9cec73ceee57e6c3f19d0351,code,"The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory."
 code/s_compare_baselines.py,14646,669252038235b8d515fc65181558d53c,code,"Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package."
 code/s_n200_summary.py,3930,de2987aa7a9e5c670d2f9519d6212d80,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_airspace.py,14129,ace72901e57c2360f9d96ee843ce1296,code,Simulation or figure script; see the module docstring for detail.
-code/s_structcrack_exact.py,11166,52ff55f8b918a2280f4d1d70cdc1d490,code,Simulation or figure script; see the module docstring for detail.
+code/s_structcrack_exact.py,11166,977b004bc0ddfd1b952d444f75c80ebb,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_joint.py,14941,38f65867e96da97113b68fa84d7bd86f,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_l3_render.py,7111,ecf44e9b34610a5b4e42ebcbb03df594,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_local.py,12390,f5f946231139cb5651e750c955d2ba81,code,Simulation or figure script; see the module docstring for detail.

@@ -184,7 +184,7 @@ def main():
         #     envelope 的 *_stats 只存 4 位小数（mean_std_ci round(..,4)），故容差 2e-4
         checks.append(dict(name="L2eq1minusC_B c=%g z=%g" % (r["ceiling"], r["z_t"]),
                            ok=abs(r["L2_bestFeasible"] - (1.0 - float(e["C_B_stats"]["mean"]))) < 2e-4))
-        # (b) 覆盖与双盲互补落在 [0,1]
+        # (b) 覆盖与双盲划分落在 [0,1]
         checks.append(dict(name="range c=%g z=%g" % (r["ceiling"], r["z_t"]),
                            ok=-1e-9 <= r["L2_bestFeasible"] <= 1 + 1e-9))
 
