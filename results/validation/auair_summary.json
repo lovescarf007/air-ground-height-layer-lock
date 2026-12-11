@@ -2,8 +2,8 @@
   "source": "AU-AIR (Bozcan & Kayacan, ICRA 2020, arXiv:2001.11737)",
   "licence": "CC BY 4.0",
   "acquired_via": "ModelScope mirror OmniData/AU-AIR (DSDL annotation pack)",
-  "note_unit": "altitude 单位为 mm（论文 Table II），本脚本统一换算为 m",
-  "note_category_base": "category 为 1-based（实测编号 8 存在；1-based 下编号2=Car 占 77.7%，与论文 Fig.5 吻合）",
+  "note_unit": "altitude is stored in millimetres, as in Table II of the dataset paper; this script converts every value to metres before use",
+  "note_category_base": "category identifiers are 1-based. Identifier 8 occurs (2538 instances), which would be out of range for a 0-based list of eight classes; under 1-based numbering identifier 2 is Car with 77.7% of the instances, which matches the class distribution reported for the dataset",
   "n_frames": 32823,
   "n_instances": 132031,
   "n_instances_paper": 132034,
@@ -23,11 +23,11 @@
   },
   "selfcheck": "PASS",
   "warnings": [
-    "实例数 132031 与论文 132034 差 -3（在容差 ±10 内）—— DSDL 转换包与论文最终版的微小出入，如实记录，不抹平",
-    "bbox 非法/非正 54 个，已从尺寸统计中剔除（实例总数仍按原始计）",
-    "实测最低高度 2.81 m 低于论文摘要所述 5 m 下限（论文 III-B 另写 10–30 m）—— 以实测为准，摘要与正文表述存在出入"
+    "Instance count 132031 differs from the published 132034 by -3, within the tolerance of +/-10. The DSDL conversion pack and the final version of the dataset differ slightly; the difference is recorded, not smoothed.",
+    "Dropped 54 non-positive or invalid bounding boxes from the size statistics; the instance total is still counted as reported.",
+    "The minimum measured altitude is 2.81 m, below the nominal 10 m flight band of the campaign. The measured range is reported as it stands, without trimming."
   ],
-  "inverse_h_test_mixed": "混合类别：中位框高随高度单调下降 = 否；bh*h 相对离散度 = 149.4%",
+  "inverse_h_test_mixed": "Mixed classes: median box height decreasing with altitude = no; relative spread of bh*h = 149.4%",
   "stratified": {
     "Human": {
       "n_bins": 5,
@@ -215,5 +215,5 @@
       "bh_x_alt_spread": 43.3
     }
   },
-  "VERDICT_inverse_h": "NOT VERIFIABLE —— AU-AIR 缺相机云台角与水平距离，框尺寸取决于斜距而非高度；混合与分层检验均不单调（bh*h 离散度 43%%–149%%）。仅可作高度区间现实性佐证与尺度分布描述，不可用于验证 1/h。"
+  "VERDICT_inverse_h": "NOT VERIFIABLE. AU-AIR carries no camera gimbal angle and no horizontal distance, so bounding-box size scales with slant range rather than with height; neither the mixed nor the per-class test is monotone (the spread of bh*h runs from 43% to 149%). The dataset therefore supports the reality of the altitude regime and a descriptive account of scale with height, and it cannot be used to verify an apparent-size law in 1/h."
 }

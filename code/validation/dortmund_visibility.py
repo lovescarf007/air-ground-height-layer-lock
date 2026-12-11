@@ -1,42 +1,55 @@
 # -*- coding: utf-8 -*-
 """
-dortmund_visibility.py —— ISPRS/EuroSDR Dortmund (IO) 空地可见性验证流水线
+dortmund_visibility.py -- ISPRS/EuroSDR Dortmund (IO) block:
+what this benchmark can and cannot support
 
-定位
-----
-稿① 此前 3600 场景**全部为几何仿真**，缺真实世界对照。本流水线负责补上这块：
-用 Dortmund Scenario C（同一台 Sony Nex7、同一栋 Rathaus 市政厅、UAV 146 张 + 地面 204 张，
-配 TLS/ALS 激光真值）验证 C2 死区闭式 **h_2 ≈ z_t** 的一个点。
+Purpose
+-------
+The paper's coincident dead zone is derived in closed form and rendered at image
+level. This block records the relation between that result and public imagery. It
+is deliberately narrow, and it makes two separate statements.
 
-验证策略（重要，别走偏）
-------------------------
-Scenario C 的 UAV 影像**高度不分层**（一次航次），所以它本身**扫不出** h_2 的连续变化。
-因此分工是：
+  1. Proposition 1 (the orientation lock) is testable here. Scenario C images one
+     building with one camera from two platforms, so the elevation of a facade
+     point, gamma, can be compared with the vertical half-angle of the frustum,
+     alpha_v, image by image, and the outcome tabulated as a confusion matrix.
+     Proposition 1 predicts that the discriminating term is the sign of the axis
+     offset, not its magnitude.
 
-  ┌─ TLS 真值网格 ──► 虚拟观察点射线追踪，扫 h_2 ∈ [0, 40] m
-  │                    ⇒ 得到「可见性 vs h_2」曲线 ⇒ 检查塌陷点是否落在 z_t 附近（C2）
-  └─ 真实影像（UAV 146 / 地面 204）─► 只用来 **sanity check 射线追踪器本身**
-        （把实拍影像中确实可见的立面区间，与射线追踪预测的区间对照）
+  2. The band around h_2 = z_t is NOT sampled by this benchmark, and this is an
+     arithmetic fact rather than an access problem. At the delivered ground
+     sampling distance of 1-3 cm, a 3.9 micrometre pixel and a 16 mm lens put the
+     aerial stations 40-120 m above the street, while the ground stations stand at
+     eye height. Neither family comes within the two metre half-width of a roof
+     edge. See benchmark_station_bound.py, whose JSON output states the same for
+     every roof height it tabulates.
 
-⚠ 这个分工必须在正文写明：**几何真值来自实测激光，观察点由我们按 UGV/UAV 高度虚拟设定**。
-   公开的空地数据集里没有带真实 UGV 影像的，不能让审稿人误以为有 UGV 实测。
+So the campaign is reported as "unsampled rather than contradicted", and no
+number in the paper is drawn from it.
 
-⚠ 符号口径（取自正文，勿改写）
-------------------------------
-  z_t   目标高度（m）
-  h_2   UAV 站位高度（m）
-  C2    coincident dead zone：h_2 ≈ z_t（下视有效 iff h_2 > z_t；上视有效 iff h_2 < z_t）
-        ⇒ 两者相等时两种朝向同时失效；正文标注死区半宽约 2 m
-  C3    硬边界 h_u* = z_t / β，β 网格有界（正文 A5：β ∈ [0.50, 0.75)；
-        z_t = 15 m 时 h_u* ∈ [20, 30] m）
-  上述数值**一律从正文/证据文件读取，本脚本不写死**。
+Data layout and licence
+-----------------------
+The benchmark imagery is not redistributable. Nothing under external/ may enter
+the release package; only derived quantities are shipped.
 
-用法
-----
-  python dortmund_visibility.py --check-data   # 检查 external/dortmund_io/ 是否就位（当前阶段）
-  python dortmund_visibility.py --plan        # 打印完整执行计划（命令序列）
+Symbols (taken from the paper, not restated here as new definitions)
+--------------------------------------------------------------------
+  z_t     target height, m
+  h_2     station height of the aerial platform, m
+  C2      coincident dead zone: the down-looking cone is effective iff h_2 > z_t,
+          the up-looking cone iff h_2 < z_t, so both fail where the two coincide.
+          The paper puts the half-width at about two metres.
+  C3      hard boundary h_u* = z_t / beta with beta grid-bounded to [0.50, 0.75);
+          at z_t = 15 m this is [20, 30] m.
+  Every number above is read from the paper or from the evidence files; this
+  script hard-codes none of them.
 
-数据未就位时 EXIT=3（NOT READY，非 FAIL）—— 这是预期状态，不是错误。
+Usage
+-----
+  python dortmund_visibility.py --check-data   # is external/dortmund_io/ in place?
+  python dortmund_visibility.py --plan        # print the execution plan
+
+Exit code 3 means NOT READY, which is an expected state and not an error.
 """
 
 import os
@@ -45,13 +58,13 @@ import sys
 VAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(VAL, "external", "dortmund_io")
 
-# 期望的目录结构（对应 notes/获取指引_ISPRS_Dortmund.md 第四节）
+# Expected layout of the delivery
 EXPECT_DIRS = [
-    ("uav", "UAV 影像（官方称 146 张）"),
-    ("terr", "地面影像（官方称 204 张）"),
-    ("calibration", "相机检校参数 —— 没有它无法平差，需邮件索取"),
-    ("gcp", "GCP / CP 坐标（像方 + 物方）"),
-    ("tls_als", "TLS 与 ALS 激光真值点云"),
+    ("uav", "aerial imagery (146 images reported by the provider)"),
+    ("terr", "terrestrial imagery (204 images reported by the provider)"),
+    ("calibration", "camera calibration -- without it there is no adjustment; request by mail"),
+    ("gcp", "GCP / CP coordinates, image and object space"),
+    ("tls_als", "TLS and ALS reference point clouds"),
 ]
 
 IMAGE_EXT = (".jpg", ".jpeg", ".tif", ".tiff", ".png")
@@ -65,13 +78,13 @@ def count_images(d):
 
 def check_data():
     print("=" * 74)
-    print("Dortmund (IO) 数据就位检查")
+    print("Dortmund (IO) data availability")
     print("=" * 74)
     if not os.path.isdir(EXT):
-        print("  [NOT READY] %s 不存在" % EXT)
+        print("  [NOT READY] %s does not exist" % EXT)
         print()
-        print("  下一步：按 notes/获取指引_ISPRS_Dortmund.md 填写 ISPRS 注册表单，")
-        print("          邮件收到下载说明后，把数据解压到上面这个路径。")
+        print("  Next step: complete the ISPRS registration form for the benchmark,")
+        print("             then unpack the delivered data into the path above.")
         print("=" * 74)
         return 3
     ok = True
@@ -82,70 +95,80 @@ def check_data():
         mark = "OK  " if exists else "MISS"
         if not exists:
             ok = False
-        extra = ("  影像 %d 张" % n) if exists and n else ""
+        extra = ("  %d images" % n) if exists and n else ""
         print("  [%s] %-14s %s%s" % (mark, d, desc, extra))
     print("-" * 74)
     if ok:
         uav = count_images(os.path.join(EXT, "uav"))
         terr = count_images(os.path.join(EXT, "terr"))
-        # 官方称 UAV 146 / TERR 204。这里只作提示，不因数量不符而判 FAIL
-        # （实际发放的可能是子集，官方 Scenario A 也只发 300/1204）。
-        print("  影像计数：UAV %d（官方称 146）/ 地面 %d（官方称 204）" % (uav, terr))
+        # The provider reports 146 aerial and 204 terrestrial images. The counts
+        # are printed but never used as a pass criterion: a delivered subset is
+        # possible, as it is for Scenario A.
+        print("  image counts: aerial %d (reported 146) / terrestrial %d (reported 204)"
+              % (uav, terr))
         if uav == 0 and terr == 0:
-            print("  [NOT READY] 两个影像目录均为空")
+            print("  [NOT READY] both imagery directories are empty")
             ok = False
     print()
     if ok:
-        print("  数据已就位 ⇒ 可执行 --plan 查看后续步骤")
+        print("  Data in place => run --plan for the sequence")
         print("=" * 74)
         return 0
-    print("  [NOT READY] 数据不全")
+    print("  [NOT READY] data incomplete")
     print("=" * 74)
     return 3
 
 
 PLAN = """
-执行计划（数据就位后按序执行）
+Execution plan (in order, once the data is in place)
 ==============================================================================
-阶段 1  光束法平差，求 350 张影像的精确位姿            ★★★ 唯一技术风险点
+Stage 1  Bundle adjustment: precise poses for the 350 images        HARDEST STEP
 ------------------------------------------------------------------------------
-  官方只给**截断到整数**的直接定位值（角 45.342° → 45，坐标取整），
-  EXIF 里的 L1 GPS 受遮挡与多路径影响、误差可能较大 ⇒ 必须自己平差。
+  The provider ships direct positioning truncated to whole degrees and whole
+  metres (45.342 deg -> 45). The L1 GPS in EXIF is affected by masking and
+  multipath, so the poses have to be adjusted, not read.
 
-  推荐 COLMAP（有 Windows 预编译，支持导入已知内参与 GCP）：
+  COLMAP is recommended (Windows binaries available, accepts known intrinsics
+  and GCPs):
     1) colmap feature_extractor --database_path db.sqlite --image_path <uav+terr>
     2) colmap sequential_matcher --database_path db.sqlite
-    3) 导入相机检校：--ImageReader.camera_model PINHOLE --ImageReader.camera_params fx,fy,cx,cy
+    3) import calibration: --ImageReader.camera_model PINHOLE
+                           --ImageReader.camera_params fx,fy,cx,cy
     4) colmap mapper --database_path db.sqlite --image_path <...> --output_path sparse
-    5) 地理配准到 GCP：colmap model_aligner --input_path sparse/0
-                       --ref_images_path gcp/ --ref_is_gps 0
-   备选：OpenMVG（SfM_GlobalPipeline.py + SfM_Bundle_Adjustment，支持控制点约束）。
+    5) georeference to GCP: colmap model_aligner --input_path sparse/0
+                            --ref_images_path gcp/ --ref_is_gps 0
+  Alternative: OpenMVG (SfM_GlobalPipeline.py + SfM_Bundle_Adjustment, which
+  accepts control points).
 
-  验收：GCP 残差应显著小于仅用 EXIF 的结果；CP（检查点）独立评估，不参与平差。
+  Acceptance: the GCP residual must be clearly better than the EXIF-only fit,
+  and the check points are evaluated independently and never take part in the
+  adjustment.
 
-阶段 2  从 TLS 点云量取目标真高 z_t
+Stage 2  Per-image test of Proposition 1 (orientation lock)
 ------------------------------------------------------------------------------
-  在 tls_als/ 的 TLS 点云上，量取 Rathaus 市政厅立面（及其上可分辨的高目标）的真高。
-  输出：z_t 的实测值 + 量取方式（哪个面、哪段区间、点数），供正文引用。
+  For each image, compute the elevation gamma of a facade point of known height,
+  compare |gamma + psi| with alpha_v from the calibrated intrinsic and the lens
+  field of view, and tabulate the outcome as a confusion matrix against the
+  observed visible / not-visible labels read off a sample of the images.
+  Output: derived/dortmund_prop1_confusion.csv
+  Prediction: the discriminating term is the sign of psi, not its magnitude.
 
-阶段 3  射线追踪扫 h_2，验证 C2 死区 h_2 ≈ z_t
+Stage 3  Station-height gap against the target top (why the band is unsampled)
 ------------------------------------------------------------------------------
-  在 TLS 真值网格上设虚拟观察点，扫 h_2 ∈ [0, 40] m（步长待定，先 1 m 粗扫再细扫）：
-    - 对每个 h_2，计算立面在 [0, z_t] 高度区间上的可见比例（下视锥 / 上视锥分别算）
-    - 检查可见性的塌陷点是否落在 z_t 附近，且塌陷宽度与正文所述半宽（约 2 m）同量级
-  输出：derived/dortmund_visibility_vs_h2.csv
+  Read the imagery GSD and the calibration, convert to station height with the
+  nadir pinhole model, and tabulate the gap between each station family and the
+  roof height. This is the arithmetic already shipped as
+  derived/benchmark_station_bound.json, and it is what the paper reports.
+  No virtual stations are introduced here: doing so would re-use the geometric
+  model under test and would add nothing to external validity.
 
-阶段 4  用真实影像 sanity check 射线追踪器本身
+Stage 4  Placement and delivery
 ------------------------------------------------------------------------------
-  取 UAV 与地面影像中**确实可见**的立面区间（人工在少量影像上判读即可），
-  与阶段 3 在同高度下的预测对照。这一步验的是**我们的追踪器对不对**，
-  不是验 C2 —— 别把两者混为一谈。
-
-阶段 5  落位与交付
-------------------------------------------------------------------------------
-  - 派生结果写 derived/（可进 DataPort）
-  - 🔴 external/dortmund_io/ 严禁进包（许可 redistributable: false）
-  - 正文补写：几何真值来自实测激光、观察点虚拟设定
+  - Derived tables go to derived/ and may be shipped.
+  - external/dortmund_io/ must never enter the package (licence: not
+    redistributable).
+  - The paper reports the campaign as unsampled rather than contradicted, and
+    draws no numerical result from it.
 ==============================================================================
 """
 

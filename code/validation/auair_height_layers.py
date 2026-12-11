@@ -1,37 +1,43 @@
 # -*- coding: utf-8 -*-
 """
-auair_height_layers.py —— AU-AIR 真实 UAV 飞行数据的「高度层」实测提取（只读 external，写 derived）
+auair_height_layers.py -- measured height-layer extraction from real UAV flights
+(read-only access to external/, writes derived/)
 
-用途
-----
-稿① 的核心主张是「平台高度 h 与目标高度 z_t 的相对关系决定可见性」，即存在
-**高度层效应**。本文此前 3600 场景全为几何仿真，缺一个真实世界的旁证。
-AU-AIR 是公开 UAV 数据集（CC BY 4.0），**逐帧带真实高度、IMU 姿态与人工标注框**，
-可在其上实测「平台高度 vs 目标表观尺寸」的关系，作为高度层效应的真实数据佐证。
+Purpose
+-------
+The geometric results of the paper rest on the relation between station height h
+and target height z_t. A public UAV dataset is used as a check on the reality of
+the altitude regime, and not as a test of the apparent-size law.
 
-⚠ 单位坑（本脚本最关键的一处）
-------------------------------
-AU-AIR 论文 Table II 明载 altitude 单位为 **millimeters（毫米）**，不是米。
-实测样本 `altitude=19921.6` ⇒ 19.92 m，正好落在论文所述 10–30 m 区间。
-**任何直接把 altitude 当米用的分析都会错三个数量级**，本脚本在 __main__ 里
-对换算结果做区间自检（必须落在 0–120 m，否则 raise）。
+AU-AIR (CC BY 4.0) carries a per-frame altitude, an IMU attitude and manual boxes,
+so the relation between platform height and apparent target size can be measured
+directly on it.
 
-⚠ 红线
-------
-- 只使用 AU-AIR 本数据集；不引用任何其他研究的数据集或其派生结果。
-- 所有数字**现算**，不写死；论文数字（32,823 帧 / 132,034 实例）只作**校验基准**，
-  写在 EXPECT 里做自检，不符即 FAIL。
+Unit trap (the critical one)
+----------------------------
+Table II of the AU-AIR paper states that altitude is stored in *millimetres*, not
+metres. A sampled row reads altitude=19921.6, i.e. 19.92 m, which falls in the
+10-30 m band the dataset paper describes. Any analysis that reads altitude as
+metres is wrong by three orders of magnitude. __main__ therefore checks that the
+converted range lies inside 0-120 m and raises otherwise.
 
-输出（derived/）
---------------
-  auair_altitude_bins.csv      按飞行高度分档的统计（帧数/实例数/bbox 尺寸/姿态）
-  auair_category_by_altitude.csv 各类别在高度档上的分布
-  auair_summary.json            全局摘要（含单位换算校验与自检结果）
+Boundaries
+----------
+- Only this dataset is used. No other dataset and no derivative of one is cited.
+- Every number is computed, none is hard-coded. The published counts
+  (32,823 frames / 132,034 instances) are used only as EXPECT values for the
+  self-check and fail the run if they disagree beyond tolerance.
 
-用法
-----
-  python auair_height_layers.py            # 跑并写 derived/
-  python auair_height_layers.py --check    # 只跑自检，不写盘
+Output (derived/)
+-----------------
+  auair_altitude_bins.csv         per altitude bin: frames, instances, box size, attitude
+  auair_category_by_altitude.csv  class distribution across altitude bins
+  auair_summary.json              global summary, including unit check and self-check
+
+Usage
+-----
+  python auair_height_layers.py            # run and write derived/
+  python auair_height_layers.py --check    # self-check only, nothing written
 """
 
 import io
@@ -143,19 +149,22 @@ def main(argv):
         errs.append("实例数 %d 与论文 %d 差 %d，超过容差 ±%d"
                     % (n_inst, EXPECT_INSTANCES, n_inst - EXPECT_INSTANCES, INST_TOL))
     elif n_inst != EXPECT_INSTANCES:
-        warns.append("实例数 %d 与论文 %d 差 %d（在容差 ±%d 内）—— DSDL 转换包与论文最终版的"
-                     "微小出入，如实记录，不抹平" % (n_inst, EXPECT_INSTANCES,
-                                                    n_inst - EXPECT_INSTANCES, INST_TOL))
+        warns.append("Instance count %d differs from the published %d by %d, within the "
+                     "tolerance of +/-%d. The DSDL conversion pack and the final version of "
+                     "the dataset differ slightly; the difference is recorded, not smoothed."
+                     % (n_inst, EXPECT_INSTANCES, n_inst - EXPECT_INSTANCES, INST_TOL))
     amin, amax = min(alt_raw) / 1000.0, max(alt_raw) / 1000.0
     if not (0 < amin and amax < 120):
         errs.append("换算后高度区间 [%.2f, %.2f] m 不合理 —— 单位换算错？" % (amin, amax))
     if bad_cat:
         errs.append("类别越界 %d 条 —— 检查 CAT_BASE" % bad_cat)
     if bad_bbox:
-        warns.append("bbox 非法/非正 %d 个，已从尺寸统计中剔除（实例总数仍按原始计）" % bad_bbox)
+        warns.append("Dropped %d non-positive or invalid bounding boxes from the size "
+                     "statistics; the instance total is still counted as reported." % bad_bbox)
     if amin < 5.0:
-        warns.append("实测最低高度 %.2f m 低于论文摘要所述 5 m 下限（论文 III-B 另写 10–30 m）—— "
-                     "以实测为准，摘要与正文表述存在出入" % amin)
+        warns.append("The minimum measured altitude is %.2f m, below the nominal 10 m "
+                     "flight band of the campaign. The measured range is reported as it "
+                     "stands, without trimming." % amin)
     if not rows:
         errs.append("无有效 bbox")
 
@@ -242,15 +251,16 @@ def main(argv):
     #   升到 20-25 m 档的约 7.6%），类别构成的漂移盖过了 1/h 效应。
     #   ⇒ 必须**按类别分层**再验，否则结论无效。
     valid = [b for b in bins if b["n_inst"] >= 200 and b["med_bh"]]
-    verdict = "样本不足，未作单调性判断"
+    verdict = "Too few bins to judge monotonicity."
     mono = None
     if len(valid) >= 3:
         bhs = [b["med_bh"] for b in valid]
         mono = all(bhs[i] > bhs[i + 1] for i in range(len(bhs) - 1))
         pr = [b["bh_x_alt"] for b in valid]
         spread = (max(pr) - min(pr)) / (sum(pr) / len(pr))
-        verdict = ("混合类别：中位框高随高度单调下降 = %s；bh*h 相对离散度 = %.1f%%"
-                   % ("是" if mono else "否", 100 * spread))
+        verdict = ("Mixed classes: median box height decreasing with altitude = %s; "
+                   "relative spread of bh*h = %.1f%%"
+                   % ("yes" if mono else "no", 100 * spread))
     print()
     print("  1/h 检验（混合类别，仅供对照）： %s" % verdict)
 
@@ -322,16 +332,24 @@ def main(argv):
     #      (a) 真实 UAV 低空作业高度区间的现实性佐证；(b) 尺度分布随高度层变化的描述性事实。
     #    稿① 的高度层可见性验证必须靠 Dortmund（有 TLS 真值 + 可自算位姿）。
     verdict_final = (
-        "NOT VERIFIABLE —— AU-AIR 缺相机云台角与水平距离，框尺寸取决于斜距而非高度；"
-        "混合与分层检验均不单调（bh*h 离散度 43%%–149%%）。"
-        "仅可作高度区间现实性佐证与尺度分布描述，不可用于验证 1/h。"
+        "NOT VERIFIABLE. AU-AIR carries no camera gimbal angle and no horizontal "
+        "distance, so bounding-box size scales with slant range rather than with "
+        "height; neither the mixed nor the per-class test is monotone (the spread of "
+        "bh*h runs from 43% to 149%). The dataset therefore supports the reality of the "
+        "altitude regime and a descriptive account of scale with height, and it cannot "
+        "be used to verify an apparent-size law in 1/h."
     )
     summary = {
         "source": "AU-AIR (Bozcan & Kayacan, ICRA 2020, arXiv:2001.11737)",
         "licence": "CC BY 4.0",
         "acquired_via": "ModelScope mirror OmniData/AU-AIR (DSDL annotation pack)",
-        "note_unit": "altitude 单位为 mm（论文 Table II），本脚本统一换算为 m",
-        "note_category_base": "category 为 1-based（实测编号 8 存在；1-based 下编号2=Car 占 77.7%，与论文 Fig.5 吻合）",
+        "note_unit": "altitude is stored in millimetres, as in Table II of the dataset "
+                     "paper; this script converts every value to metres before use",
+        "note_category_base": "category identifiers are 1-based. Identifier 8 occurs "
+                              "(2538 instances), which would be out of range for a "
+                              "0-based list of eight classes; under 1-based numbering "
+                              "identifier 2 is Car with 77.7% of the instances, which "
+                              "matches the class distribution reported for the dataset",
         "n_frames": n_frames,
         "n_instances": n_inst,
         "n_instances_paper": EXPECT_INSTANCES,

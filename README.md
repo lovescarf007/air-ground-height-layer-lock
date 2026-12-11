@@ -26,11 +26,12 @@ analytical results and one measured comparison.
 | Two-mechanism decomposition of the coverage overestimate | `code/s_compare_baselines.py` | ours 0.8859 against a naive proxy at 0.9915, a gap of 10.56 percentage points |
 | Sample-size robustness of the sign test | `results/l3_delta_full_n200/` | rerun of the whole grid at 200 scenes per cell: 14 of the 18 structurally zero cells still return $\Delta = 0$ on every scene, and the grid-mean $\Delta$ moves from 0.4199 to 0.4190 |
 
-The package also contains a light validation block built from public unmanned
-aerial vehicle imagery. That block supports the altitude range used in the paper.
-It does **not** support a claim that apparent target size scales as the inverse of
-altitude; that relation was tested and rejected, and the manuscript does not
-assert it.
+The package also contains a light public-imagery block built from public unmanned
+aerial vehicle imagery. That block supports the altitude range used in the paper
+and records why the two metre band around a roof edge is unsampled by such
+benchmarks. It does **not** support a claim that apparent target size scales as
+the inverse of altitude; that relation was tested and rejected, and the manuscript
+does not assert it.
 
 ---
 
