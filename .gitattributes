@@ -1,0 +1,8 @@
+# Pin every file to its exact bytes on checkout.
+#
+# MANIFEST.csv records an MD5 digest per file. A host whose Git is configured
+# with core.autocrlf=true would rewrite line endings on checkout and every text
+# file would then fail its own digest, which reads as corruption rather than as
+# a client-side conversion. "text" is therefore disabled repository-wide: the
+# blobs are stored as they sit in the working tree and are restored unchanged.
+* -text

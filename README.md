@@ -37,11 +37,11 @@ does not assert it.
 
 ## 2. Size
 
-The package holds **464 files totalling 8.4 MB**. The composition
+The package holds **465 files totalling 8.4 MB**. The composition
 is 364 CSV result tables, 40 Python scripts, 35 JSON evidence
 files, 10 LaTeX table fragments, and 6 Markdown documents.
 `MANIFEST.csv` lists every file with its byte count and MD5 digest
-(**464 entries**).
+(**465 entries**).
 
 No single file exceeds a few megabytes, and the whole package downloads in one
 request.
@@ -177,6 +177,12 @@ the manifest:
 ```bash
 python -c "import csv,hashlib,os;rows=list(csv.DictReader(open('MANIFEST.csv',encoding='utf-8-sig')));bad=[r['path'] for r in rows if os.path.isfile(r['path']) and hashlib.md5(open(r['path'],'rb').read()).hexdigest()!=r['md5']];print('mismatch:',bad or 'none')"
 ```
+
+If you obtained this package by cloning the Git repository, run that check
+before changing any file. `.gitattributes` disables end-of-line conversion, so
+a clone reproduces the digests exactly even when your Git is configured with
+`core.autocrlf=true`. Editing a file, or letting an editor rewrite its line
+endings, will change its digest — that is expected and is not a defect.
 
 No directory creation, no file relocation, and no configuration file is required.
 Every script resolves its output directory relative to the package root.
