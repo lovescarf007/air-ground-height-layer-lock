@@ -338,83 +338,83 @@
  "checks": [
   {
    "pass_": true,
-   "msg": "L2@bestFeasible(8m) 随 z_t 单调不减：0.0278 -> 0.0503 -> 0.3986 -> 1.0000 -> 1.0000"
+   "msg": "L2@bestFeasible(8 m) is non-decreasing in z_t: 0.0278 -> 0.0503 -> 0.3986 -> 1.0000 -> 1.0000"
   },
   {
    "pass_": true,
-   "msg": "开放空域下 z_t>=5 的 L2@bestOpen 均 <=0.01（裂缝可消除 -> 是限高诱发的）"
+   "msg": "in open airspace L2@bestOpen is <=0.01 for z_t>=5, so the gap closes and is ceiling-induced"
   },
   {
    "pass_": true,
-   "msg": "z_t>=5 时 C_ugv<=0.05（UGV 对高目标基本无贡献，互补性退化）"
+   "msg": "C_ugv<=0.05 from z_t>=5: the ground platform adds little to tall targets, complementarity degrades"
   },
   {
    "pass_": true,
-   "msg": "z_t>=10 时 L2 的 cov 型占比 >=0.85（几何/视锥盲区，非遮挡）"
+   "msg": "the cov share of L2 is >=0.85 from z_t>=10: a geometric, frustum-type blind band, not occlusion"
   },
   {
    "pass_": true,
-   "msg": "L2 = 1-C_B 与 envelope 独立复算一致（最大漂移 4.7e-05）"
+   "msg": "L2 = 1-C_B matches the independent envelope recomputation (max drift 4.7e-05)"
   },
   {
    "pass_": true,
-   "msg": "空域需求 h*(z_t) 随 z_t 单调不减：z=2->13m, z=5->13m, z=10->22m, z=15->26m"
+   "msg": "airspace demand h*(z_t) is non-decreasing in z_t: z=2->13m, z=5->13m, z=10->22m, z=15->26m"
   },
   {
    "pass_": true,
-   "msg": "L2 全部落在 [0,1]"
+   "msg": "every L2 lies in [0,1]"
   },
   {
    "pass_": true,
-   "msg": "跨层不变性 max|·|=0.0431 < 0.1（可写 invariant）"
+   "msg": "cross-layer invariance max|.|=0.0431 < 0.1, so invariant may be written"
   },
   {
    "pass_": true,
-   "msg": "90%以上内层差 ≤1%（实测 0.900）"
+   "msg": "90% or more of the inner differences stay within 1% (measured 0.900)"
   },
   {
    "pass_": true,
-   "msg": "z_t=5 可行余量在 ceiling=4 处塌缩到 0.077（U形最低点）"
+   "msg": "z_t=5: the feasible margin at ceiling=4 collapses to 0.077 (U-shaped minimum)"
   },
   {
    "pass_": true,
-   "msg": "z_t=5 开放空域可行余量 0.975 > 0.9"
+   "msg": "z_t=5: feasible margin in open airspace 0.975 > 0.9"
   },
   {
    "pass_": true,
-   "msg": "z_t=5 C_bar_A 跨限高平坦（极差 0.0253<0.05）已如实标注"
+   "msg": "z_t=5: C_bar_A is flat across ceilings (range 0.0253<0.05), noted as such"
   },
   {
    "pass_": true,
-   "msg": "z_t=10 可行余量在 ceiling=4 处塌缩到 0.077（U形最低点）"
+   "msg": "z_t=10: the feasible margin at ceiling=4 collapses to 0.077 (U-shaped minimum)"
   },
   {
    "pass_": true,
-   "msg": "z_t=10 开放空域可行余量 0.985 > 0.9"
+   "msg": "z_t=10: feasible margin in open airspace 0.985 > 0.9"
   },
   {
    "pass_": true,
-   "msg": "z_t=10 C_bar_A 跨限高平坦（极差 0.0068<0.05）已如实标注"
+   "msg": "z_t=10: C_bar_A is flat across ceilings (range 0.0068<0.05), noted as such"
   },
   {
    "pass_": true,
-   "msg": "β 闭式 11/11 全通过 feasibility_gate 复核"
+   "msg": "closed-form beta passes 11/11 feasibility_gate re-checks"
   },
   {
    "pass_": true,
-   "msg": "naive 覆盖率高于 ours（高估幻觉成立）"
+   "msg": "naive coverage exceeds ours, so the over-claim holds"
   },
   {
    "pass_": true,
-   "msg": "高估幅度 10.56 pct > 5 pct（具实质意义）"
+   "msg": "the over-claim of 10.56 pct is above 5 pct and therefore material"
   },
   {
    "pass_": true,
-   "msg": "harness 末箱残余 0.2706 > 首箱 0.0000 的 4 倍（趋势放大）"
+   "msg": "harness last-bin residual 0.2706 is more than four times the first 0.0000, so the trend is amplified"
   },
   {
    "pass_": true,
-   "msg": "Δ 峰在 ceiling=4（0.323），naive 全程≈0"
+   "msg": "Delta peaks at ceiling=4 (0.323) while naive stays near zero"
   }
  ],
  "all_pass": true

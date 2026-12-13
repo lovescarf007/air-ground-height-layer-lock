@@ -70,7 +70,7 @@ def rd_csv(p):
 # 载入
 # --------------------------------------------------------------------------- #
 print("=" * 72)
-print("gen_results_digest —— R3+R10 稿①仿真结果总表")
+print("gen_results_digest -- Paper 1 result digest")
 print("=" * 72)
 
 ENV = os.path.join(EV, "multiscene_envelope.json")
@@ -80,7 +80,7 @@ DT = os.path.join(HERE, "design_table_r3.json")
 
 for p in (ENV, E_JSON, S_JSON, DT):
     if not os.path.isfile(p):
-        print("FATAL 缺少源文件：%s" % p)
+        print("FATAL missing source file: %s" % p)
         sys.exit(1)
 
 env = json.load(open(ENV, encoding="utf-8"))
@@ -94,7 +94,7 @@ N_SCENES = meta.get("scenes", 40)
 SEED = meta.get("seed_base")
 HEIGHTS = list(meta["heights"])
 
-print("\n[载入] envelope N=%s seed=%s  cfgs=%d  z_t=%s"
+print("\n[load] envelope N=%s seed=%s  cfgs=%d  z_t=%s"
       % (N_SCENES, SEED, len(R), HEIGHTS))
 
 # --------------------------------------------------------------------------- #
@@ -107,13 +107,13 @@ print("\n[载入] envelope N=%s seed=%s  cfgs=%d  z_t=%s"
 #  => q = 1 - |S_A ∪ S_B| >= max(0, 1 - C_A - C_B)   （双盲下界）
 #  => q <= min(1 - C_A, 1 - C_B)                      （双盲上界）
 # 对场景取均值后不等式保持；全程**不含任何相关性假设**。
-print("\n[A] 精确双盲 L2 = 1 - U（恒等式，无独立性假设）")
+print("\n[A] exact double-blind L2 = 1 - U (identity, no independence assumption)")
 
 JOIN = os.path.join(EV, "joint", "joint_evidence.json")
 EXCT = os.path.join(SC, "l2_exact.json")
 for _p in (JOIN, EXCT):
     if not os.path.isfile(_p):
-        print("FATAL 缺少 %s（先跑 s_structcrack_joint.py / s_structcrack_exact.py）" % _p)
+        print("FATAL missing %s (run s_structcrack_joint.py / s_structcrack_exact.py first)" % _p)
         sys.exit(1)
 J = json.load(open(JOIN, encoding="utf-8"))
 X = json.load(open(EXCT, encoding="utf-8"))
@@ -161,20 +161,20 @@ for r in rows:
 # V1 主指标随 z_t 单调不减（限高 8 m，最优可行站位）
 seq = [r["L2"] for r in rows]
 chk(all(seq[i] <= seq[i + 1] + 1e-9 for i in range(len(seq) - 1)),
-    "L2@bestFeasible(8m) 随 z_t 单调不减：%s" % " -> ".join("%.4f" % v for v in seq))
+    "L2@bestFeasible(8 m) is non-decreasing in z_t: %s" % " -> ".join("%.4f" % v for v in seq))
 
 # V2 开放空域可消除：z_t>=5 时 L2@bestOpen ≈ 0 -> 裂缝是「约束诱发」而非几何不可能
 hi = [r for r in rows if r["z"] >= 5.0]
 chk(all(r["L2_open"] <= 0.01 for r in hi),
-    "开放空域下 z_t>=5 的 L2@bestOpen 均 <=0.01（裂缝可消除 -> 是限高诱发的）")
+    "in open airspace L2@bestOpen is <=0.01 for z_t>=5, so the gap closes and is ceiling-induced")
 
 # V3 UGV 侧贡献在 z_t>=5 归零
 chk(all(r["C_ugv"] is not None and r["C_ugv"] <= 0.05 for r in hi),
-    "z_t>=5 时 C_ugv<=0.05（UGV 对高目标基本无贡献，互补性退化）")
+    "C_ugv<=0.05 from z_t>=5: the ground platform adds little to tall targets, complementarity degrades")
 
 # V4 成因分型：高目标盲区是 cov 型（两机都出视锥），不是遮挡
 chk(all(r["cov"] >= 0.85 for r in rows if r["z"] >= 10.0),
-    "z_t>=10 时 L2 的 cov 型占比 >=0.85（几何/视锥盲区，非遮挡）")
+    "the cov share of L2 is >=0.85 from z_t>=10: a geometric, frustum-type blind band, not occlusion")
 
 # V5 精确恒等式与 envelope 独立复算一致
 _maxd = 0.0
@@ -185,7 +185,7 @@ for r in rows:
         byz = {k: v for k, v in byz.items()}
         zk = [k for k in byz if abs(float(k) - r["z"]) < 1e-9][0]
     _maxd = max(_maxd, abs(r["L2"] - (1.0 - float(byz[zk]["L1"]["C_B_stats"]["mean"]))))
-chk(_maxd < 2e-4, "L2 = 1-C_B 与 envelope 独立复算一致（最大漂移 %.1e）" % _maxd)
+chk(_maxd < 2e-4, "L2 = 1-C_B matches the independent envelope recomputation (max drift %.1e)" % _maxd)
 
 # V6 空域需求 h*(z_t) 随 z_t 增长
 if AIR is not None:
@@ -195,30 +195,30 @@ if AIR is not None:
     if len(got) >= 2:
         hv = [v["h_star"] for _, v in got]
         chk(all(hv[i] <= hv[i + 1] + 1e-9 for i in range(len(hv) - 1)),
-            "空域需求 h*(z_t) 随 z_t 单调不减：%s"
+            "airspace demand h*(z_t) is non-decreasing in z_t: %s"
             % ", ".join("z=%g->%gm" % (z, v["h_star"]) for z, v in got))
     else:
-        CHECKS.append((True, "h*(z_t) 样本不足 2 档，单调性未断言（INFO）"))
+        CHECKS.append((True, "fewer than two h*(z_t) samples, monotonicity not asserted (INFO)"))
 else:
-    CHECKS.append((True, "未找到 airspace_evidence.json，h*(z_t) 未纳入（INFO）"))
+    CHECKS.append((True, "airspace_evidence.json not found, h*(z_t) not included (INFO)"))
 
 # V7 值域
-chk(all(-1e-9 <= r["L2"] <= 1 + 1e-9 for r in rows), "L2 全部落在 [0,1]")
+chk(all(-1e-9 <= r["L2"] <= 1 + 1e-9 for r in rows), "every L2 lies in [0,1]")
 
 # --------------------------------------------------------------------------- #
 # B. 跨层不变性（R10）
 # --------------------------------------------------------------------------- #
-print("\n[B] 跨层不变性 cross_layer(L1-L25)")
+print("\n[B] cross-layer invariance cross_layer(L1-L25)")
 inv = E["invariance"]
 print("  mean=%.5f std=%.5f max_abs=%.4f n=%d frac_within_1pct=%.3f"
       % (inv["mean"], inv["std"], inv["max_abs"], inv["n"], inv["frac_within_1pct"]))
-chk(inv["max_abs"] < 0.1, "跨层不变性 max|·|=%.4f < 0.1（可写 invariant）" % inv["max_abs"])
-chk(inv["frac_within_1pct"] >= 0.85, "90%%以上内层差 ≤1%%（实测 %.3f）" % inv["frac_within_1pct"])
+chk(inv["max_abs"] < 0.1, "cross-layer invariance max|.|=%.4f < 0.1, so invariant may be written" % inv["max_abs"])
+chk(inv["frac_within_1pct"] >= 0.85, "90%% or more of the inner differences stay within 1%% (measured %.3f)" % inv["frac_within_1pct"])
 
 # --------------------------------------------------------------------------- #
 # C. 限高双机制
 # --------------------------------------------------------------------------- #
-print("\n[C] 限高机制（feasible_hu_frac 挤压 + C_bar_A 响应）")
+print("\n[C] ceiling mechanism (feasible_hu_frac squeeze + C_bar_A response)")
 ceil_rows = []
 for ztag, key in (("z_t=5", "critical_ceiling_zt5"),
                   ("z_t=10", "critical_ceiling_zt10")):
@@ -240,28 +240,28 @@ for ztag in ("z_t=5", "z_t=10"):
     fs = [x[3] for x in sub]
     amin = min(range(len(fs)), key=lambda i: fs[i])
     chk(amin > 0 and fs[amin] < 0.15,
-        "%s 可行余量在 ceiling=%.0f 处塌缩到 %.3f（U形最低点）" % (ztag, sub[amin][1], fs[amin]))
+        "%s: the feasible margin at ceiling=%.0f collapses to %.3f (U-shaped minimum)" % (ztag, sub[amin][1], fs[amin]))
     chk(fs[0] > 0.9,
-        "%s 开放空域可行余量 %.3f > 0.9" % (ztag, fs[0]))
+        "%s: feasible margin in open airspace %.3f > 0.9" % (ztag, fs[0]))
     as_ = [x[2] for x in sub]
     spread = max(as_) - min(as_)
-    print("  NOTE C_bar_A 跨限高极差 = %.4f（近乎平坦 → 见诊断）" % spread)
+    print("  NOTE C_bar_A range across ceilings = %.4f (nearly flat -> see diagnosis)" % spread)
     if spread < 0.05:
-        CHECKS.append((True, "%s C_bar_A 跨限高平坦（极差 %.4f<0.05）已如实标注" % (ztag, spread)))
+        CHECKS.append((True, "%s: C_bar_A is flat across ceilings (range %.4f<0.05), noted as such" % (ztag, spread)))
 
 # --------------------------------------------------------------------------- #
 # D. β 闭式
 # --------------------------------------------------------------------------- #
-print("\n[D] β 闭式 h_u*=z_t/β")
+print("\n[D] closed-form beta, h_u* = z_t/beta")
 beta = E["beta_closed_form"]
 npass = sum(1 for b in beta if b["at_cap_feasible"] and b["above_cap_blocked"])
 print("  网格 %d 档，通过 %d/%d；β∈%s" % (len(beta), npass, len(beta), E["beta_interval_claim"]))
-chk(npass == len(beta), "β 闭式 %d/%d 全通过 feasibility_gate 复核" % (npass, len(beta)))
+chk(npass == len(beta), "closed-form beta passes %d/%d feasibility_gate re-checks" % (npass, len(beta)))
 
 # --------------------------------------------------------------------------- #
 # E. ours-vs-naive harness 三曲线
 # --------------------------------------------------------------------------- #
-print("\n[E] ours-vs-naive harness 三曲线（n=%d 合成场景，独立模型）" % S["n_scenes"])
+print("\n[E] ours-vs-naive harness, three curves (n=%d scenes, independent model)" % S["n_scenes"])
 ca = S["curve_a"]
 au, an = ca["ours"][-1], ca["naive"][-1]
 gap_abs = an - au
@@ -278,40 +278,40 @@ def step_to(series, frac):
 
 k_o = step_to(ca["ours"], 0.95)
 k_n = step_to(ca["naive"], 0.95)
-print("  (a) 收敛率 ours=%.4f naive=%.4f → 基线高估 %.2f pct（相对 +%.1f%%）"
+print("  (a) plateau coverage ours=%.4f naive=%.4f -> baseline over-claims %.2f pct (relative +%.1f%%)"
       % (au, an, gap_abs * 100, gap_rel))
-print("      达各自平台95%%所需步数：ours=%d 步 vs naive=%d 步（%.1fx）" % (k_o, k_n, k_o / k_n))
-chk(au < an, "naive 覆盖率高于 ours（高估幻觉成立）")
-chk(gap_abs > 0.05, "高估幅度 %.2f pct > 5 pct（具实质意义）" % (gap_abs * 100))
+print("      steps to own-plateau 95%%: ours=%d vs naive=%d (%.1fx)" % (k_o, k_n, k_o / k_n))
+chk(au < an, "naive coverage exceeds ours, so the over-claim holds")
+chk(gap_abs > 0.05, "the over-claim of %.2f pct is above 5 pct and therefore material" % (gap_abs * 100))
 
 cb_b = S["curve_b"]
-print("  (b) 残余未覆盖 vs z_t 分箱：")
+print("  (b) residual uncovered fraction by z_t bin:")
 for b_, o_, n_ in zip(cb_b["bins"], cb_b["ours"], cb_b["naive"]):
     print("      %-6s ours=%.4f  naive=%.4f" % (b_, o_, n_))
 mono = all(cb_b["ours"][i] <= cb_b["ours"][i + 1] + 1e-12
            for i in range(len(cb_b["ours"]) - 1))
 strict = all(cb_b["ours"][i] < cb_b["ours"][i + 1] - 1e-12
              for i in range(len(cb_b["ours"]) - 1))
-print("  NOTE harness 曲线单调不减？%s / 严格递增？%s"
+print("  NOTE harness curve non-decreasing? %s / strictly increasing? %s"
       % (mono, strict))
 # 2026-10-19：UGV 接线修复后曲线 (b) 由「5–10 m 回落」变为「单调不减」——
 # 措辞不再写死为"非单调"，改由 mono/strict 分支生成。
 chk(cb_b["ours"][-1] > 4 * cb_b["ours"][0],
-    "harness 末箱残余 %.4f > 首箱 %.4f 的 4 倍（趋势放大）"
+    "harness last-bin residual %.4f is more than four times the first %.4f, so the trend is amplified"
     % (cb_b["ours"][-1], cb_b["ours"][0]))
 
 cc = S["curve_c"]
-print("  (c) Δ vs 限高：")
+print("  (c) Delta against the ceiling:")
 for c_, o_, n_ in zip(cc["ceiling"], cc["ours_delta"], cc["naive"]):
     print("      ceiling=%-5.1g ours=%.4f  naive=%.4f" % (c_, o_, n_))
 imax = max(range(len(cc["ours_delta"])), key=lambda i: cc["ours_delta"][i])
 chk(cc["ours_delta"][imax] > 5 * max(cc["naive"]),
-    "Δ 峰在 ceiling=%.0f（%.3f），naive 全程≈0" % (cc["ceiling"][imax], cc["ours_delta"][imax]))
+    "Delta peaks at ceiling=%.0f (%.3f) while naive stays near zero" % (cc["ceiling"][imax], cc["ours_delta"][imax]))
 
 # --------------------------------------------------------------------------- #
 # F. 写入产物
 # --------------------------------------------------------------------------- #
-print("\n[F] 写产物")
+print("\n[F] write outputs")
 
 long_rows = []
 
@@ -321,35 +321,35 @@ def add(section, metric, value, unit, source, direction, note=""):
 
 
 add("A-L2", "L2@bestFeasible z_t=0.3", "%.4f" % rows[0]["L2"], "-",
-    "envelope ceil8_medium", "C1/R3", "主指标：限高 8m 最优可行站位")
+    "envelope ceil8_medium", "C1/R3", "headline: best feasible station under the 8 m ceiling")
 add("A-L2", "L2@bestFeasible z_t=15", "%.4f" % rows[-1]["L2"], "-",
-    "envelope ceil8_medium", "C1/R3", "锁死到 1.0 = 完全盲带")
+    "envelope ceil8_medium", "C1/R3", "locked at 1.0 = total blind band")
 add("A-L2", "L2@bestOpen z_t=15", "%.4f" % rows[-1]["L2_open"], "-",
-    "joint ceil8_medium", "C1/R3", "开放空域可消除 -> 裂缝是约束诱发")
+    "joint ceil8_medium", "C1/R3", "closes in open airspace -> gap is constraint-induced")
 add("A-L2", "L2_bar z_t=15", "%.4f" % rows[-1]["L2_bar"], "-",
-    "envelope ceil0_medium", "C1/R3", "不挑站位（可行站位极窄）")
+    "envelope ceil0_medium", "C1/R3", "no station choice (feasible stations very few)")
 add("A-L2", "C_ugv z_t=5", "%.4f" % [r for r in rows if r["z"] == 5.0][0]["C_ugv"], "-",
-    "joint ceil8_medium", "C1/R3", "UGV 对高目标贡献归零")
+    "joint ceil8_medium", "C1/R3", "ground platform contributes nothing to tall targets")
 add("A-L2", "cov-frac z_t=15", "%.3f" % rows[-1]["cov"], "-",
-    "joint ceil8_medium", "C1/R3", "盲区 = 两机都出视锥（几何，非遮挡）")
+    "joint ceil8_medium", "C1/R3", "blind band = both cones miss (geometry, not occlusion)")
 if AIR is not None:
     for _z, _v in sorted((AIR.get("h_star") or {}).items(), key=lambda t: float(t[0])):
         if _v.get("h_star") is not None:
             add("A-L2", "h*(z_t=%s)" % _z, "%g m" % _v["h_star"], "m", "airspace sweep",
-                "C4", "消除裂缝所需空域")
-add("B-inv", "cross_layer max_abs", "%.4f" % inv["max_abs"], "-", "envelope 全网格", "C3/R10", "")
-add("B-inv", "cross_layer mean", "%+.5f" % inv["mean"], "-", "envelope 全网格", "C3/R10", "")
+                "C4", "airspace demand")
+add("B-inv", "cross_layer max_abs", "%.4f" % inv["max_abs"], "-", "envelope full grid", "C3/R10", "")
+add("B-inv", "cross_layer mean", "%+.5f" % inv["mean"], "-", "envelope full grid", "C3/R10", "")
 add("C-ceil", "feasible_frac @open z_t=10", "%.4f" % [x for x in ceil_rows if x[0] == "z_t=10"][0][3],
     "-", "envelope medium", "C4", "")
 add("C-ceil", "feasible_frac @4m z_t=10", "%.4f" % [x for x in ceil_rows if x[0] == "z_t=10"][1][3],
-    "-", "envelope medium", "C4", "U形最低点")
-add("D-beta", "beta 通过", "%d/%d" % (npass, len(beta)), "-", "feasibility_gate", "C3/R10", "")
+    "-", "envelope medium", "C4", "U-shaped minimum")
+add("D-beta", "beta checked", "%d/%d" % (npass, len(beta)), "-", "feasibility_gate", "C3/R10", "")
 add("E-cmp", "converged ours", "%.4f" % au, "-", "harness n=%d" % S["n_scenes"], "§5.2", "")
 add("E-cmp", "converged naive", "%.4f" % an, "-", "harness n=%d" % S["n_scenes"], "§5.2", "")
 add("E-cmp", "overclaim abs", "%.2f pct" % (gap_abs * 100), "-", "harness", "§5.2", "")
 add("E-cmp", "overclaim rel", "+%.1f%%" % gap_rel, "-", "harness", "§5.2", "")
 add("E-cmp", "steps to 95% plateau ours/naive", "%d/%d" % (k_o, k_n), "step", "harness", "§5.2",
-    "基线提前 %.1fx 收敛" % (k_o / k_n))
+    "baseline converges %.1fx early" % (k_o / k_n))
 add("E-cmp", "residual 15-18m ours", "%.4f" % cb_b["ours"][-1], "-", "harness", "§5.2", "")
 add("E-cmp", "delta peak @ceiling", "%.4f @ %.0fm" % (cc["ours_delta"][imax], cc["ceiling"][imax]),
     "-", "harness", "§5.2", "")
@@ -400,143 +400,143 @@ def fm(x, n=4):
 
 
 L = []
-L.append("# R3+R10 稿①「结构裂缝」· 仿真结果总表（机器生成）\n")
-L.append("> **本文件由 `03_structcrack/gen_results_digest.py` 自动生成，请勿手改。**\n"
-         "> 改了任何证据后重跑该脚本；`verify_round6.py --verify-evidence` 会查出忘重跑的情况。\n")
-L.append("\n**溯源**：envelope N=%s / seed=%s / 18 个 cfg；SHA256 `%s…`\n"
+L.append("# R3+R10 Paper 1, structural crack: simulation result digest (machine generated)\n")
+L.append("> **Generated by `03_structcrack/gen_results_digest.py`. Do not edit by hand.**\n"
+         "> Re-run it after any change to the evidence; `verify_round6.py --verify-evidence` reports a stale digest.\n")
+L.append("\n**Provenance**: envelope N=%s / seed=%s / 18 configurations; SHA256 `%s…`\n"
          % (N_SCENES, SEED, sha256(ENV)[:16]))
 
-L.append("\n## 0. 头条数字卡\n")
-L.append("| 方向 | 结论 | 数值 | 出处 |\n|---|---|---|---|")
-L.append("| **R3/C1** | 双盲随目标高单调放大（**精确口径** $L_2=1-U$，限高 8 m 最优可行站位） "
+L.append("\n## 0. Headline numbers\n")
+L.append("| Claim | Statement | Value | Source |\n|---|---|---|---|")
+L.append("| **R3/C1** | Double-blind fraction grows with target height (**exact** $L_2=1-U$, best feasible station under the 8 m ceiling) "
          "| **%s → %s** | envelope N=40 |"
          % (fm(rows[0]["L2"]), fm(rows[-1]["L2"])))
-L.append("| **R3/C1** | 开放空域下裂缝**可消除**（z_t≥5 时 L2@bestOpen≈0） "
-         "| → 裂缝是**限高诱发**，不是几何不可能 | N=40 |")
-L.append("| **R3/C1** | UGV 侧贡献在高目标归零 | $C_{ugv}$：%s(z=2) → **%s**(z=5) → **0**(z≥10) | joint N=40 |"
+L.append("| **R3/C1** | In open airspace the gap **closes** (L2@bestOpen≈0 for z_t≥5) "
+         "| → the gap is **ceiling-induced**, not geometrically impossible | N=40 |")
+L.append("| **R3/C1** | Ground-platform contribution vanishes for tall targets | $C_{ugv}$: %s (z=2) → **%s** (z=5) → **0** (z≥10) | joint N=40 |"
          % (fm([r for r in rows if r["z"] == 2.0][0]["C_ugv"]),
             fm([r for r in rows if r["z"] == 5.0][0]["C_ugv"])))
-L.append("| **R3/C1** | 盲区成因 = **cov 型（两机都出视锥）** | z_t=10/15 时 cov 占比 %s / %s | joint N=40 |"
+L.append("| **R3/C1** | Blind-band cause = **cov type (both cones miss the cell)** | cov share %s / %s at z_t=10/15 | joint N=40 |"
          % (fm([r for r in rows if r["z"] == 10.0][0]["cov"]),
             fm([r for r in rows if r["z"] == 15.0][0]["cov"])))
 if AIR is not None and (AIR.get("h_star") or {}):
     _hs = sorted([(float(z), v) for z, v in AIR["h_star"].items()
                   if v.get("h_star") is not None], key=lambda t: t[0])
     if _hs:
-        L.append("| **R5/C4** | 消除裂缝所需空域 $h^*(z_t)$ 随 $z_t$ 增长 | %s | airspace sweep |"
-                 % "；".join("z=%g → **%g m**" % (z, v["h_star"]) for z, v in _hs))
-L.append("| **R10/C3** | 跨层不变性 max&#124;·&#124; | **%s**（90%%≤1%%） | 全网格 n=%d |"
+        L.append("| **R5/C4** | Airspace demand $h^*(z_t)$ grows with $z_t$ | %s | airspace sweep |"
+                 % "; ".join("z=%g → **%g m**" % (z, v["h_star"]) for z, v in _hs))
+L.append("| **R10/C3** | Cross-layer invariance max&#124;·&#124; | **%s** (90%% within 1%%) | full grid n=%d |"
          % (fm(inv["max_abs"]), inv["n"]))
-L.append("| **R10/C3** | β 闭式 h_u*=z_t/β 复核 | **%d/%d** 通过，β∈[%s,%s) | feasibility_gate |"
+L.append("| **R10/C3** | Closed-form beta, h_u*=z_t/beta, re-checked | **%d/%d** pass, beta in [%s,%s) | feasibility_gate |"
          % (npass, len(beta), E["beta_interval_claim"][0], E["beta_interval_claim"][1]))
-L.append("| **R5/C4** | 限高压塌可行站位余量 | z_t=10：%s → **%s** @%.0fm | envelope medium |"
+L.append("| **R5/C4** | Ceiling collapses the feasible-station margin | z_t=10: %s → **%s** at %.0f m | envelope medium |"
          % (fm(F_OPEN), fm(F_MIN), C_MIN))
-L.append("| **§5.2** | 基线代理多报覆盖 | ours %s vs naive **%s**（高估 **%.2f pct**） | harness n=%d |"
+L.append("| **§5.2** | The baseline proxy over-reports coverage | ours %s vs naive **%s**(over-claim **%.2f pct**) | harness n=%d |"
          % (fm(au), fm(an), gap_abs * 100, S["n_scenes"]))
-L.append("| **§5.2** | 基线提前幻觉收敛 | 达各自平台 95%%：ours %d 步 vs naive **%d 步**（%.1fx） | harness |"
+L.append("| **§5.2** | The baseline converges on a hallucinated plateau | steps to own-plateau 95%%: ours %d vs naive **%d** (%.1fx) | harness |"
          % (k_o, k_n, k_o / k_n))
 
-L.append("\n## A. 精确双盲 $L_2 = 1-U$（恒等式；2026-09-21 勘误后的核心表）\n")
-L.append("**勘误**：原稿用 $(1-C_A)(1-C_B)$ 作「双盲」并配 Fréchet 下界。核对 `gen_data._occ_level` 源码后发现，envelope 的 `$C_A / C_B / \\bar C_A / \\bar C_B$` **不是 UAV 与 UGV 两个平台**，而是**同一个「UAV\\cupUGV 并集覆盖率 $U$」**在四种站位口径下的统计：最优站位 $C_A$、最优**可行**站位 $C_B$、全高度平均 $\\bar C_A$、可行高度平均 $\\bar C_B$。\n\n由于 `_occ_level` 定义 $L_2$ = 两机都不见，恒有\n\n$$L_2 \\equiv 1 - U$$\n\n这是**精确恒等式，不含任何独立性假设**。旧口径 $(1-\\bar C_A)(1-\\bar C_B)$ 与建在其上的 Fréchet / 独立性下界（$q_{min}=0.5641$）**一并作废**。**\n")
-L.append("| $z_t$ (m) | **$L_2$@bestFeasible (8 m)** | $L_2$@bestOpen | $L_2^{bar}$ (open) | $C_{uav}$ | $C_{ugv}$ | 独立性预测 | cov 占比 |\n|---|---|---|---|---|---|---|---|")
+L.append("\n## A. Exact double-blind $L_2 = 1-U$ (identity; core table after the 2026-09-21 correction)\n")
+L.append("**Correction**: an earlier draft treated $(1-C_A)(1-C_B)$ as the double-blind fraction and bounded it with Fréchet. Reading `gen_data._occ_level` shows that the envelope columns `$C_A / C_B / \\bar C_A / \\bar C_B$` are **not the two platforms**: they are four station conventions applied to the **same union coverage $U$ of UAV$\\cup$UGV** -- best station $C_A$, best **feasible** station $C_B$, height-averaged $\\bar C_A$ and feasible-height-averaged $\\bar C_B$. Because `_occ_level` defines $L_2$ as the fraction that neither platform sees, the identity\n\n$$L_2 \\equiv 1 - U$$\n\nholds exactly, with no independence assumption, and the earlier form $(1-\\bar C_A)(1-\\bar C_B)$ together with the Fréchet and independence bounds built on it ($q_{min}=0.5641$) is **withdrawn**. **\n")
+L.append("| $z_t$ (m) | **$L_2$@bestFeasible (8 m)** | $L_2$@bestOpen | $L_2^{bar}$ (open) | $C_{uav}$ | $C_{ugv}$ | independence prediction | cov share |\n|---|---|---|---|---|---|---|---|")
 for r in rows:
     L.append("| %.1f | **%s** | %s | %s | %s | %s | %s | %s |"
              % (r["z"], fm(r["L2"]), fm(r["L2_open"]), fm(r["L2_bar"]),
                 fm(r["C_uav"]), fm(r["C_ugv"]),
                 ("%s" % fm(r["indep"])) if r["indep"] is not None else "--",
                 fm(r["cov"])))
-L.append("\n**读法**：\n1. 主指标行随 $z_t$ 单调不减，并在 $z_t\\ge10$ m 锁死到 **1.000** —— 本机 8 m 限高下，**规划器即使挑到最优可行站位，高目标仍 100%% 双盲**。\n2. $L_2$@bestOpen 在 $z_t\\ge5$ 时为 0：开放空域**存在**站位把双盲清零，故裂缝是**限高诱发**的，而非几何不可见 —— 这决定了 claim 的写法。\n3. $L_2^{bar}$（不挑站位）在 $z_t=15$ 为 %s：能消除盲带的站位**极少**，鲁棒性极差。\n4. $C_{ugv}$ 在 $z_t\\ge5$ 衰减到 %s 并归零：**空地互补退化为 UAV 单平台**。\n5. cov 占比在 $z_t\\ge10$ 达 %s：盲区里九成是**两机都出视锥**（几何），不是遮挡。\n"
+L.append("\n**How to read this table**:\n1. The headline row is non-decreasing in $z_t$ and locks at **1.000** from $z_t\\ge10$ m: under the 8 m ceiling, **even the best feasible station leaves a tall target 100%% double-blind**.\n2. $L_2$@bestOpen is zero for $z_t\\ge5$: in open airspace a station that clears the blind band **exists**, so the gap is **ceiling-induced** and not geometrically invisible, which fixes how the claim has to be worded.\n3. $L_2^{bar}$, no station choice, is %s at $z_t=15$: the stations that would clear the band are **very few**, so robustness is poor.\n4. $C_{ugv}$ decays to %s from $z_t\\ge5$ and then to zero: **air--ground complementarity degrades to a single aerial platform**.\n5. The cov share reaches %s from $z_t\\ge10$: nine tenths of the blind band is **both cones missing the cell** (geometry), not occlusion.\n"
          % (fm(rows[-1]["L2_bar"]),
             fm([r for r in rows if r["z"] == 5.0][0]["C_ugv"]),
             fm([r for r in rows if r["z"] == 10.0][0]["cov"])))
-L.append("\n> ⚠ **措辞红线**：\n> ① 写 *exact identity*，不要再提 *independence / Fréchet*；\n> ② 主张不可消除时必须挂**限高条件**（8 m），不能说「物理上不可见」；\n> ③ 单调性只认 **N=40 envelope 的 $L_2$@bestFeasible**，harness 那条不算。**\n")
+L.append("\n> ⚠ **Wording constraints**:\n> (i) call it an *exact identity*, do not invoke *independence* or *Fréchet* again;\n> (ii) any claim that the gap cannot be closed must carry the **ceiling condition** (8 m) and must not say *physically invisible*;\n> (iii) monotonicity is carried by the **N=40 envelope, $L_2$@bestFeasible**, and not by the harness curve. **\n")
 
-L.append("\n## B. 跨层不变性（R10）\n")
-L.append("| 指标 | 值 |\n|---|---|")
+L.append("\n## B. Cross-layer invariance\n")
+L.append("| Quantity | Value |\n|---|---|")
 L.append("| mean(L1−L25) | %s |" % fm(inv["mean"], 5))
 L.append("| std | %s |" % fm(inv["std"], 5))
 L.append("| max&#124;·&#124; | **%s** |" % fm(inv["max_abs"]))
 L.append("| n | %d |" % inv["n"])
-L.append("| ≤1%% 占比 | %.0f%% |" % (inv["frac_within_1pct"] * 100))
-L.append("\n> 可写 *invariant*，**不可写 continuous / smooth**。\n")
+L.append("| share within 1%% | %.0f%% |" % (inv["frac_within_1pct"] * 100))
+L.append("\n> The finding supports *invariant*; it does **not** support *continuous* or *smooth*.\n")
 
-L.append("\n## C. 限高双机制\n")
+L.append("\n## C. The two ceiling mechanisms\n")
 for ztag in ("z_t=5", "z_t=10"):
     sub = [x for x in ceil_rows if x[0] == ztag]
-    L.append("\n**%s（medium）**\n" % ztag)
+    L.append("\n**%s (medium)**\n" % ztag)
     L.append("| ceiling (m) | C_bar_A | feasible_hu_frac |\n|---|---|---|")
     for _, c, a, f in sub:
-        L.append("| %s | %s | %s |" % ("开放" if c == 0 else "%.0f" % c, fm(a), fm(f)))
-L.append("\n**读法（重要 nuance）**：限高主要压塌的是**可行站位集合的大小**"
-         "（%s→%s），而不是最终可达覆盖率 C_bar_A（跨限高近乎平坦）。\n"
+        L.append("| %s | %s | %s |" % ("open" if c == 0 else "%.0f" % c, fm(a), fm(f)))
+L.append("\n**How to read this (important nuance)**: the ceiling mainly collapses the **size of the feasible station set**"
+         " (%s → %s), not the achievable coverage C_bar_A, which stays nearly flat across ceilings.\n"
          % (fm(ceil_rows[6][3]), fm(ceil_rows[7][3])))
-L.append("因此本证据支撑的是**机制 (ii)：可行集变窄 → 可选站位与鲁棒性塌缩**。\n"
-         "不宜写成「机制 (i) 直接把可达覆盖率打到 0」——本网格下 C_bar_A 并未随限高崩塌。\n"
-         "机制 (i) 的单调性另有证据链（Δ 随限高跳变，见 §E(c) 与 41 号 §5.7 原文），两者分工明确。\n")
+L.append("What this evidence supports is therefore **mechanism (ii): a narrower feasible set, hence fewer station choices and a collapse in robustness**.\n"
+         "It should not be read as *mechanism (i) driving achievable coverage to zero*: on this grid C_bar_A does not collapse with the ceiling.\n"
+         "Mechanism (i) has its own monotonicity evidence, the step in Delta as the ceiling drops (Sec. E(c) here and Sec. 5.7 of the longer manuscript), and the two are kept apart.\n")
 
-L.append("\n## D. β 闭式复核\n")
-L.append("| β | h_u*=z_t/β | 该高度可行 | 更高被挡 |\n|---|---|---|---|")
+L.append("\n## D. Cross-check of the closed-form β\n")
+L.append("| β | h_u*=z_t/β | Feasible at that height | Blocked above |\n|---|---|---|---|")
 for b in beta:
     L.append("| %.2f | %.1f m | %s | %s |"
              % (b["beta"], b["h_u_star"],
                 "OK" if b["at_cap_feasible"] else "FAIL",
                 "OK" if b["above_cap_blocked"] else "FAIL"))
-L.append("\nβ∈[%s, %s) 为**网格夹逼区间**，非标定常数。\n"
+L.append("\nβ in [%s, %s) is a **grid bracket**, not a calibrated constant.\n"
          % (E["beta_interval_claim"][0], E["beta_interval_claim"][1]))
 
-L.append("\n## E. ours-vs-naive 三曲线（口径声明）\n")
-L.append("> ⚠ **本组来自独立合成 harness（n=%d 场景 / %d 目标），不是 envelope 人口**。\n"
-         "> 它的作用是给出「存在实心 baseline 时差距有多大」的**相对量**，\n"
-         "> **不可与 A 组混用同一个坐标刻度**。\n"
+L.append("\n## E. Three ours-vs-naive curves (what they are and are not)\n")
+L.append("> ⚠ **This group comes from an independent synthetic harness (n=%d scenes, %d targets) and is not the envelope population**.\n"
+         "> Its role is the **relative size** of the gap once a substantive baseline exists,\n"
+         "> and **its axis must not be read as the axis of group A**.\n"
          % (S["n_scenes"], S["n_targets"]))
-L.append("\n**(a) 覆盖率-步数（限高 8m）**\n")
-L.append("| | 平台值 | 达 95% 平台所需步数 |\n|---|---|---|")
+L.append("\n**(a) Coverage against planning steps (8 m ceiling)**\n")
+L.append("| | Plateau value | Steps to 95% of own plateau |\n|---|---|---|")
 L.append("| ours | %s | %d |" % (fm(au), k_o))
-L.append("| naive（SOTA 代理） | %s | %d |" % (fm(an), k_n))
-L.append("\n→ 现有 occlusion-aware SOTA 会从 %s 的**幻觉高估**起步并提前收敛，"
-         "绝对高估 **%.2f 个百分点**（相对 +%.1f%%）。\n" % (fm(an), gap_abs * 100, gap_rel))
-L.append("\n**(b) 残余未覆盖 vs z_t 分箱**\n")
-L.append("| z_t 箱 (m) | ours | naive |\n|---|---|---|")
+L.append("| naive (state-of-the-art proxy) | %s | %d |" % (fm(an), k_n))
+L.append("\n→ An occlusion-aware state of the art starts from a **hallucinated** %s and converges early:"
+         "an absolute over-claim of **%.2f percentage points** (relative +%.1f%%).\n" % (fm(an), gap_abs * 100, gap_rel))
+L.append("\n**(b) Residual uncovered fraction by z_t bin**\n")
+L.append("| z_t bin (m) | ours | naive |\n|---|---|---|")
 for b_, o_, n_ in zip(cb_b["bins"], cb_b["ours"], cb_b["naive"]):
     L.append("| %s | %s | %s |" % (b_, fm(o_), fm(n_)))
 if mono:
-    L.append("\n> ✓ 此曲线**单调不减**（严格递增？%s）。\n"
-             "> 2026-10-19 harness UGV 分支接线修复后，$z_t\\le5$ m 两箱均为 %s，此后单调上升，\n"
-             "> 与 A 组 envelope 同向，不再出现原先 5–10 m 箱的回落。\n"
-             "> 仍**不得**用它建立单调性 claim —— n=%d 小样本、单一分箱，只能作旁证；\n"
-             "> 单调性 claim 依旧只挂在 A 组（envelope 口径）上。\n"
-             % ("是" if strict else "否（前两箱并列）", fm(cb_b["ours"][0]), S["n_scenes"]))
+    L.append("\n> This curve is **non-decreasing** (strictly increasing? %s).\n"
+             "> After the UGV branch of the harness was wired correctly on 2026-10-19, both bins up to $z_t\\le5$ m sit at %s and the curve rises after that,\n"
+             "> in the same direction as the group A envelope, so the earlier dip in the 5--10 m bin is gone.\n"
+             "> It **must not** be used to establish monotonicity: n=%d scenes under a single binning, corroboration only.\n"
+             "> The monotonicity claim still rests on group A, the envelope, alone.\n"
+             % ("yes" if strict else "no, the first two bins tie", fm(cb_b["ours"][0]), S["n_scenes"]))
 else:
-    L.append("\n> ⚠ 此曲线**非单调**（有回落）。\n"
-             "> 这是小样本 n=%d + 离散站位网格的产物，**不得写成「单调」**；\n"
-             "> 单调性 claim 只挂在 A 组（envelope 口径）上。\n" % S["n_scenes"])
-L.append("\n**(c) Δ vs 限高**\n")
+    L.append("\n> ⚠ This curve is **not monotone**; it dips.\n"
+             "> That is a small sample, n=%d, on a discrete station grid, and it **must not be written as monotone**.\n"
+             "> The monotonicity claim rests on group A, the envelope, alone.\n" % S["n_scenes"])
+L.append("\n**(c) Delta against the ceiling**\n")
 L.append("| ceiling (m) | ours Δ | naive Δ |\n|---|---|---|")
 for c_, o_, n_ in zip(cc["ceiling"], cc["ours_delta"], cc["naive"]):
-    L.append("| %s | %s | %s |" % ("开放" if c_ == 0 else "%.0f" % c_, fm(o_), fm(n_)))
-L.append("\n→ Δ 在 **ceiling=%.0f m** 跳到 %s，naive 全程 ≈0（完全看不见这条裂缝）。\n"
+    L.append("| %s | %s | %s |" % ("open" if c_ == 0 else "%.0f" % c_, fm(o_), fm(n_)))
+L.append("\n→ Delta steps up at **ceiling = %.0f m** to %s, while naive stays near zero throughout, so the proxy cannot see the gap at all.\n"
          % (cc["ceiling"][imax], fm(cc["ours_delta"][imax])))
 
-L.append("\n## F. 开放问题（诚实标注，待 L3 仲裁）\n")
-L.append("| # | 问题 | 现状 | 影响 |\n|---|---|---|---|")
-L.append("| 1 | A 组 $L_2$@bestFeasible（%s，真实 envelope）vs harness 曲线 b 残余（%s，独立合成模型） | "
-         "两者样本集与模型完全独立 | 跨组数值**不可互证**，论文须分表陈述 |"
+L.append("\n## F. Open questions, stated rather than hidden\n")
+L.append("| # | Question | Status | Consequence |\n|---|---|---|---|")
+L.append("| 1 | group A $L_2$@bestFeasible (%s, real envelope) against harness curve b residual (%s, independent synthetic model) | "
+         "the samples and the models are independent | numbers **cannot corroborate each other across groups**; the paper reports them in separate tables |"
          % (fm(rows[-1]["L2"]), fm(cb_b["ours"][-1])))
-L.append("| 2 | C_bar_A 在限高变化下近乎平坦 | 与「限高直接把覆盖率打到 0」的直觉不符 | "
-         "限高 claim 改为「压塌可行集 / 鲁棒性」，等 L3 出 image-level blockage 证据 |")
+L.append("| 2 | C_bar_A is nearly flat as the ceiling changes | it contradicts the intuition that the ceiling drives coverage to zero | "
+         "the ceiling claim is stated as a collapse of the feasible set and of robustness; image-level blockage is left to the level-3 study |")
 if mono:
-    L.append("| 3 | harness b 曲线单调不减但**非严格递增**（前两箱并列 %s） | "
-             "n=%d 小样本 + 离散网格，修复后已不再回落 | 可作旁证，单调性仍只认 envelope 口径 |"
+    L.append("| 3 | harness curve b is non-decreasing but **not strictly increasing**, the first two bins tying at %s | "
+             "n=%d scenes on a discrete grid, and no dip after the fix | corroboration only; monotonicity rests on the envelope |"
              % (fm(cb_b["ours"][0]), S["n_scenes"]))
 else:
-    L.append("| 3 | harness b 曲线非单调 | n=%d 小样本 + 离散网格 | 单调性只认 envelope 口径 |"
+    L.append("| 3 | harness curve b is not monotone | n=%d scenes on a discrete grid | monotonicity rests on the envelope only |"
              % S["n_scenes"])
 
-L.append("\n## G. 自检判据\n")
-L.append("| 判据 | 结果 |\n|---|---|")
+L.append("\n## G. Self-checks\n")
+L.append("| Check | Result |\n|---|---|")
 for c, m in CHECKS:
     L.append("| %s | %s |" % (m.replace("|", "\\|"), "OK" if c else "FAIL"))
-L.append("\n**结论：%s**\n" % ("全部通过 OK" if all(c for c, _ in CHECKS) else "存在未通过项 FAIL"))
+L.append("\n**Verdict: %s**\n" % ("all checks pass" if all(c for c, _ in CHECKS) else "some checks failed"))
 
 md_path = os.path.join(OUT, "RESULTS_DIGEST.md")
 open(md_path, "w", encoding="utf-8").write("\n".join(L))
@@ -544,8 +544,8 @@ print("  -> RESULTS_DIGEST.md")
 
 print("\n" + "=" * 72)
 ok = all(c for c, _ in CHECKS)
-print("结论：%s（判据 %d 项，通过 %d）"
-      % ("全部通过 OK" if ok else "存在未通过项 FAIL", len(CHECKS),
+print("verdict: %s (%d checks, %d passed)"
+      % ("all checks pass" if ok else "some checks failed", len(CHECKS),
          sum(1 for c, _ in CHECKS if c)))
 print("=" * 72)
 sys.exit(0 if ok else 1)

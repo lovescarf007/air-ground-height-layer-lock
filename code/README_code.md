@@ -35,7 +35,7 @@ All simulation, analysis and figure scripts of the study. The five scripts named
 | `code/gen_figures.py` | 10970 | `a55b7b7c0a69` | Early figure scripts for the five first-phase figures. Its output path previously pointed at a temporary directory and now resolves to figures/. |
 | `code/gen_l3_figures.py` | 38039 | `ed73bbb423ca` | Nine figure scripts for the image-level block, moved out of the paper during compression. |
 | `code/gen_l3_tables.py` | 70253 | `6f3385ae0d68` | Builds the eight image-level tables. Carries nine integrity locks and four fixtures that force Delta and Delta-bar to stay distinct. |
-| `code/gen_results_digest.py` | 29579 | `dae73f0bb9a0` | Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md. |
+| `code/gen_results_digest.py` | 30923 | `35bee23135d9` | Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md. |
 | `code/gen_structcrack_report.py` | 6677 | `ea23b2758f14` | Simulation or figure script; see the module docstring for detail. |
 | `code/risk_gate.py` | 21956 | `7cabfddf9cec` | The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory. |
 | `code/s_compare_baselines.py` | 14646 | `669252038235` | Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package. |
