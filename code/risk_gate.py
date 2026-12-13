@@ -1,66 +1,72 @@
 # -*- coding: utf-8 -*-
-"""方向 C 风险闸门 + D3 L2 成因分型：单一几何真相源（纯几何，CPU 即可）。
+"""Direction C risk gate and D3 L2 cause typing: a single geometric source of truth (pure geometry, CPU only).
 
-本文件是 41/42/43 三个目录共用的**唯一**可见性几何实现。任何脚本需要
-「逐(目标,帧) 算 UGV/UAV 可见性 -> L0/L1/L2」都必须从这里导入，禁止再
-fork 一份几何循环 —— 历史教训是 42 的 l2_typology_ablation.py 与 43 的
-risk_gate.py 各自照抄循环，导致口径可能悄悄漂移。
+This file is the **only** visibility implementation shared by directories 41/42/43.  Any
+script that needs "per (target, frame) UGV/UAV visibility -> L0/L1/L2" must import from
+here and must not fork another copy of the geometric loop: the historic lesson is that
+42's l2_typology_ablation.py and 43's risk_gate.py each copied the loop, after which the
+two conventions could drift apart without anyone noticing.
 
-两个入口
---------
-    run_height(...)           -> (counts, drone_only, ugv_only, n_tgt)
-                                 兼容旧调用（42 的 phase/mpc/blind_band 脚本在用）
-    run_height_typology(...)  -> (counts, drone_only, ugv_only, typ, fail, n_tgt)
-                                 超集：额外给出 L2 成因分型与单平台失败归因
+Two entry points
+  run_height_typology   superset: also returns the L2 cause typing and single-platform
+                        failure attribution
+  run_height_scan       thin wrapper kept for older callers (42's phase/mpc/blind_band
+                        scripts still use it)
 
-为什么先做这个（Round3 手册第 4 步）
-----------------------------------
-方向 C 的出发点 = 给遮挡谱加第三根轴「目标高度层」，其待检命题为
-「UAV 对高空目标的 L1 覆盖增益显著高于地面目标」。用最便宜的方式
-（几何遮挡分析，无渲染无训练）检验该命题：对一组目标高度 h，
-逐(目标,帧) 算可见性 -> occ_level -> L0/L1/L2，看 L1 覆盖增益、尤其是
-drone_only（UAV 见、UGV 被挡）占比随高度怎么变。
+Why this comes first (Round3 handbook, step 4)
+Direction C starts from adding a third axis, the target height layer, to the occlusion
+spectrum.  Its hypothesis is that "the L1 coverage gain of a UAV on high targets is
+markedly larger than on ground targets".  The cheapest way to test it -- geometric
+occlusion analysis, no rendering, no training -- is: for a set of target heights h,
+compute visibility per (target, frame) -> occ_level -> L0/L1/L2, and watch the L1
+coverage gain, in particular how the drone_only share (UAV sees, UGV blocked) moves
+with height.
 
-L2 分型（D3 立论地基）
----------------------
-现有协议（C6/P1）只定义了一种 L2 成因：**有遮挡体挡住两机**。D3 发现
-还有**另一种成因**：场景里一个遮挡体都没有，目标只是飞出了「UGV 平视锥」
-与「UAV 下视锥」之间的几何缝隙。两者 cure 完全不同：
+L2 typing (the ground D3 stands on)
+The existing protocol (C6/P1) defines only one cause of L2: **an occluder blocks both
+aircraft**.  D3 found a **second cause**: the scene holds no occluder at all and the
+target simply flies out through the geometric slit between the flat UGV frustum and the
+downward UAV frustum.  The two demand completely different cures:
 
-    遮挡型 L2 (occ) : 换站位/绕行可解（A2/C6 现有口径）
-    覆盖型 L2 (cov) : 绕行无用，**唯一解是抬高 UAV**（D3 新主张）
-    混合型 L2 (mix) : 一台遮挡、一台出锥
+    occlusion L2 (occ) : changing station or going around solves it (the A2/C6 reading)
+    coverage  L2 (cov) : going around is useless; **raising the UAV is the only cure**
+                         (the new D3 claim)
+    mixed     L2 (mix) : one platform is blocked, the other is out of frustum
 
-对每台平台，不可见(v=0)的原因按优先级判定：
-    1) occ : 可见性采样比例 < VIS_THR（有遮挡体挡住）
-    2) fov : 目标投影落在视锥/像幅之外（压根没进画面）
-两者同时成立时优先记 occ（"有东西挡着"是更本质的失败）。
+For each platform, an invisible sample (v=0) is attributed in priority order:
+    1) occ : visible-sample ratio < VIS_THR (an occluder is in the way)
+    2) fov : the target projects outside the frustum or image frame (it never entered)
+When both hold, occ wins: "something is in the way" is the more fundamental failure.
 
-`run_height_typology(..., no_occ=True)` 做**无遮挡体对照**：把 occ_counts
-全部置 0、boxes 清空，其余（场景/运动/相机/目标高度）完全不变。若此时
-L2 仍显著 > 0，则覆盖型 L2 独立于遮挡存在 —— 这是整篇立论最硬的一击。
+`run_height_typology(..., no_occ=True)` runs the **no-occluder control**: every
+occ_count is set to zero and boxes are emptied while scene, motion, camera and target
+height stay exactly as they were.  If L2 is still markedly above zero, coverage L2
+exists independently of occlusion -- the hardest single blow in the whole argument.
 
-依赖（全部 CPU / numpy）
-----------------------
-  * 真 occlusion.py（与 ROS 采集侧同口径，slab 带 shrink=0.90）
-  * gen_data.py 的几何函数（场景/运动/机器人跟随/相机/可见性/occ_level）
-    —— 不调用其 main、不渲染图像，只借几何，所以极快。
+Dependencies (all CPU / numpy)
+  * the real occlusion.py (same convention as the ROS acquisition side, slab with shrink=0.90)
+  * the geometry functions of gen_data.py (scene / motion / robot following / camera /
+    visibility / occ_level) -- its main() is not called and no image is rendered, so
+    only the geometry is borrowed and the run is fast.
 
-目标高度注入：pos[...,2] = h（直接覆盖 z 列），不动 gen_data.py 源码，
-避免与 round3 的 patch_target_height.py（4090 铺量用）冲突。
+Target-height injection writes pos[..., 2] = h, overwriting the z column, without
+touching the gen_data.py source, so it cannot collide with round3's
+patch_target_height.py (the one used for 4090 batch runs).
 
-因果对照：每个随机种子内，各高度复用「同一套随机场景」，只变目标 z，
-所以 L1 差异纯由高度造成，不被场景随机性污染；多个种子取平均抑制方差。
+Causal control: within a random seed every height reuses **the same random scenes** and
+only the target z changes, so an L1 difference is caused by height alone and is not
+contaminated by scene randomness; several seeds are averaged to suppress variance.
 
-判定（闸门）
----------
-  drone_only L1 占比随高度单调且显著上升（0.3m -> 5m 明显增大）=> 通过，方向 C 成立。
-  若基本持平/反转 => 该角度不成立，需换角度（覆盖盲带 / 感知锥编排）。
+Verdict (the gate)
+  The drone_only share of L1 rises monotonically and markedly with height
+  (0.3 m -> 5 m) => pass, direction C holds.
+  If it is flat or reverses => that angle does not hold and another must be taken
+  (coverage band / perception-frustum orchestration).
 
-迁移：随 round3 包带走；4090 上改 --gen-data-dir / --occ-nodes-dir 指到对应路径，
-加大 --scenes/--frames/--density 即可复跑。
-43_D3_4090_migration/risk_gate.py 是本文件的**逐字节副本**（同一真相源），
-改完这里请同步覆盖，勿单独编辑 43 那份。
+Migration: it ships with the round3 package; on the 4090, point --gen-data-dir /
+--occ-nodes-dir at the corresponding paths and raise --scenes/--frames/--density to
+re-run.  43_D3_4090_migration/risk_gate.py is a **byte-for-byte copy** of this file (the
+same source of truth); after editing here, overwrite that copy -- never edit it alone.
 """
 from __future__ import annotations
 
@@ -73,11 +79,11 @@ import numpy as np
 
 
 # --------------------------------------------------------------------------- #
-# 路径（优先用环境变量覆盖，无需改代码）
-#   ROUND3_GEN_DIR -> 含 gen_data.py 的目录
-#   ROUND3_OCC_DIR -> 含 occlusion.py 的目录
-# 这两个引擎模块不随发布包分发，默认值与 risk_gate.py 同目录：若把 gen_data.py
-# 与 occlusion.py 放在本文件旁边，无需任何设置即可运行；否则指向它们所在处。
+# paths (prefer the environment variables; no code change needed)
+#   ROUND3_GEN_DIR -> directory holding gen_data.py
+#   ROUND3_OCC_DIR -> directory holding occlusion.py
+# these two engine modules are not distributed with the package and default to this file's own
+# directory: drop gen_data.py and occlusion.py beside this file and it runs with no setup at all.
 # --------------------------------------------------------------------------- #
 _HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_GEN = os.environ.get("ROUND3_GEN_DIR", _HERE)
@@ -85,7 +91,7 @@ DEFAULT_OCC = os.environ.get("ROUND3_OCC_DIR", _HERE)
 
 
 class _Tee(object):
-    """同时写 stdout 与 UTF-8 日志文件（避开 PowerShell 管道对中文的解码错乱）。"""
+    """Write to stdout and to a UTF-8 log file at once (dodges the Windows console mangling CJK)."""
 
     def __init__(self, path):
         self.f = open(path, 'w', encoding='utf-8')
@@ -123,22 +129,22 @@ def _setup_log(path):
 
 
 def _load_modules(gen_dir: str, occ_dir: str):
-    """导入真 occlusion + gen_data，并强制 gen_data 用真模块（口径一致）。"""
+    """Import the real occlusion and gen_data, and force gen_data to use the real occ module."""
     sys.path.insert(0, occ_dir)
     import occlusion as occ
     sys.path.insert(0, gen_dir)
     import gen_data as gd
-    gd.occ = occ                      # 强制覆盖 gen_data 内部的 occ 引用
+    gd.occ = occ                      # force-overwrite the occ reference inside gen_data
     return occ, gd
 
 
 def _classify_l2(occ_f: bool, occ_d: bool) -> str:
-    """L2 成因分型（唯一口径，供全项目调用）。
+    """L2 cause typing (the single convention the whole project calls).
 
-    occ_f/occ_d: UGV / UAV 侧"是否被遮挡体挡住"（可见性采样 < VIS_THR）。
-    两台都遮挡 -> occ（遮挡型，现有协议已覆盖）
-    两台都出锥 -> cov（覆盖型，D3 新发现，现协议会漏判）
-    一遮一出   -> mix（混合型）
+    occ_f / occ_d: whether the UGV / UAV side is "blocked by an occluder" (visible ratio < VIS_THR).
+    both blocked -> occ (occlusion type, already covered by the protocol)
+    both out of frustum -> cov (coverage type, the new D3 finding the protocol misses)
+    one blocked, one out -> mix (mixed type)
     """
     if occ_f and occ_d:
         return 'occ'
@@ -148,23 +154,23 @@ def _classify_l2(occ_f: bool, occ_d: bool) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 核心几何循环（唯一实现）
+# the core geometric loop (the only implementation)
 # --------------------------------------------------------------------------- #
 def run_height_typology(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
                         uav_h, uav_pitch, uav_side, follow_lag, occ_types, density,
                         W, H, jitter, no_occ=False):
-    """扫描一个目标高度 h，返回可见性计数 + L2 分型 + 单平台失败归因。
+    """Scan one target height h; return visibility counts, L2 typing and single-platform attribution.
 
-    h 既可作「风险闸门」的目标高度扫描变量，也可作相图的 z 轴格点
-    （l2_typology_ablation 用同一个函数扫 (z, h_u) 网格）。
+    h is both the target-height sweep variable of the risk gate and the z grid of the phase
+    diagram (l2_typology_ablation sweeps a (z, h_u) grid with this same function).
 
-    no_occ=True 时把各类遮挡体数量强制置 0 且清空 boxes（场景/运动/相机
-    全部照旧），从而得到"只变遮挡体、其它完全不变"的干净因果对照。
+    With no_occ=True every occluder count is forced to zero and boxes are emptied (scene, motion
+    and camera unchanged), giving the clean "only occluders change" causal control.
 
-    返回 (counts, drone_only, ugv_only, typ, fail, n_tgt)：
+    Returns (counts, drone_only, ugv_only, typ, fail, n_tgt):
       counts      {0: L0, 1: L1, 2: L2}
-      typ         {'occ','cov','mix'}   —— L2 三型（仅 L2 样本计数）
-      fail        {'ugv_occ','ugv_fov','uav_occ','uav_fov'} —— 单平台不可见归因
+      typ         {'occ','cov','mix'} -- the three L2 types (L2 samples only)
+      fail        {'ugv_occ','ugv_fov','uav_occ','uav_fov'} -- single-platform attribution
     """
     counts = {0: 0, 1: 0, 2: 0}
     typ = {'occ': 0, 'cov': 0, 'mix': 0}
@@ -177,12 +183,12 @@ def run_height_typology(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
             occ_counts = {t: 0 for t in occ_counts}
         bounds, boxes, _kinds = gd.gen_scene(rng, occ_counts)
         if no_occ:
-            boxes = []                             # 双保险：确保场景内无任何遮挡体
+            boxes = []                             # belt and braces: make sure the scene holds no occluder at all
         n_obj = int(rng.integers(1, max_objs + 1))
         pos, _ = gd.make_motion(rng, bounds, n_obj, frames, dt, motive)
-        # —— 注入目标高度（不动 gen_data 源码）——
-        # make_motion 只积分 xy，z 全程不变；这里把 z 列整体抬到 h ± jitter。
-        zoff = rng.uniform(-jitter, jitter, size=n_obj)        # 每目标固定偏移
+        # -- inject the target height (without touching the gen_data source) --
+        # make_motion integrates xy only and z never changes; here the whole z column is lifted to h +/- jitter.
+        zoff = rng.uniform(-jitter, jitter, size=n_obj)        # a fixed offset per target
         pos[..., 2] = h + zoff[None, :]
         ugv, uav, ugv_yaw, uav_yaw = gd.make_robot_traj(
             rng, bounds, frames, dt, uav_h, pos, uav_pitch=uav_pitch,
@@ -191,15 +197,15 @@ def run_height_typology(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
             cam_f = gd.make_cam(ugv[k], ugv_yaw[k], 7.0, W, H)
             cam_d = gd.make_cam(uav[k], float(uav_yaw[k]), uav_pitch, W, H)
             for j in range(n_obj):
-                # 视锥 in_fov 判定（与 gen_data.render_view 同口径，逐目标投影）
+                # in_fov test (same convention as gen_data.render_view, projected per target)
                 qf, _ = gd.project(cam_f, pos[k][j])
                 qd, _ = gd.project(cam_d, pos[k][j])
                 inf_f = (qf is not None) and (-8 <= qf[0] < cam_f['W'] + 8) and (-8 <= qf[1] < cam_f['H'] + 8)
                 inf_d = (qd is not None) and (-8 <= qd[0] < cam_d['W'] + 8) and (-8 <= qd[1] < cam_d['H'] + 8)
                 vf_raw = gd._visibility(cam_f['pos'], pos[k][j], boxes)
                 vd_raw = gd._visibility(cam_d['pos'], pos[k][j], boxes)
-                occ_f = vf_raw < gd.VIS_THR       # UGV 侧：被遮挡？
-                occ_d = vd_raw < gd.VIS_THR       # UAV 侧：被遮挡？
+                occ_f = vf_raw < gd.VIS_THR       # UGV side: blocked?
+                occ_d = vd_raw < gd.VIS_THR       # UAV side: blocked?
                 vf = 1 if (not occ_f and inf_f) else 0
                 vd = 1 if (not occ_d and inf_d) else 0
                 L = gd._occ_level(vd, vf)
@@ -210,12 +216,12 @@ def run_height_typology(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
                         drone_only += 1
                     elif vf and not vd:
                         ugv_only += 1
-                # —— 单平台归因（仅在不可见时计数）——
+                # -- single-platform attribution (counted only when invisible) --
                 if vf == 0:
                     fail['ugv_occ' if occ_f else 'ugv_fov'] += 1
                 if vd == 0:
                     fail['uav_occ' if occ_d else 'uav_fov'] += 1
-                # —— L2 分型 ——
+                # -- L2 typing --
                 if L == 2:
                     typ[_classify_l2(occ_f, occ_d)] += 1
     return counts, drone_only, ugv_only, typ, fail, n_tgt
@@ -224,10 +230,10 @@ def run_height_typology(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
 def run_height(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
                uav_h, uav_pitch, uav_side, follow_lag, occ_types, density,
                W, H, jitter, no_occ=False):
-    """兼容旧调用的薄包装：只回 (counts, drone_only, ugv_only, n_tgt)。
+    """Thin wrapper for older callers: returns only (counts, drone_only, ugv_only, n_tgt).
 
-    42 的 phase_diagram_fine / mpc_trajectory_demo / blind_band_phase 与
-    43 的 moduleB_mpc_rl 都用这个 4 元组签名；几何一律走 run_height_typology。
+    42's phase_diagram_fine / mpc_trajectory_demo / blind_band_phase and 43's moduleB_mpc_rl
+    all use this four-tuple signature; the geometry always goes through run_height_typology.
     """
     counts, drone_only, ugv_only, _typ, _fail, n_tgt = run_height_typology(
         occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
@@ -237,13 +243,13 @@ def run_height(occ, gd, h, rng, n_scenes, frames, dt, max_objs, motive,
 
 
 # --------------------------------------------------------------------------- #
-# 聚合 + 判定
+# aggregation and verdict
 # --------------------------------------------------------------------------- #
 def aggregate(results, heights, gate_delta=0.05):
-    """results: {h: (counts, drone_only, ugv_only, n_tgt[, typ, fail])}。
+    """results: {h: (counts, drone_only, ugv_only, n_tgt[, typ, fail])}.
 
-    兼容 4 元组（旧）与 6 元组（含分型）两种打包；后者会多算 L2 分型占比。
-    返回每个高度的占比字典 + 判定结论。
+    Accepts both the old four-tuple and the six-tuple with typing; the latter also gives the L2 shares.
+    Returns a dict of shares per height plus the verdict.
     """
     rows = {}
     for h in heights:
@@ -277,13 +283,13 @@ def aggregate(results, heights, gate_delta=0.05):
                 'uav_occ_fail': fail['uav_occ'], 'uav_fov_fail': fail['uav_fov'],
             })
         rows[h] = row
-    # 判定：用最低两档 (0.3) 与最高典型档 (5.0) 比较 drone_only L1
+    # verdict: compare drone_only L1 at the lowest (0.3) and the highest typical (5.0) level
     lo, hi = heights[0], 5.0
     if lo in rows and hi in rows:
         d_lo = rows[lo]['frac_drone_only']
         d_hi = rows[hi]['frac_drone_only']
         delta = round(d_hi - d_lo, 4)
-        # 单调性：drone_only 占比沿高度升序不应出现"明显反转"
+        # monotonicity: the drone_only share must show no marked reversal as height increases
         seq = [rows[hh]['frac_drone_only'] for hh in heights]
         monotonic = all(seq[i] <= seq[i + 1] + 1e-9 for i in range(len(seq) - 1))
         passed = (delta >= gate_delta) and monotonic
@@ -295,21 +301,21 @@ def aggregate(results, heights, gate_delta=0.05):
             'gate_delta': gate_delta,
             'PASS': passed,
             'interpretation': (
-                "drone_only L1 随目标升高显著上升且无反转 => 目标高度层确能改变"
-                "空地可见性的非对称性，可以铺量。"
+                "drone_only L1 rises markedly with target height and never reverses, so the target height"
+                "layer really does change the air-ground visibility asymmetry; batch runs are justified."
                 if passed else
-                "drone_only L1 随高度变化不显著或反转 => 「L1 覆盖增益」不成立，"
-                "需改论「覆盖盲带 / 感知锥编排」（目标飞出任一平台视锥）。"),
+                "drone_only L1 is flat or reverses, so the L1 coverage gain does not hold and the claim"
+                "must move to the coverage band / perception-frustum orchestration. "),
         }
     else:
-        verdict = {'PASS': None, 'note': '未同时含 0.3m 与 5.0m 档，跳过自动判定。'}
+        verdict = {'PASS': None, 'note': 'No 0.3 m and 5.0 m levels at once; automatic verdict skipped.'}
     return rows, verdict
 
 
 def _print(rows, verdict, heights, show_typology=True):
-    print('\n=== 风险闸门：目标高度 -> L0/L1/L2 覆盖阶梯（纯几何, CPU）===')
+    print('\n=== risk gate: target height -> L0/L1/L2 coverage ladder (pure geometry, CPU) ===')
     hdr = '%-7s %9s %9s %9s %10s %10s %10s %10s %10s'
-    print(hdr % ('高度(m)', 'L0%', 'L1%', 'L2%',
+    print(hdr % ('height(m)', 'L0%', 'L1%', 'L2%',
                  'droneOnly%', 'ugvOnly%', 'nL1', 'nDrone', 'nUGV'))
     for h in heights:
         r = rows[h]
@@ -317,13 +323,13 @@ def _print(rows, verdict, heights, show_typology=True):
               % (h, r['frac_L0'] * 100, r['frac_L1'] * 100, r['frac_L2'] * 100,
                  r['frac_drone_only'] * 100, r['frac_ugv_only'] * 100,
                  r['L1'], r['drone_only'], r['ugv_only']))
-    print('L1% = 恰一机可见占比（协同价值区）；droneOnly% = 其中 UAV 见/UGV 被挡（空侧补地侧缺口）')
-    print('ugvOnly% = UGV 见/UAV 被挡（地侧补空侧缺口）。看 droneOnly% 随高度是否升。')
+    print('L1% = share seen by exactly one aircraft (the collaboration zone); droneOnly% = of those, UAV sees / UGV blocked')
+    print('ugvOnly% = UGV sees / UAV blocked (ground side filling the aerial gap). Watch whether droneOnly% rises.')
 
     has_typ = any('typ_cov' in rows[h] for h in heights)
     if show_typology and has_typ:
-        print('\n--- L2 成因分型（占该高度全部 L2 的比例）---')
-        print(hdr % ('高度(m)', 'occ%', 'cov%', 'mix%', 'nL2', 'nOcc', 'nCov', 'nMix', 'cov份额'))
+        print('\n--- L2 cause typing (share of all L2 at that height) ---')
+        print(hdr % ('height(m)', 'occ%', 'cov%', 'mix%', 'nL2', 'nOcc', 'nCov', 'nMix', 'cov share'))
         for h in heights:
             r = rows[h]
             l2 = r['L2']
@@ -331,58 +337,58 @@ def _print(rows, verdict, heights, show_typology=True):
                   % (h, r['frac_occ_of_L2'] * 100, r['frac_cov_of_L2'] * 100,
                      r['frac_mix_of_L2'] * 100, l2, r['typ_occ'], r['typ_cov'],
                      r['typ_mix'], r['frac_cov_of_L2'] * 100))
-        print('occ=两机都被遮挡(绕行可解,现有协议已覆盖)；cov=两机都出视锥(绕行无用,唯一解抬高 UAV)；')
-        print('mix=一台遮挡一台出锥。cov 份额高 => D3「覆盖盲带」主张成立，现协议会整段漏判。')
+        print('occ = both blocked (solvable by going around, already covered); cov = both out of frustum (going')
+        print('around is useless, raising the UAV is the only cure); mix = one blocked, one out. A high cov')
 
     if verdict.get('PASS') is not None:
-        print('\n=== 判定 ===')
-        print('  对比 %s：drone_only L1 = %.1f%% -> %.1f%%（Δ=%.1f 个百分点）'
+        print('\n=== verdict ===')
+        print('  comparing %s: drone_only L1 = %.1f%% -> %.1f%% (delta=%.1f points)'
               % (verdict['compared'], verdict['drone_only_lo'] * 100,
                  verdict['drone_only_hi'] * 100, verdict['delta_drone_only'] * 100))
-        print('  单调非减: %s   闸门阈值 Δ≥%.0f%%: %s'
+        print('  non-decreasing: %s   gate threshold delta>=%.0f%%: %s'
               % (verdict['monotonic_non_decreasing'], verdict['gate_delta'] * 100,
-                 '满足' if verdict['delta_drone_only'] >= verdict['gate_delta'] else '未满足'))
-        print('  >>> 闸门 %s' % ('✅ 通过' if verdict['PASS'] else '❌ 未通过'))
-        print('  解读: ' + verdict['interpretation'])
+                 'met' if verdict['delta_drone_only'] >= verdict['gate_delta'] else 'not met'))
+        print('  >>> gate %s' % ('PASS' if verdict['PASS'] else 'FAIL'))
+        print('  reading: ' + verdict['interpretation'])
 
 
 # --------------------------------------------------------------------------- #
-# 主流程
+# main flow
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--heights', type=float, nargs='+',
                     default=[0.3, 2.0, 5.0, 10.0],
-                    help='扫描的目标高度(米)。首档常作地面、含 5.0 作空中主对比。')
+                    help='target heights to scan (m). The first level is usually ground; include 5.0 for the aerial comparison.')
     ap.add_argument('--scenes', type=int, default=60)
     ap.add_argument('--frames', type=int, default=40)
     ap.add_argument('--dt', type=float, default=0.25)
     ap.add_argument('--max-objs', type=int, default=3)
     ap.add_argument('--motive', default='mix',
                     choices=['mix', 'linear', 'waypoint', 'cv_noise', 'evasive', 'static'])
-    ap.add_argument('--seeds', type=int, default=3, help='随机种子数（平均抑制场景方差）')
+    ap.add_argument('--seeds', type=int, default=3, help='number of random seeds (averaged to suppress variance)')
     ap.add_argument('--base-seed', type=int, default=20260917)
     ap.add_argument('--density', default='medium', choices=['sparse', 'medium', 'dense'])
     ap.add_argument('--occ-types', default='wall,trunk,canopy',
-                    help='遮挡体类型子集：wall/trunk/canopy/furniture/person')
-    ap.add_argument('--uav-h', type=float, default=6.5, help='UAV 悬停高度(米)')
-    ap.add_argument('--uav-pitch', type=float, default=55.0, help='UAV 俯角(度)')
+                    help='subset of occluder types: wall/trunk/canopy/furniture/person')
+    ap.add_argument('--uav-h', type=float, default=6.5, help='UAV hover height (m)')
+    ap.add_argument('--uav-pitch', type=float, default=55.0, help='UAV pitch angle (deg)')
     ap.add_argument('--uav-side', type=float, default=60.0,
-                    help='UAV 站方位角(度)，以 UGV→目标 为基准。0=两锥最不重叠,180=最接近共线')
+                    help='UAV station azimuth (deg) from UGV->target. 0 = frusta least overlapping, 180 = closest to collinear')
     ap.add_argument('--follow-lag', type=float, default=0.35)
-    ap.add_argument('--img', type=int, default=64, help='相机分辨率(仅用于视锥判定,不渲染)')
+    ap.add_argument('--img', type=int, default=64, help='camera resolution (frustum test only, nothing rendered)')
     ap.add_argument('--jitter', type=float, default=0.3,
-                    help='目标高度抖动(米)，每目标固定偏移，模拟真实高度分布')
+                    help='target height jitter (m), a fixed offset per target, mimicking a real height distribution')
     ap.add_argument('--no-occ', action='store_true',
-                    help='因果对照：去掉全部遮挡体（其余设置完全不变），用于验证覆盖型 L2 独立于遮挡')
+                    help='causal control: drop all occluders (everything else unchanged) to show coverage L2 is independent of them')
     ap.add_argument('--no-typology', action='store_true',
-                    help='打印时不展示 L2 分型表（分型仍会计算，仅影响输出）')
+                    help='do not print the L2 typing table (typing is still computed, only the output changes)')
     ap.add_argument('--gate-delta', type=float, default=0.05,
-                    help='闸门阈值：drone_only L1(5m)-drone_only L1(0.3m) ≥ 此值且单调 => 通过')
+                    help='gate threshold: drone_only L1(5m) minus drone_only L1(0.3m) >= this and non-decreasing => pass')
     ap.add_argument('--gen-data-dir', default=DEFAULT_GEN)
     ap.add_argument('--occ-nodes-dir', default=DEFAULT_OCC)
-    ap.add_argument('--out', default=None, help='结果 JSON 输出路径')
-    ap.add_argument('--log', default=None, help='UTF-8 日志文件（同时打印到屏幕）')
+    ap.add_argument('--out', default=None, help='path of the result JSON')
+    ap.add_argument('--log', default=None, help='UTF-8 log file (also printed to the screen)')
     a = ap.parse_args()
 
     _setup_log(a.log)
@@ -393,7 +399,7 @@ def main():
     W = H = a.img
     heights = sorted(set(a.heights))
 
-    # 每个高度累计跨种子的计数（counts 可加，末了再算占比）
+    # per-height counts accumulated across seeds (counts add up; shares are computed at the end)
     def _zero():
         return ({0: 0, 1: 0, 2: 0}, 0, 0, 0,
                 {'occ': 0, 'cov': 0, 'mix': 0},
@@ -401,13 +407,13 @@ def main():
 
     acc = {h: _zero() for h in heights}
 
-    print('风险闸门启动：heights=%s scenes=%d frames=%d seeds=%d density=%s%s'
+    print('risk gate start: heights=%s scenes=%d frames=%d seeds=%d density=%s%s'
           % (heights, a.scenes, a.frames, a.seeds, a.density,
-             '  【no-occ 无遮挡体对照】' if a.no_occ else ''))
+             '  [no-occ control, no occluders]' if a.no_occ else ''))
     for si in range(a.seeds):
         seed = a.base_seed + si
         for h in heights:
-            # 同种子内各高度用同一 rng => 同一套随机场景，只变目标 z（干净因果对照）
+            # within one seed every height shares the same rng, so the scene is fixed and only target z changes
             rng = np.random.default_rng(seed)
             c, d, u, t, f, n = run_height_typology(
                 occ, gd, h, rng, a.scenes, a.frames, a.dt, a.max_objs, a.motive,
@@ -420,7 +426,7 @@ def main():
                 {k: prev[4][k] + t[k] for k in t},
                 {k: prev[5][k] + f[k] for k in f})
             print('  seed %d  h=%.1fm -> L0/L1/L2=%d/%d/%d  drone_only=%d ugv_only=%d  '
-                  'L2分型 occ/cov/mix=%d/%d/%d'
+                  'L2 typing occ/cov/mix=%d/%d/%d'
                   % (si, h, c[0], c[1], c[2], d, u, t['occ'], t['cov'], t['mix']))
 
     packed = {h: acc[h] for h in heights}
@@ -432,7 +438,7 @@ def main():
                'params': vars(a), 'rows': rows, 'verdict': verdict}
         with open(a.out, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=2)
-        print('\n结果已写 ->', a.out)
+        print('\nresult written ->', a.out)
 
 
 if __name__ == '__main__':

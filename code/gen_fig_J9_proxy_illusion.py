@@ -1,37 +1,37 @@
 # -*- coding: utf-8 -*-
 """
-J-9 · 基线代理的「幻觉」：覆盖率-步数曲线 + 高估量的分解
+J-9 - the illusion of the baseline proxy: coverage-vs-step curves plus a decomposition of the overestimate
 ==========================================================
-落点   : §5.2「Three curves」(a) Coverage--steps（正文 L855--860, L878--881）
-数据源 : results/compare_baselines/coverage_vs_step.csv（纯仿真 harness，N=24 场景）
-         ours = 死区(A2) + UGV 救援上限(A3) + 限高(A4)；
-         naive = OA-NBV/DRAGON/GLIDE/RRF/Broyles 的忠实代理（遮挡感知但
-                  死区盲 / 限高盲 / 救援上限盲）
-要说明 : naive 在第 5 步就封顶在 **0.9915** 并再也不动 —— 一个"几乎全覆盖"的
-         账面数字；ours 一路爬到第 26 步停在 **0.8859**。
-         两者相差 **+10.56 pp**（相对 +11.9%），这就是规划器以为自己看到的、
-         实际并不存在的覆盖。
-         更快：达到各自终值 95% 所需步数 ours **14** 步 vs naive **4** 步（3.5×），
-         ⇒ 代理不只是报高了，它还**更早地**报高（早收敛到错误答案）。
+Landing point: Sec. 5.2 "Three curves" (a) Coverage--steps (body L855--860, L878--881)
+Source: results/compare_baselines/coverage_vs_step.csv (pure-simulation harness, N=24 scenes)
+         ours = dead zone (A2) + UGV rescue ceiling (A3) + height cap (A4);
+         naive = a faithful proxy of OA-NBV/DRAGON/GLIDE/RRF/Broyles (occlusion aware but
+                  blind to the dead zone / the height cap / the rescue ceiling)
+Point: naive saturates at 0.9915 by step 5 and never moves again -- a book figure that reads
+         as almost full coverage; ours climbs to step 26 and stops at 0.8859.
+         The gap is +10.56 pp (+11.9% relative): coverage the planner believes it sees and which
+         does not exist.
+         Faster too: reaching 95% of its own final value takes ours 14 steps against naive 4 (3.5x),
+         so the proxy does not merely overstate, it overstates earlier -- it converges early to the wrong answer.
 
-2026-10-19 harness 修正（UGV 分支接线）
+2026-10-19 harness fix (UGV branch wiring)
 --------------------------------------
-`s_compare_baselines.precompute_vis` 原用 `c[2] >= 0.5` 判平台类型，而 UGV 候选
-高度为 0.6 ⇒ 25 个 UGV 候选全被送进 `see_uav`，`see_ugv` 调用数为 0 ⇒
-A3（UGV 救援上限 7.44 m）与 UGV 俯仰上限从未参与，正文「ours = A2+A3+A4」名不副实。
-修复后 ours 终值 0.8750 → **0.8859**，高估 +11.65 pp → **+10.56 pp**
-（naive 不受影响，仍为 0.9915）。本图所有数字改为从 CSV 现算，
-REF_* 仅作「与正文逐位一致」的闭锁，不再承担写死图面文字的职责。
+`s_compare_baselines.precompute_vis` tested the platform type with `c[2] >= 0.5`, while a UGV candidate
+sits at height 0.6, so all 25 UGV candidates were routed into `see_uav` and `see_ugv` was called zero times.
+A3 (UGV rescue ceiling 7.44 m) and the UGV pitch ceiling therefore never entered, and the claim
+"ours = A2+A3+A4" in the text did not hold. After the fix the ours final value moved from 0.8750 to 0.8859
+and the overestimate from +11.65 pp to +10.56 pp (naive untouched at 0.9915). Every number in this
+figure is now computed from the CSV; REF_* only closes the loop against the text and no longer feeds the drawn text.
 
-红线落实
+Red lines observed
 --------
-1. **所有数字从 CSV 读**，包括终值 / 差值 / 收敛步数；脚本内建复算与正文比对。
-2. **"收敛步数"必须给定义**：本文用「首次达到各自终值 95% 的步数」，
-   图内与 caption 都要写出该定义（否则 "14 vs 4" 不可核验）⇒ 脚本内建 95% 复算自检。
-3. **措辞红线 F-3（2026-10-19 更新）**：harness 曲线 (b) 修复后为**单调不减**
-   （$z_t\\le5$ m 两箱均为 0.0000），但本图 **只画曲线 (a)**，不承担 (b) 的单调性。
-4. 必须说明 harness 是 **纯仿真代理**，不是真实规划器复现 ⇒ 图内标注 proxy。
-5. 本图不含 $L_2$、$\\Delta$、$\\bar\\Delta$，避免与 Fig.~(c) / Table 口径混淆。
+1. Every number is read from the CSV, final values, gaps and convergence steps alike; recomputation and comparison against the text are built in.
+2. The convergence step needs a definition: this paper uses the first step reaching 95% of each curve's own
+   final value, and figure and caption must both state it (otherwise "14 vs 4" cannot be checked), so the script recomputes 95% as a self-check.
+3. Wording red line F-3 (updated 2026-10-19): after the fix curve (b) of the harness is non-decreasing
+   (both bins at $z_t\\le5$ m read 0.0000), yet this figure draws curve (a) only and does not carry (b)'s monotonicity.
+4. The harness must be described as a pure-simulation proxy, not a reproduction of a real planner, so the figure is marked proxy.
+5. This figure carries no $L_2$, $\\Delta$ or $\\bar\\Delta$, which keeps its basis clear of Fig. (c) / Table.
 """
 
 import csv
@@ -58,16 +58,16 @@ ROOT = os.path.dirname(HERE)
 EV = _D("compare_baselines")
 OUT = os.path.join(ROOT, "figures", "fig_proxy_illusion")
 
-CONV_FRAC = 0.95          # 收敛判据：达到各自终值的 95%
-# ↓ REF_* 只作「与正文逐位一致」的闭锁（2026-10-19 UGV 修复后同步更新）。
-#   图面文字一律由 CSV 现算得到，禁止再写死。
-REF_GAP_PP = 10.56        # 正文 §5.2(a) / 两图 caption: +10.56 percentage points
-REF_REL = 11.9            # 正文: relative +11.9%
-REF_OURS_FINAL = 0.8859   # 正文 §5.2(a) / fig:curves(a) / fig:proxyillusion(a)
-REF_NAIVE_FINAL = 0.9915  # 同上
-REF_STEPS_OURS = 14       # 正文：ours 收敛步数（终值 95% 定义）
-REF_STEPS_NAIVE = 4       # 正文：naive 收敛步数
-REF_RATIO = 3.5           # 正文：步数比 3.5×
+CONV_FRAC = 0.95          # convergence test: 95% of each curve's final value
+# down REF_* only closes the loop against the text (kept in step with the 2026-10-19 UGV fix).
+#   all drawn text is computed from the CSV; nothing may be hard-coded again.
+REF_GAP_PP = 10.56        # text Sec. 5.2(a) / both captions: +10.56 percentage points
+REF_REL = 11.9            # text: relative +11.9%
+REF_OURS_FINAL = 0.8859   # text Sec. 5.2(a) / fig:curves(a) / fig:proxyillusion(a)
+REF_NAIVE_FINAL = 0.9915  # same as above
+REF_STEPS_OURS = 14       # text: convergence step of ours (95% definition)
+REF_STEPS_NAIVE = 4       # text: convergence step of naive
+REF_RATIO = 3.5           # text: step ratio 3.5x
 
 FAIL = []
 
@@ -92,7 +92,7 @@ def load():
 
 
 def first_step_at(rows, key, frac):
-    """首次达到该曲线终值 frac 倍的步数（终值取该曲线最后一步）。"""
+    """First step reaching frac times that curve's final value (final value = the last step)."""
     final = rows[-1][key]
     thr = final * frac
     for r in rows:
@@ -103,59 +103,59 @@ def first_step_at(rows, key, frac):
 
 def self_check(rows):
     print("=" * 78)
-    print("J-9 自校验（coverage--steps 与正文 §5.2(a) 逐位一致）")
+    print("J-9 self-check (coverage--steps agrees with Sec. 5.2(a) digit for digit)")
     print("=" * 78)
 
     _n = len(rows)
-    ck("步数 = 1..%d 连续" % _n, [r["step"] for r in rows] == list(range(1, _n + 1)),
+    ck("steps = 1..%d contiguous" % _n, [r["step"] for r in rows] == list(range(1, _n + 1)),
        "n=%d" % _n)
 
     o_final, n_final = rows[-1]["ours"], rows[-1]["naive"]
-    ck("ours 终值 = %.4f" % REF_OURS_FINAL, abs(o_final - REF_OURS_FINAL) < 5e-5,
+    ck("ours final = %.4f" % REF_OURS_FINAL, abs(o_final - REF_OURS_FINAL) < 5e-5,
        "got=%.4f @ step %d" % (o_final, rows[-1]["step"]))
-    ck("naive 终值 = %.4f" % REF_NAIVE_FINAL,
+    ck("naive final = %.4f" % REF_NAIVE_FINAL,
        abs(n_final - REF_NAIVE_FINAL) < 5e-5, "got=%.4f" % n_final)
 
     gap_pp = (n_final - o_final) * 100.0
-    ck("高估 = +%.2f pp（正文同口径）" % REF_GAP_PP,
+    ck("overestimate = +%.2f pp (same basis as the text)" % REF_GAP_PP,
        abs(gap_pp - REF_GAP_PP) < 0.02, "got=%.4f pp" % gap_pp)
     rel = (n_final - o_final) / o_final * 100.0
-    ck("相对高估 = +%.1f%%（正文）" % REF_REL, abs(rel - REF_REL) < 0.05,
+    ck("relative overestimate = +%.1f%% (text)" % REF_REL, abs(rel - REF_REL) < 0.05,
        "got=%.3f%%" % rel)
 
-    # naive 提前封顶：首次达到终值即不再变化
+    # naive saturates early: constant from the first step that reaches its final value
     n_first = next(r["step"] for r in rows if abs(r["naive"] - n_final) < 1e-12)
-    ck("naive 第 %d 步即封顶且此后恒定" % n_first,
+    ck("naive saturates at step %d and stays constant" % n_first,
        all(abs(r["naive"] - n_final) < 1e-12 for r in rows[n_first - 1:]),
        "first_at=%d" % n_first)
 
-    # ours 单调递增（这条曲线是单调的 —— 只在曲线 (a) 上成立，不涉及曲线 (b)）
-    ck("ours 随步数单调不减（仅曲线 (a)）",
+    # ours increases monotonically (true of curve (a) only; curve (b) is not involved)
+    ck("ours non-decreasing in steps (curve (a) only)",
        all(rows[i]["ours"] <= rows[i + 1]["ours"] + 1e-12 for i in range(len(rows) - 1)))
 
-    # 收敛步数（定义：首次达到各自终值的 95%）
+    # convergence step (definition: the first step reaching 95% of the respective final value)
     so, of, tho = first_step_at(rows, "ours", CONV_FRAC)
     sn, nf, thn = first_step_at(rows, "naive", CONV_FRAC)
-    ck("收敛判据 = 终值的 %.0f%%" % (CONV_FRAC * 100), True,
+    ck("convergence test = %.0f%% of the final value" % (CONV_FRAC * 100), True,
        "thr_ours=%.5f  thr_naive=%.5f" % (tho, thn))
-    ck("ours 收敛步数 = %d" % REF_STEPS_OURS, so == REF_STEPS_OURS, "got=%s" % so)
-    ck("naive 收敛步数 = %d" % REF_STEPS_NAIVE, sn == REF_STEPS_NAIVE,
+    ck("ours convergence step = %d" % REF_STEPS_OURS, so == REF_STEPS_OURS, "got=%s" % so)
+    ck("naive convergence step = %d" % REF_STEPS_NAIVE, sn == REF_STEPS_NAIVE,
        "got=%s" % sn)
-    ck("步数比 = %.1f×" % REF_RATIO, abs(so / sn - REF_RATIO) < 1e-12,
+    ck("step ratio = %.1fx" % REF_RATIO, abs(so / sn - REF_RATIO) < 1e-12,
        "got=%.3f" % (so / sn))
 
-    # 早期差距：峰值必须落在前段（第 3 步）—— 图内要展示"代理一开始就报高"
+    # early gap: the peak must sit in the early part (step 3) -- the figure shows the proxy overstating from the start
     _gaps = [(r["naive"] - r["ours"]) * 100.0 for r in rows]
     _imax = max(range(len(_gaps)), key=lambda i: _gaps[i])
-    ck("过报峰值落在早期（第 3 步，> 40 pp）",
+    ck("over-report peak lands early (step 3, > 40 pp)",
        _imax == 2 and _gaps[_imax] > 40.0,
        "peak=%.2f pp @ step %d" % (_gaps[_imax], _imax + 1))
 
     print("=" * 78)
     if FAIL:
-        print("自校验 FAIL %d 项，拒绝出图" % len(FAIL))
+        print("self-check FAIL %d items, refusing to draw" % len(FAIL))
         sys.exit(1)
-    print("自校验全部通过 → 出图")
+    print("self-check passed -> drawing")
     print("=" * 78)
     return o_final, n_final, so, sn
 
@@ -180,7 +180,7 @@ def main():
                                    gridspec_kw={"width_ratios": [1.30, 1.0]})
     fig.patch.set_facecolor("white")
 
-    # ---------------- (a) 覆盖率-步数 ----------------
+    # ---------------- (a) coverage vs steps ----------------
     axA.fill_between(st, [o - s for o, s in zip(ours, ost)],
                      [o + s for o, s in zip(ours, ost)],
                      color=C_OURS, alpha=0.16, linewidth=0, zorder=2)
@@ -194,10 +194,10 @@ def main():
              label=r"naive proxy (occlusion-aware, blind to the other three)",
              zorder=4)
 
-    # 终值水平参考线 + 差距括号
+    # reference lines at the final levels plus the gap bracket
     axA.axhline(n_final, color=C_NAIVE, linewidth=0.9, linestyle=":", zorder=3)
     axA.axhline(o_final, color=C_OURS, linewidth=0.9, linestyle=":", zorder=3)
-    # 以下文字全部由 CSV 现算（2026-10-19）—— 图内禁止出现写死的数字
+    # everything below is computed from the CSV (2026-10-19) -- no hard-coded number may appear in the figure
     L = len(rows)
     _gap_pp = (n_final - o_final) * 100.0
     _rel = (n_final - o_final) / o_final * 100.0
@@ -205,8 +205,8 @@ def main():
     axA.annotate("", xy=(L - 0.7, o_final), xytext=(L - 0.7, n_final),
                  arrowprops=dict(arrowstyle="<->", color="#7A2E1E",
                                  linewidth=1.3))
-    # 注：用 .format 而非 %-格式化 —— 图内要输出真正的 `\%`（mathtext 的百分号），
-    #     而 `%` 格式化会把 `\%$` 里的 `%\` 当成非法转换符。
+    # note: .format rather than %-formatting -- the figure needs a real `\%` (percent in mathtext),
+    #     and `%`-formatting takes the `%\` inside `\%$` for an illegal conversion.
     _lab_gap = "$+{:.2f}$ pp\n($+{:.1f}\\%$ rel.)".format(_gap_pp, _rel)
     axA.text(L - 1.4, (o_final + n_final) / 2.0, _lab_gap,
              ha="right", va="center", fontsize=8.4, color="#7A2E1E",
@@ -232,7 +232,7 @@ def main():
         s.set_color("#C3CBD3")
     axA.tick_params(labelsize=8.6, colors=AX_SUB)
 
-    # ---------------- (b) 早期幻觉 + 收敛速度 ----------------
+    # ---------------- (b) early illusion and convergence speed ----------------
     gap = [(n - o) * 100.0 for o, n in zip(ours, naive)]
     axB.plot(st, gap, "-o", color="#7A2E1E", markersize=3.6, linewidth=2.0,
              zorder=5)
@@ -274,8 +274,8 @@ def main():
         s.set_color("#C3CBD3")
     axB.tick_params(labelsize=8.6, colors=AX_SUB)
 
-    # 坑：本段含图内百分号 `$95\%$`，若用 %-格式化会把 `\%$` 里的 `%$` 当转换符
-    #     ⇒ 整段用 .format（相邻字面量会先拼接再取运算符，包一层括号更明确）。
+    # pitfall: this block carries the in-figure percent `$95\%$`, and %-formatting would take the `%$`
+    #     inside `\%$` for a conversion => the whole block uses .format (adjacent literals are joined before the operator is read, so bracketing is explicit).
     fig.text(0.5, 0.005,
              ("Both agents run the same CPU-only harness (s_compare_baselines.py). The naive "
               "proxy is a faithful stand-in for occlusion-aware NBV planners — it is not blind\n"

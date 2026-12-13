@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
 r"""
-gen_fig_JSTARS_curves.py — 稿① JSTARS 双栏版「三条结果曲线」合图（1×3，figure* 通栏宽度）
+gen_fig_JSTARS_curves.py -- the three result curves of Paper I, JSTARS two-column edition (1x3, figure* full width)
 
-★ 为什么单独新建脚本，而不是改 gen_figures.py：
-  - gen_figures.py 的三张曲线图是为 49 页单栏骨架设计的（4.2×3.0 in，字号 7--8 pt）。
-    在 IEEEtran 双栏下，单栏 \columnwidth 只有 3.455 in，若原图直接塞进
-    0.32\columnwidth（压缩版最初写法）缩放系数约 0.28，8 pt 字会印成 2.2 pt，不可读。
-  - 通栏 figure* 的可用宽度是 \textwidth = 7.16 in。本脚本按 (7.16, 2.25) in 出图，
-    正文以 width=\textwidth 引入，缩放系数 ≈ 1.0，图内字号即最终印出字号，
-    全部 ≥ 8 pt，满足 IEEE 对图内文字的要求。
+* Why this is a new script instead of an edit of gen_figures.py:
+  - the three curve figures of gen_figures.py were designed for the 49-page single-column skeleton (4.2x3.0 in, 7--8 pt type).
+    Under IEEEtran's two columns \columnwidth is only 3.455 in, so dropping the old figure in at
+    0.32\columnwidth (the first compressed draft) scales by about 0.28 and prints 8 pt type at 2.2 pt: unreadable.
+  - a full-width figure* has \textwidth = 7.16 in available. This script draws at (7.16, 2.25) in and the
+    paper includes it as width=\textwidth, so the scale factor is about 1.0, the in-figure size is the printed
+    size, and everything is >= 8 pt, which meets the IEEE requirement for text inside figures.
 
-★ 红线（项目 §2）：图内所有数字一律从证据文件现算，禁止硬编码。
-  数据来源与 gen_figures.py 完全相同，故两版图不会互相矛盾：
+* Red line (project §2): every number inside a figure is computed live from the evidence files, never hard-coded.
+  The data sources are identical to gen_figures.py, so the two editions cannot contradict each other:
     results/compare_baselines/coverage_vs_step.csv
     results/compare_baselines/l2_vs_zt.csv
     results/compare_baselines/delta_vs_ceiling.csv
 
-★ 文件名带 jstars_ 前缀，与单栏版并存，不覆盖 49 页骨架在用图件。
+* The jstars_ prefix keeps this file alongside the single-column edition and never overwrites the 49-page figures.
 
-输出：figures/fig_jstars_curves.pdf / .png   以及 results/figures/ 同份副本
+Output: figures/fig_jstars_curves.pdf / .png plus a copy under results/figures/
 """
 import os
 import csv
@@ -48,14 +48,14 @@ os.makedirs(OUT_PKG, exist_ok=True)
 
 BLUE, RED, GREY = "#1f77b4", "#d62728", "#7f7f7f"
 
-# ---- 双栏排版常量（IEEEtran journal 实测：\textwidth 7.16 in，\columnwidth 3.455 in）
-FIG_W = 7.16        # figure* 通栏宽度，与正文 width=\textwidth 一一对应
+# two-column layout constants (measured on IEEEtran journal: \textwidth 7.16 in, \columnwidth 3.455 in)
+FIG_W = 7.16        # figure* full width, one-to-one with width=\textwidth in the paper
 FIG_H = 2.25
-FS_LABEL = 9.0      # 轴标签
-FS_TICK = 8.0       # 刻度
-FS_TITLE = 9.0      # 子图标题
-FS_LEG = 8.0        # 图例
-FS_ANN = 8.0        # 图内标注
+FS_LABEL = 9.0      # axis labels
+FS_TICK = 8.0       # tick labels
+FS_TITLE = 9.0      # subplot titles
+FS_LEG = 8.0        # legend
+FS_ANN = 8.0        # in-figure annotations
 
 plt.rcParams.update({
     "font.size": FS_TICK,
@@ -99,8 +99,8 @@ def panel_a(ax):
     ax.plot(step, naive, "--s", color=RED, ms=3.5, lw=1.6, label="naive proxy")
     ax.axhline(o_end, color=BLUE, ls=":", lw=0.9)
     ax.axhline(n_end, color=RED, ls=":", lw=0.9)
-    # 两条终值标注分列左右，避免 (x=step[-1], ha=right) 时互相压字；
-    # 上界抬到 1.20 给红线标注留出净空（原本 1.12 会把 "+x pct" 顶到轴外）。
+    # the two end-value labels sit left and right of each other, so that (x=step[-1], ha=right) cannot collide;
+    # the upper limit is raised to 1.20 to leave headroom for the red-line label (1.12 pushed "+x pct" off the axes).
     ax.annotate("%.4f" % o_end, (step[-1], o_end), color=BLUE,
                 fontsize=FS_ANN, va="top", ha="right")
     ax.annotate("%.4f (+%.1f pct)" % (n_end, rel), (step[0], n_end), color=RED,
@@ -151,7 +151,7 @@ def panel_c(ax):
     ax.set_ylabel(r"coverage overestimate $\Delta$", fontsize=FS_LABEL)
     ax.set_title(r"(c) $\Delta$ vs limit height", fontsize=FS_TITLE)
     ip = max(range(len(d_ours)), key=lambda i: d_ours[i])
-    # 图例占住右上，峰值左侧又会压到 y 轴刻度 ⇒ 标注放在峰值的右下方空区
+    # the legend takes the top right and the peak pushes into the y ticks, so the label goes in the empty area below right
     ax.annotate(r"$\Delta$=%.2f" % d_ours[ip], (ip, d_ours[ip]),
                 xytext=(6, 2), textcoords="offset points",
                 color=BLUE, fontsize=FS_ANN, va="bottom", ha="left")

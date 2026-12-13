@@ -1,13 +1,13 @@
 {
-  "_doc": "R3+R10 稿①「结构裂缝」闭式阈值查找表（可查表交付物，对应 41 号 §5.9/§5.11–§5.17）。数值来自本机 N=40 几何级证据，非标定常数，仅供查表；图像级以 L3 回填为准。",
+  "_doc": "R3+R10 paper 1 closed-form threshold lookup table (a look-up deliverable, Sec. 5.9 and 5.11-5.17 of doc 41). The numbers come from local N=40 geometric-level evidence and are not calibrated constants; they are for look-up only, and the image level is backfilled by L3.",
   "version": "round6-2026-09-20",
   "symbols": {
-    "z_t": "目标顶端高度 (m)",
-    "h2": "UAV 站位高度 (m)",
-    "h_u_star": "临界高度 = z_t / beta (m)",
-    "beta": "几何比例，UAV 需站到 >= h_u_star 才用下视锥覆盖目标顶端",
-    "ceiling": "限高硬上限 (m)，<=0 为开放空域",
-    "D_MAX": "巡检站位半径 (m)，场景尺寸封顶"
+    "z_t": "target top height (m)",
+    "h2": "UAV station height (m)",
+    "h_u_star": "critical height = z_t / beta (m)",
+    "beta": "geometric ratio; the UAV must sit at >= h_u_star for the downward frustum to cover the target top",
+    "ceiling": "hard height-cap upper bound (m); <=0 means open airspace",
+    "D_MAX": "inspection station radius (m), capped by the scene size"
   },
   "constants": {
     "BETA_LO": 0.5,
@@ -19,19 +19,19 @@
     "CLEARANCE": 0.6
   },
   "A2_dead_zone": {
-    "rule": "下视锥有效 iff h2 > z_t ; 上视锥有效 iff h2 < z_t",
-    "dead_zone": "h2 ≈ z_t 为高度层重合死区，两种朝向皆失效",
+    "rule": "downward frustum valid iff h2 > z_t ; upward frustum valid iff h2 < z_t",
+    "dead_zone": "h2 ~ z_t is the height-layer coincidence dead zone, where neither orientation works",
     "half_width_m": 2.0,
-    "note": "死区半宽 Δh*≈2m（B7）；不是方位问题，是高度层重合问题。S3 同高度镜像第二 UAV 复验改善 <2%。"
+    "note": "dead-zone half-width ~2 m (B7); this is height-layer coincidence, not a bearing problem. A mirrored second UAV at the same altitude (S3) improves by <2%."
   },
   "A3_ugv_rescue_ceiling": {
     "z_t_max_m": 7.44,
-    "derivation": "UGV(pitch 7°/FOV 60°, z_ugv=0.6) 进画幅需仰角<=37° → d*(z_t)= (z_t-0.6)/tan(37°); 实际可达站位被场景尺寸封顶≈9.1m → 可救上限 z_t^max≈7.5m",
-    "note": "高目标无效是算出来的，不是看到的；非机制失效，是场景尺寸封顶。"
+    "derivation": "a UGV (pitch 7 deg / FOV 60 deg, z_ugv=0.6) needs an elevation angle <= 37 deg to enter the frame -> d*(z_t) = (z_t-0.6)/tan(37 deg); the reachable station is capped by the scene size at ~9.1 m -> the rescue ceiling is z_t^max ~ 7.5 m",
+    "note": "the failure at high targets is computed, not observed; it is a scene-size cap, not a mechanism failure."
   },
   "A4_delta_dual_mechanism": {
-    "mechanism_i": "限高裁掉临界高度 h_u*=z_t/beta → Δ→1（单调）",
-    "mechanism_ii": "可行集太窄 → 次优站位（非单调）；低位目标行不可断言单调性",
+    "mechanism_i": "the height cap removes the critical height h_u*=z_t/beta -> Delta -> 1 (monotone)",
+    "mechanism_ii": "the feasible set is too narrow -> suboptimal stations (non-monotone); monotonicity cannot be asserted for low-target rows",
     "monotonic_only_for": "mechanism_i",
     "l3_placeholder": "<<NEED-L3-02>>"
   },
@@ -40,7 +40,7 @@
       0.5,
       0.75
     ],
-    "note": "网格夹逼区间，非标定常数；z_t=10 时 h_u*∈[13.3,20.0]，feasibility_gate 限高硬边界 11/11 复核通过。"
+    "note": "a grid-bracketed interval, not a calibrated constant; at z_t=10 h_u* lies in [13.3,20.0], and the 11/11 feasibility_gate height-cap check passes."
   },
   "A6_clearance_bands": {
     "n_bands": 11,
@@ -48,8 +48,8 @@
       0.2,
       1.2
     ],
-    "invariance": "Δ 逐场景零变化（0/200），可行率单调降 4.0–8.0 pct → 区间不变性",
-    "red_line": "可写 invariant，不可写 continuous/smooth"
+    "invariance": "Delta changes by zero per scene (0/200) while the feasibility rate falls monotonically by 4.0-8.0 pct -> interval invariance",
+    "red_line": "invariant may be written; continuous/smooth may not"
   },
   "R10_layer_invariant": {
     "evidence_metric": "cross_layer(L1 - L25)",
@@ -75,7 +75,7 @@
       0.377,
       0.612
     ],
-    "note": "L2=(1-C_bar_A)(1-C_bar_B) 独立近似；随 z_t 单调放大 → 高目标=高度层锁。"
+    "note": "L2=(1-C_bar_A)(1-C_bar_B) is an independence approximation; it grows monotonically with z_t -> a high target implies a height-layer lock."
   },
   "render_layer": {
     "L2_double_blind_vs_zt": {
@@ -105,7 +105,7 @@
     "D2_pass": false,
     "max_abs_render_vs_geom": 0.0268,
     "A2_dead_zone_render": {
-      "note": "来自 P4 l3_p4_h2.json（渲染层 h2 死区扫描）",
+      "note": "from P4 l3_p4_h2.json (rendering-level h2 dead-zone sweep)",
       "source": "l3_p4_h2.json",
       "n_rows": 1440
     }

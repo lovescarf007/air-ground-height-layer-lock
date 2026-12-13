@@ -1,33 +1,33 @@
 # -*- coding: utf-8 -*-
 """
-J-10 · 限高压塌可行站位余量：feasible_hu_frac vs 限高（5 档目标高度）
+J-10 - feasible station margin under the height cap: feasible_hu_frac vs cap (5 target heights)
 ======================================================================
-落点   : §5.2（Fig.~\ref{fig:inv} 之后）/ §5.5（跨目标高度的普适性）
-数据源 : results/structcrack/l2_exact.json → by_ceiling[] 的
-         ceiling / z_t / feasible_hu_frac（N=40 gold envelope，medium clutter，bar targets）
-定义   : feasible_hu_frac = 在给定限高下，**仍 admissible 的候选 UAV 站位占比**。
-         它是"空域预算还剩下多少机动自由度"的直接度量（注意：它度量的是
-         **站位余量**，不是覆盖率 —— 与 $L_2$ 不是同一个量，不得混用）。
-要说明 : ① 限高从 0 掉到 4 m 时余量从 ≈0.98 塌到 ≈0.07（$z_t=10$ 一档 -90.8 pp），
-          这是本文 A4 机制 (i) 的直接证据；
-        ② **5 档目标高度的曲线几乎重合**（任一固定限高下跨 $z_t$ 的极差 ≤ 3.0 pp，
-          而限高本身造成的落差达 89.8--91.0 pp，差一个数量级）
-          ⇒ 压塌是**空域属性，不是目标属性**：不管目标多高，
-             "能被批准飞到哪里"这件事几乎一样地被限高掐死。
-        ③ Fig.~\ref{fig:inv}(d-L) 只画了 $z_t=10$ m 一条；本图补齐全部 5 档，
-           并据此给出上面的跨 $z_t$ 结论 ⇒ 两图分工不同，不重复。
+Landing point: Sec. 5.2 (after Fig.~\ref{fig:inv}) / Sec. 5.5 (universality across target heights)
+Source: results/structcrack/l2_exact.json -> the by_ceiling[] entries
+         ceiling / z_t / feasible_hu_frac (N=40 gold envelope, medium clutter, bar targets)
+Definition: feasible_hu_frac = the share of candidate UAV stations that remain admissible under a given height cap.
+         It measures directly how much manoeuvring freedom the airspace budget leaves (note: it measures
+         station margin, not coverage -- it is not the same quantity as $L_2$ and the two must not be mixed).
+Point: (1) as the cap falls from 0 to 4 m the margin collapses from about 0.98 to about 0.07 (-90.8 pp at $z_t=10$),
+          which is direct evidence for mechanism (i) of A4;
+        (2) the five target-height curves nearly coincide (at any fixed cap the spread across $z_t$ is <= 3.0 pp,
+          while the cap alone produces a drop of 89.8--91.0 pp, an order of magnitude larger)
+          so the collapse is a property of the airspace, not of the target: however high the target,
+             where one is allowed to fly is throttled by the cap in nearly the same way.
+        (3) Fig.~\ref{fig:inv}(d-L) draws only $z_t=10$ m; this figure adds the other four levels
+           and states the cross-$z_t$ conclusion, so the two figures divide the work rather than repeat it.
 
-红线落实
+Red lines observed
 --------
-1. **不手打**：feasible_hu_frac 全部从 JSON 读；极差、落差由脚本算。
-2. **与正文 L729--730 / L900 逐位一致**：0.985 → 0.0775（0→4 m），
-   0.230 @6 m、0.525 @12 m、0.738 @20 m（$z_t=10$ m 一列）⇒ 脚本内建比对。
-3. **$h^\\star$（任务限高，扫描实测）与 $h_u^*$（临界站位，解析）不得互换**（红线）：
-   本图只画 8 m 场景限高参考线与 $z_t=10$ 的 $h_u^*\\in[13.33,20]$ m 带，
-   并图内注明二者不同。
-4. **措辞保守**：只说"跨 $z_t$ 的离散度比限高的落差小一个数量级"，
-   **不**说"完全与 $z_t$ 无关"（有 3.0 pp 的残余差异，且未做该差值的显著性检验）。
-5. 本图不涉及 $\\Delta$ / $\\bar\\Delta$，图内不出现这两个符号。
+1. Nothing hand-typed: every feasible_hu_frac is read from the JSON, and spreads and drops are computed.
+2. Digit-for-digit agreement with body L729--730 / L900: 0.985 -> 0.0775 (0 to 4 m),
+   0.230 @6 m, 0.525 @12 m, 0.738 @20 m (the $z_t=10$ m column), all compared in-script.
+3. $h^\\star$ (mission height cap, measured by sweep) and $h_u^*$ (critical station, analytic) are not interchangeable:
+   this figure draws only the 8 m scene-cap reference line and the $h_u^*\\in[13.33,20]$ m band at $z_t=10$,
+   and states in the figure that the two differ.
+4. Conservative wording: the figure only says the cross-$z_t$ dispersion is an order of magnitude smaller than
+   the cap drop, never that the effect is independent of $z_t$ (3.0 pp remains, and its significance was not tested).
+5. This figure involves neither $\\Delta$ nor $\\bar\\Delta$, and neither symbol appears in it.
 """
 
 import json
@@ -54,11 +54,11 @@ ROOT = os.path.dirname(HERE)
 EV = _D("structcrack")
 OUT = os.path.join(ROOT, "figures", "fig_ceiling_margin")
 
-CIEL_REF = 8.0                      # 本文场景固定的限高
-HU_STAR_Z10 = (13.33, 20.0)         # 正文 L710: z_t=10 时 h_u* = z_t/β ∈ [13.33, 20.0] m
-MAX_SPREAD = 0.031                  # 跨 z_t 极差上限（脚本算，此为断言阈值）
+CIEL_REF = 8.0                      # the fixed height cap of this paper's scene
+HU_STAR_Z10 = (13.33, 20.0)         # body L710: h_u* = z_t/beta in [13.33, 20.0] m at z_t=10
+MAX_SPREAD = 0.031                  # upper bound on the cross-z_t spread (assertion threshold; the value itself is computed)
 REF_Z10 = {0.0: 0.985, 4.0: 0.0775, 6.0: 0.230, 8.0: 0.3625,
-           12.0: 0.525, 20.0: 0.738}   # 正文 L729--730（20 m 处正文报 0.738）
+           12.0: 0.525, 20.0: 0.738}   # body L729--730 (the text reports 0.738 at 20 m)
 
 FAIL = []
 
@@ -72,72 +72,72 @@ def ck(name, ok, detail=""):
 def self_check(grid):
     """grid: {(ceiling, z_t): feasible_hu_frac}"""
     print("=" * 78)
-    print("J-10 自校验（可行站位余量与正文一致 + 跨 z_t 离散度量级比较）")
+    print("J-10 self-check (feasible station margin against the text, plus an order-of-magnitude comparison of the cross-z_t dispersion)")
     print("=" * 78)
 
     ceilings = sorted({c for c, _ in grid})
     zts = sorted({z for _, z in grid})
-    ck("限高档位 = {0,4,6,8,12,20} m", ceilings == [0.0, 4.0, 6.0, 8.0, 12.0, 20.0],
+    ck("cap levels = {0,4,6,8,12,20} m", ceilings == [0.0, 4.0, 6.0, 8.0, 12.0, 20.0],
        str(ceilings))
-    ck("目标高度 = {0.3,2,5,10,15} m", zts == [0.3, 2.0, 5.0, 10.0, 15.0], str(zts))
+    ck("target heights = {0.3,2,5,10,15} m", zts == [0.3, 2.0, 5.0, 10.0, 15.0], str(zts))
 
-    # ① 与正文 L729--730 / L900 的 z_t=10 一列逐位一致
+    # (1) digit-for-digit agreement with the z_t=10 column of body L729--730 / L900
     bad = []
     for c, exp in REF_Z10.items():
         got = grid[(c, 10.0)]
         if abs(got - exp) > 5e-4:
             bad.append((c, got, exp))
-    ck("$z_t=10$ m 一列与正文 0.985/0.0775/0.230/../0.738 一致", not bad,
+    ck("the $z_t=10$ m column agrees with 0.985/0.0775/0.230/../0.738", not bad,
        "; ".join("c=%g got=%.4f exp=%.3f" % t for t in bad) if bad
-       else "6 档逐位相同")
+       else "6 levels digit for digit")
 
-    # ② 0→4 m 的坍塌（A4 机制 (i)）
+    # (2) the 0 to 4 m collapse (mechanism (i) of A4)
     drop = {z: grid[(0.0, z)] - grid[(4.0, z)] for z in zts}
-    ck("限高 0→4 m 的坍塌 ≥ 0.85（每档 z_t）",
+    ck("collapse over 0 to 4 m >= 0.85 (every z_t level)",
        all(v >= 0.85 for v in drop.values()),
        " ".join("z=%g:%.4f" % (z, drop[z]) for z in zts))
 
-    # ③ 跨 z_t 离散度 vs 限高落差，差一个数量级
+    # (3) cross-z_t dispersion against the cap drop: an order of magnitude apart
     spread = {c: max(grid[(c, z)] for z in zts) - min(grid[(c, z)] for z in zts)
               for c in ceilings}
-    ck("任一限高下跨 $z_t$ 极差 ≤ 3.1 pp", max(spread.values()) <= MAX_SPREAD,
+    ck("spread across $z_t$ <= 3.1 pp at any cap", max(spread.values()) <= MAX_SPREAD,
        " ".join("c=%g:%.4f" % (c, spread[c]) for c in ceilings))
     ratio = min(drop.values()) / max(spread.values())
-    ck("限高落差 / 跨 $z_t$ 极差 > 10（差一个数量级）", ratio > 10.0,
+    ck("cap drop / cross-$z_t$ spread > 10 (an order of magnitude)", ratio > 10.0,
        "min_drop=%.4f  max_spread=%.4f  ratio=%.1f"
        % (min(drop.values()), max(spread.values()), ratio))
 
-    # ④ 随限高单调恢复（4 m 之后）
+    # (4) monotone recovery with the cap (beyond 4 m)
     for z in zts:
         seq = [grid[(c, z)] for c in ceilings[1:]]
         ok = all(seq[i] <= seq[i + 1] + 1e-12 for i in range(len(seq) - 1))
-        ck("$z_t=%g$ m: 4 m 之后随限高单调不减" % z, ok,
+        ck("$z_t=%g$ m: non-decreasing in the cap beyond 4 m" % z, ok,
            " ".join("%.4f" % v for v in seq))
 
-    # ⑤ 8 m 限高处余量仍不足一半（本文结论：空域预算删掉了可用站位）
-    ck("8 m 限高下余量 < 0.5（每档 z_t）",
+    # (5) at the 8 m cap the margin is still below one half (the airspace budget removes usable stations)
+    ck("margin < 0.5 under the 8 m cap (every z_t level)",
        all(grid[(8.0, z)] < 0.5 for z in zts),
        " ".join("%.4f" % grid[(8.0, z)] for z in zts))
 
-    # ⑥ 与 h_u* 的区分：8 m 远低于 z_t=10 的 h_u* 下界
-    ck("8 m 限高 < $h_u^*(z_t=10)$ 下界 %.2f m" % HU_STAR_Z10[0],
+    # (6) keeping it apart from h_u*: 8 m is far below the lower end of h_u* at z_t=10
+    ck("8 m cap < lower end %.2f m of $h_u^*(z_t=10)$" % HU_STAR_Z10[0],
        CIEL_REF < HU_STAR_Z10[0])
 
-    # ⑦ 跨 z_t 落差的**区间**（图内与正文都引用它；初稿曾硬编码成 85.7--90.8，
-    #    实为 89.75--91.0 ⇒ 本断言把该值钉死，禁止再手打）
+    # (7) the interval of the cross-$z_t$ drop (the figure and the text both cite it; the first draft
+    #     hard-coded 85.7--90.8 while the value is 89.75--91.0, so this assertion pins it and forbids hand-typing)
     lo, hi = min(drop.values()) * 100.0, max(drop.values()) * 100.0
-    ck("限高 0→4 m 落差 ∈ [89.7, 91.0] pp（跨 5 档 z_t，非 85.7--90.8）",
+    ck("0 to 4 m drop in [89.7, 91.0] pp (over the 5 z_t levels, not 85.7--90.8)",
        abs(lo - 89.75) < 0.05 and abs(hi - 91.0) < 0.05,
        "%.2f--%.2f pp" % (lo, hi))
     ratio = lo / (max(spread.values()) * 100.0)
-    ck("落差下界 / 跨 z_t 极差 ≈ 29.9×（图内标注 ≈30×）",
+    ck("drop lower bound / cross-$z_t$ spread about 29.9x (the figure annotates 30x)",
        abs(ratio - 29.9) < 0.2, "%.1f×" % ratio)
 
     print("=" * 78)
     if FAIL:
-        print("自校验 FAIL %d 项，拒绝出图" % len(FAIL))
+        print("self-check FAIL %d items, refusing to draw" % len(FAIL))
         sys.exit(1)
-    print("自校验全部通过 → 出图")
+    print("self-check passed -> drawing")
     print("=" * 78)
     return ceilings, zts, spread, drop
 
@@ -154,30 +154,30 @@ def main():
     grid = {(r["ceiling"], r["z_t"]): r["feasible_hu_frac"] for r in d["by_ceiling"]}
     ceilings, zts, spread, drop = self_check(grid)
 
-    # ⚠ 全部由数据算，**不手打**（2026-10-17 修订：初稿曾把跨 z_t 落差区间
-    #   误写成 85.7--90.8 pp，实际为 89.8--91.0 pp —— 正是"手写数字一律按嫌疑处理"）
-    DROP_LO = min(drop.values()) * 100.0          # 0→4 m 落差下界（跨 5 档 z_t）
-    DROP_HI = max(drop.values()) * 100.0          # 上界
-    SPREAD_MAX = max(spread.values()) * 100.0     # 跨 z_t 最大极差 = 3.00 pp
-    DROP_Z10 = drop[10.0] * 100.0                 # z_t=10 一档的落差 = 90.8 pp
+    # warning: everything is computed from the data, nothing hand-typed (revised 2026-10-17: the first draft
+    #   wrote the cross-z_t drop interval as 85.7--90.8 pp when it is 89.8--91.0 pp -- hand-written numbers are suspect by default)
+    DROP_LO = min(drop.values()) * 100.0          # lower end of the 0 to 4 m drop (over the 5 z_t levels)
+    DROP_HI = max(drop.values()) * 100.0          # upper end
+    SPREAD_MAX = max(spread.values()) * 100.0     # largest cross-z_t spread = 3.00 pp
+    DROP_Z10 = drop[10.0] * 100.0                 # drop at z_t=10 = 90.8 pp
     RATIO = DROP_LO / SPREAD_MAX                  # ≈ 29.9×
 
     fig, (axA, axB) = plt.subplots(1, 2, figsize=(11.0, 4.3),
                                    gridspec_kw={"width_ratios": [1.34, 1.0]})
     fig.patch.set_facecolor("white")
 
-    # ---------------- (a) 余量 vs 限高（5 条曲线） ----------------
+    # ---------------- (a) margin vs cap (five curves) ----------------
     for z in zts:
         ys = [grid[(c, z)] for c in ceilings]
         axA.plot(ceilings, ys, "-o", color=COLS[z], markersize=5.0,
                  linewidth=1.9 if z == 10.0 else 1.5,
                  label=r"$z_t=%g$ m" % z, zorder=5 if z == 10.0 else 4)
 
-    # 8 m 限高参考线
+    # 8 m cap reference line
     axA.axvline(CIEL_REF, color="#A32D2D", linewidth=1.4, linestyle=":", zorder=3)
     axA.text(CIEL_REF + 0.35, 1.005, r"$8$ m ceiling",
              fontsize=8.4, color="#A32D2D", va="top")
-    # h_u*(z_t=10) 带（解析临界站位，与 h* 任务限高不同）
+    # h_u*(z_t=10) band (the analytic critical station, not the h* mission cap)
     axA.axvspan(HU_STAR_Z10[0], HU_STAR_Z10[1], facecolor="#F0E7D2",
                 alpha=0.75, zorder=1)
     axA.text(HU_STAR_Z10[0] + 0.25, 0.905,
@@ -206,7 +206,7 @@ def main():
         s.set_color("#C3CBD3")
     axA.tick_params(labelsize=8.6, colors=AX_SUB)
 
-    # ---------------- (b) 跨 z_t 离散度 vs 限高落差 ----------------
+    # ---------------- (b) cross-z_t dispersion vs the cap drop ----------------
     spread_pp = [spread[c] * 100.0 for c in ceilings]
     bars = axB.bar(range(len(ceilings)), spread_pp, 0.60, color="#4E8FC4",
                    edgecolor="white", linewidth=0.7, zorder=3)

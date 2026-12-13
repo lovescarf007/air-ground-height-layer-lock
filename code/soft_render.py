@@ -1,31 +1,31 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""本机软件光栅渲染层（L2.5 图像代理级）—— 不用 UE / CarlaAir 也能出像素级证据。
+"""Local software raster render layer (L2.5, image-proxy level): pixel evidence without UE or CarlaAir.
 
-为什么需要这一层
+Why this layer exists
 ----------------
-原三层结构是：L1 几何级（risk_gate，目标包围球上 5 点采样射线）→ L2 动态级（Gazebo）
-→ L3 图像级（CarlaAir，需 4090）。本机既跑不了 Gazebo（wsl.exe 被封禁）也跑不了 CarlaAir。
+The original stack ran L1 geometric (risk_gate, five sample rays on the target bounding sphere) -> L2 dynamic
+(Gazebo) -> L3 image (CarlaAir, needs a 4090). This machine can run neither Gazebo (wsl.exe is blocked) nor
 
-但真正的"图像级"本质不是"用 UE 画得好看"，而是：**用像素级可见占比 ρ 替代单点可见性
-来度量遮挡**。这一层可以在本机用纯 numpy 做出来 —— 对 UAV / UGV 两台相机发像素射线，
-与遮挡体 AABB 做 ray-box 求交、与目标包围球做 ray-sphere 求交，得到
-    ρ = 目标可见像素数 / 目标在无遮挡时的投影像素数
-这就是 CarlaAir 里语义分割图上算出来的那个量的几何等价物（渲染督察：注释/'explain' 层）。
+But "image level" is not really about pretty UE renders: it is about **measuring occlusion with a
+pixel-level visible fraction rho instead of a single-point visibility flag**. That can be built here in
+pure numpy: cast pixel rays from the UAV and UGV cameras, intersect them with the occluder AABBs
+    (ray-box) and with the target bounding sphere (ray-sphere), and obtain
+rho = visible target pixels / target pixels that would be visible with no occluder
 
-为了保证跨层可比，本模块**不发明任何新口径**：
-  * 场景/运动/相机一律复用 risk_gate 用的 gd.* 原语（同一 rng 序列）；
-  * 可见性阈值一律用 gd.VIS_THR；
-  * 等级判定一律用 gd._occ_level(vd, vf)，参数顺序与 risk_gate 逐行对齐；
-  * 出锥判定一律用 risk_gate 的 (-8 .. W+8) 宽松边界；
-  * 可行性门一律用 feasibility_gate.judge（与几何级、与未来 CarlaAir 级同一份代码）。
+To stay comparable across layers this module **invents no new convention**:
+  * scene / motion / camera all reuse the gd.* primitives risk_gate uses (the same rng sequence);
+  * the visibility threshold is gd.VIS_THR throughout;
+  * the level decision is gd._occ_level(vd, vf), argument order aligned with risk_gate line for line;
+  * the out-of-frustum test uses risk_gate's loose (-8 .. W+8) bounds;
+  * the feasibility gate is feasibility_gate.judge (one copy of the code for geometry, imaging and CarlaAir).
 
-两种运行模式
+Two run modes
 ------------
-1) 计量模式（默认）：只对目标投影周围的小窗口发射线，快，可做大规模 (z_t × h_u) 扫描。
-2) 成图模式（--tiles N）：整幅渲染 RGB / 深度 / 目标掩膜，导出 PNG 作论文示意图。
+1) metering mode (default): rays only in a small window around the target projection -- fast, so large
+2) imaging mode (--tiles N): render the whole frame as RGB / depth / target mask and export PNG figures.
 
-用法
+Usage
 ----
     python soft_render.py --scenes 8 --frames 8 --out rho_scan.json
     python soft_render.py --scenes 2 --frames 1 --tiles 6 --tile-dir tiles
@@ -47,7 +47,7 @@ ROOT44 = os.path.abspath(os.path.join(HERE, '..'))
 
 
 # --------------------------------------------------------------------------- #
-# risk_gate 真相源（与 s_device_feasible / feasibility_gate 同 pots）
+# risk_gate source of truth (same locations as s_device_feasible / feasibility_gate)
 # --------------------------------------------------------------------------- #
 def _load_rg():
     for c in (HERE, os.path.join(ROOT44, '05_风险闸门真相源'),
@@ -57,7 +57,7 @@ def _load_rg():
             sys.path.insert(0, c)
             import risk_gate  # noqa: E402
             return risk_gate
-    raise FileNotFoundError('找不到 risk_gate.py（应与本脚本同目录或位于 ../05_风险闸门真相源）')
+    raise FileNotFoundError('cannot find risk_gate.py (expected beside this script or in ../05_risk_gate_source)')
 
 
 rg = _load_rg()
@@ -71,23 +71,23 @@ def _load_gate():
     return feasibility_gate
 
 
-# 目标包围球半径：与 gd._visibility 的采样半径一致（口径同源）
+# target bounding-sphere radius: same as the sampling radius of gd._visibility (one convention)
 TGT_R = 0.28
 
 
 # --------------------------------------------------------------------------- #
-# 射线原语（纯 numpy）
+# ray primitives (pure numpy)
 # --------------------------------------------------------------------------- #
 def _cam_basis(cam):
-    """复用 gen_data._basis，得到 (right, up, fwd)。"""
+    """Reuse gen_data._basis to obtain (right, up, fwd)."""
     import gen_data as gd  # noqa: E402
     return gd._basis(cam)
 
 
 def pixel_rays(cam, px, py):
-    """像素坐标 -> (origin, dir)。dir 未归一化但单调等价于真实方向。
+    """Pixel coordinates -> (origin, dir). dir is unnormalised but monotone in the true direction.
 
-    反解 gd.project：d = z * (f + X*r + Y*u)，X=(px-cx)/fx，Y=(py-cy)/fy。
+    Inverse of gd.project: d = z * (f + X*r + Y*u), X=(px-cx)/fx, Y=(py-cy)/fy.
     """
     r, u, f = _cam_basis(cam)
     X = (np.asarray(px, float) - cam['cx']) / cam['fx']
@@ -99,19 +99,19 @@ def pixel_rays(cam, px, py):
 
 
 def ray_box(o, d, bmin, bmax):
-    """ray-AABB slab 法，返回最近正命中距离（未命中 = inf）。"""
+    """ray-AABB slab method, returns the nearest positive hit distance (no hit = inf)."""
     invd = 1.0 / np.where(np.abs(d) < 1e-9, 1e-9, d)
     t1 = (bmin[None, :] - o) * invd
     t2 = (bmax[None, :] - o) * invd
     tn = np.minimum(t1, t2).max(axis=1)
     tf = np.maximum(t1, t2).min(axis=1)
-    t = np.maximum(tn, 0.0)                       # 相机在盒内时取 0
+    t = np.maximum(tn, 0.0)                       # 0 when the camera sits inside the box
     hit = (tf >= tn) & (tf >= 0.0)
     return np.where(hit, t, np.inf)
 
 
 def ray_sphere(o, d, c, r):
-    """ray-sphere，返回最近正命中距离（未命中 = inf）。"""
+    """ray-sphere, returns the nearest positive hit distance (no hit = inf)."""
     oc = o - c[None, :]
     b = (oc * d).sum(axis=1)
     cc = (oc * oc).sum(axis=1) - r * r
@@ -125,10 +125,10 @@ def ray_sphere(o, d, c, r):
 
 
 # --------------------------------------------------------------------------- #
-# 场景复现（与 s_device_feasible._scene_regen 逐等价，但保留 ugv / yaw）
+# scene reproduction (equivalent to s_device_feasible._scene_regen, but keeps ugv / yaw)
 # --------------------------------------------------------------------------- #
 def build_scene(gd, seed, z_target, uav_h, p, ceiling):
-    """用与 run_height_typology 完全相同的 rng 序列复现场景。"""
+    """Reproduce the scene with exactly the rng sequence of run_height_typology."""
     rng = np.random.default_rng(seed)
     occ_counts = gd._occ_counts_for(rng, p['occ_types'], p['density'], 18.0)
     bounds, boxes, _ = gd.gen_scene(rng, occ_counts)
@@ -149,15 +149,15 @@ def build_scene(gd, seed, z_target, uav_h, p, ceiling):
 
 
 # --------------------------------------------------------------------------- #
-# 像素级可见占比 ρ
+# pixel-level visible fraction rho
 # --------------------------------------------------------------------------- #
 def target_rho(cam, target, boxes, win_cap=48, win_pad=2.6):
-    """目标在相机图像中的可见像素占比 ρ ∈ [0,1]。
+    """Visible pixel fraction of the target in the camera image, rho in [0,1].
 
-    做法：先在图像上定位目标的投影，取其周围窗口逐像素发射线；
-          ref = 命中包围球的像素数（等价于"无遮挡时能看到多少目标"）；
-          vis = 命中球、且近侧无更近遮挡盒的像素数。
-          ρ   = vis / ref。ref=0 表示目标不在画幅内/太小 → ρ=0。
+    Method: locate the target projection, then cast one ray per pixel in a window around it;
+          ref = pixels hitting the bounding sphere (how much target is visible with no occluder);
+          vis = pixels hitting the sphere with no nearer occluder box in front;
+          rho = vis / ref. ref=0 means the target is outside the frame or too small -> rho=0.
     """
     import gen_data as gd  # noqa: E402
 
@@ -166,7 +166,7 @@ def target_rho(cam, target, boxes, win_cap=48, win_pad=2.6):
         return 0.0, 0
     px, py = float(q[0]), float(q[1])
 
-    # 屏幕半径（针孔下球的近似投影半径），窗口取它的 win_pad 倍
+    # screen radius (pinhole approximation of the sphere), window = win_pad times that
     r_scr = cam['fx'] * TGT_R / max(z, 1e-3)
     half = int(np.clip(math.ceil(r_scr * win_pad), 6, win_cap))
 
@@ -175,7 +175,7 @@ def target_rho(cam, target, boxes, win_cap=48, win_pad=2.6):
     gx, gy = np.meshgrid(xs, ys)
     gx = gx.ravel().astype(float)
     gy = gy.ravel().astype(float)
-    # 画幅外像素直接丢弃（与 in_fov 口径呼应）
+    # pixels outside the frame are dropped (mirrors the in_fov convention)
     inside = (gx >= 0) & (gx < cam['W']) & (gy >= 0) & (gy < cam['H'])
     if not inside.any():
         return 0.0, 0
@@ -198,17 +198,17 @@ def target_rho(cam, target, boxes, win_cap=48, win_pad=2.6):
             c = (np.asarray(bx.bmin, float) + np.asarray(bx.bmax, float)) / 2.0
             s = np.asarray(bx.bmax, float) - np.asarray(bx.bmin, float)
         t_box = np.minimum(t_box, ray_box(o, d, c - s / 2.0, c + s / 2.0))
-    # 遮挡物必须在目标之前（更近）才算挡住，留 1cm 数值容差
+    # an occluder counts only if it is in front of (nearer than) the target, with a 1 cm tolerance
     vis = mask_t & (t_box < (t_s - 1e-2))
     visible = int(mask_t.sum() - vis.sum())
     return float(np.clip(visible / max(1, ref), 0.0, 1.0)), ref
 
 
 def frame_levels(gd, sc, k, boxes, p, W, H):
-    """一帧内所有目标的像素级 L0/L1/L2（与 risk_gate.run_height_typology 逐行对齐）。"""
-    cam_f = gd.make_cam(sc['ugv'][k], sc['ugv_yaw'][k], 7.0, W, H)          # UGV 平视
+    """Pixel-level L0/L1/L2 for every target in one frame (aligned with risk_gate.run_height_typology)."""
+    cam_f = gd.make_cam(sc['ugv'][k], sc['ugv_yaw'][k], 7.0, W, H)          # UGV looking level
     cam_d = gd.make_cam(sc['uav'][k], float(sc['uav_yaw'][k]),
-                        p['uav_pitch'], W, H)                                # UAV 俯视
+                        p['uav_pitch'], W, H)                                # UAV looking down
     out = []
     for j in range(sc['pos'].shape[1]):
         tgt = sc['pos'][k][j]
@@ -231,10 +231,10 @@ def frame_levels(gd, sc, k, boxes, p, W, H):
 
 
 # --------------------------------------------------------------------------- #
-# 整幅成图（论文示意图 / tile）
+# full-frame imaging (paper figures / tiles)
 # --------------------------------------------------------------------------- #
 def render_full(cam, boxes, targets, W, H, reachable=None):
-    """整幅渲染：RGB(语义着色) + 深度伪彩 + 目标掩膜。纯 numpy + PIL。"""
+    """Full-frame render: RGB (semantic shading) + depth false colour + target mask. Pure numpy + PIL."""
     from PIL import Image
 
     KIND_RGB = {
@@ -264,7 +264,7 @@ def render_full(cam, boxes, targets, W, H, reachable=None):
         t_box = np.where(upd, t, t_box)
         id_box = np.where(upd, bi, id_box)
 
-    # 地面 z=0（射线向下）
+    # ground at z=0 (rays going down)
     with np.errstate(divide='ignore', invalid='ignore'):
         t_g = np.where(d[:, 2] < -1e-6, -cam['pos'][2] / d[:, 2], np.inf)
     t_s = np.full(gx.shape[0], np.inf)
@@ -275,7 +275,7 @@ def render_full(cam, boxes, targets, W, H, reachable=None):
         else:
             t_s = np.minimum(t_s, t)
 
-    # 合成：目标最前 → 盒体 → 地面 → 天空
+    # composite: target in front -> boxes -> ground -> sky
     rgb = np.zeros((gx.shape[0], 3), np.uint8)
     sky = np.array([176, 196, 222], np.uint8)
     ground = np.array([118, 116, 110], np.uint8)
@@ -289,7 +289,7 @@ def render_full(cam, boxes, targets, W, H, reachable=None):
             rgb[sel] = np.array(KIND_RGB.get(kind, (120, 120, 120)), np.uint8)
     reach = np.ones(gx.shape[0], bool) if reachable is None else reachable
     m_t = np.isfinite(t_s) & (t_s < t_box) & (t_s < 1e6)
-    rgb[m_t & reach] = np.array([225, 60, 60], np.uint8)      # 可见目标：红
+    rgb[m_t & reach] = np.array([225, 60, 60], np.uint8)      # visible target: red
     rgb[m_t & (~(m_t & reach) if False else ~reach)] = np.array([90, 30, 30], np.uint8)
 
     depth = np.where(np.isfinite(np.minimum(np.minimum(t_box, t_g), t_s)),
@@ -304,10 +304,10 @@ def render_full(cam, boxes, targets, W, H, reachable=None):
 
 
 # --------------------------------------------------------------------------- #
-# 扫描
+# sweep
 # --------------------------------------------------------------------------- #
 def scan(occ, gd, p, gate, progress=True):
-    """(目标高度 × UAV 站位高度) 双路线扫描，返回结构化结果。"""
+    """Two-route sweep over (target height x UAV station height), returning structured results."""
     tHeights = p['heights']
     uav_hs = p['uav_hs']
     res = {}
@@ -362,7 +362,7 @@ def scan(occ, gd, p, gate, progress=True):
             n_total=len(gjson))
         info = res[str(zt)]
         if progress:
-            print('    -> C_A_best=%s C_B_best=%s  Δ_best=%s  (可行 %d/%d)'
+            print('    -> C_A_best=%s C_B_best=%s  delta_best=%s  (feasible %d/%d)'
                   % (info['C_A_best'], info['C_B_best'], info['delta_best'],
                      info['n_feasible'], info['n_total']))
     return res
@@ -370,7 +370,7 @@ def scan(occ, gd, p, gate, progress=True):
 
 # --------------------------------------------------------------------------- #
 def main():
-    ap = argparse.ArgumentParser(description='本机软件光栅渲染层（L2.5 图像代理级）')
+    ap = argparse.ArgumentParser(description='Local software raster render layer (L2.5, image-proxy level)')
     ap.add_argument('--gen-data-dir', default=DEFAULT_GEN)
     ap.add_argument('--occ-dir', default=DEFAULT_OCC)
     ap.add_argument('--scenes', type=int, default=8)
@@ -382,21 +382,21 @@ def main():
     ap.add_argument('--clearance', type=float, default=0.6)
     ap.add_argument('--density', default='medium', choices=['sparse', 'medium', 'dense'])
     ap.add_argument('--occ-types', default='wall,trunk,canopy',
-                    help='遮挡体类型（默认与 risk_gate 口径一致：wall,trunk,canopy）')
-    ap.add_argument('--no-feasibility', action='store_true', help='关闭可行性门（sanity）')
+                    help='occluder types (same convention as risk_gate by default: wall,trunk,canopy)')
+    ap.add_argument('--no-feasibility', action='store_true', help='disable the feasibility gate (sanity)')
     ap.add_argument('--W', type=int, default=320)
     ap.add_argument('--H', type=int, default=200)
     ap.add_argument('--seed', type=int, default=20260918)
-    ap.add_argument('--tiles', type=int, default=0, help='导出 N 张整幅渲染 PNG')
+    ap.add_argument('--tiles', type=int, default=0, help='export N full-frame PNG renders')
     ap.add_argument('--tile-dir', default=None)
     ap.add_argument('--out', default=None)
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
 
     if not os.path.isdir(a.gen_data_dir):
-        raise SystemExit('gen_data 目录不存在：%s（用 --gen-data-dir 指定）' % a.gen_data_dir)
+        raise SystemExit('gen_data directory does not exist: %s (use --gen-data-dir)' % a.gen_data_dir)
     if not os.path.isdir(a.occ_dir):
-        raise SystemExit('occlusion 目录不存在：%s（用 --occ-dir 指定）' % a.occ_dir)
+        raise SystemExit('occlusion directory does not exist: %s (use --occ-dir)' % a.occ_dir)
     occ, gd = rg._load_modules(a.gen_data_dir, a.occ_dir)
 
     gate = _load_gate()
@@ -406,7 +406,7 @@ def main():
     occ_types = [t.strip() for t in a.occ_types.split(',') if t.strip()]
     occ_types = [t for t in occ_types if t in gd.OCC_TYPES]
     if not occ_types:
-        occ_types = ['wall', 'trunk', 'canopy']        # 与 risk_gate 默认一致
+        occ_types = ['wall', 'trunk', 'canopy']        # same default as risk_gate
 
     p = dict(scenes=a.scenes, frames=a.frames, dt=0.5, max_objs=3, motive='mix',
              jitter=0.05, occ_types=occ_types, density=a.density,
@@ -415,16 +415,16 @@ def main():
              W=a.W, H=a.H, base_seed=a.seed, gp=gp)
 
     t0 = time.time()
-    print('=== 本机软件光栅渲染层（L2.5 图像代理级） ===')
-    print('门参数：%s | 目标高度=%s | 站位=%s | scenes=%d frames=%d | %dx%d'
+    print('=== local software raster render layer (L2.5, image-proxy level) ===')
+    print('gate params: %s | target heights=%s | stations=%s | scenes=%d frames=%d | %dx%d'
           % (gp, a.heights, a.uav_hs, a.scenes, a.frames, a.W, a.H))
     res = scan(occ, gd, p, gate, progress=not a.quiet)
 
     if a.tiles > 0:
         tdir = a.tile_dir or os.path.join(HERE, 'tiles')
         os.makedirs(tdir, exist_ok=True)
-        # tile 取"受限空域下最能说明问题"的目标高度（默认 5m：低目标无盲带、
-        # 过高目标双机皆失效），而不是最后一个
+        # tile picks the target height that "explains the most" under constrained airspace (5 m by default:
+        # a low target has no blind band and a very high one defeats both aircraft), not merely the last one
         zt = a.heights[min(2, len(a.heights) - 1)]
         n = 0
         for uh in a.uav_hs:
@@ -444,7 +444,7 @@ def main():
                 im_dep.save(os.path.join(tdir, 'tile_z%s_h%s_%s_depth.png'
                                          % (str(zt).replace('.', 'p'), str(uh).replace('.', 'p'), tag)))
             n += 1
-        print('导出 %d 组 tile -> %s' % (n, tdir))
+        print('exported %d tile groups -> %s' % (n, tdir))
 
     payload = dict(
         meta=dict(level='L2.5-soft-raster', generated=time.strftime('%Y-%m-%d %H:%M:%S'),
@@ -456,15 +456,15 @@ def main():
                   alignment=dict(vis_thr=float(gd.VIS_THR),
                                  target_radius=TGT_R,
                                  level_fn='gd._occ_level(vd, vf)',
-                                 fov_bounds='(-8 .. W+8) 同 risk_gate')),
+                                 fov_bounds='(-8 .. W+8) same as risk_gate')),
         results=res)
 
     out = a.out or os.path.join(HERE, 'rho_scan.json')
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print('\n写出 %s（%.1f s）' % (out, time.time() - t0))
+    print('\nwrote %s (%.1f s)' % (out, time.time() - t0))
 
-    print('\n%-8s %10s %10s %10s %8s' % ('目标高', 'C_A_best', 'C_B_best', 'Δ_best', '可行'))
+    print('\n%-8s %10s %10s %10s %8s' % ('target h', 'C_A_best', 'C_B_best', 'delta_best', 'feasible'))
     for zt in a.heights:
         r = res[str(zt)]
         print('%-8.1f %10s %10s %10s %5d/%d'

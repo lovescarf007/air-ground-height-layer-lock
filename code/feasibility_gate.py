@@ -1,27 +1,27 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""R1+R2 可行性门 —— **几何级（本机）与图像级（4090/CarlaAir）共用的唯一真相源**。
+"""R1+R2 feasibility gate -- **the single source of truth shared by the geometric (local) and image (4090/CarlaAir) layers**.
 
-设计目的
+Design purpose
 --------
-R3 图像级升级最容易出的错是：几何版与图像版各自实现一套可行性判定，
-导致「覆盖虚高 Δ」在两层不可比。本模块把 R1（设备运动学包络）+ R2（占位/间隙）
-抽成纯 numpy、零外部依赖的可判定函数，被两层的 harness 同时 import，
-保证 **同一份门代码**，因此 Δ 的跨层差异只可能来自「渲染层级」，不会来自门。
+The mistake an image-level upgrade invites (R3) is implementing the feasibility test twice: once for the
+geometric version and once for the image, so an inflated coverage delta is incomparable across the two. This
+module reduces R1 (device kinematic envelope) + R2 (footprint / clearance) to a pure-numpy, dependency-free
+decision function imported by both harnesses, so only the rendering layer can explain a cross-layer delta.
 
-三层共用同一套语义：
-  R1 设备运动学包络  —— UAV 站位高度须落在 [uav_h_min, uav_h_max]；
-                        UGV 受地面锁定 (z≈0)。
-  R2 占位/间隙       —— UAV 站位轨迹全程与占位体保持 ≥ clearance；
-                        天花板 ceiling 为**硬上限**（不是间隙问题，飞不过去）。
+All three layers share one semantics:
+  R1 device kinematic envelope -- the UAV station height must lie in [uav_h_min, uav_h_max];
+                        the UGV is ground-locked (z about 0).
+  R2 footprint / clearance -- the UAV station track keeps clearance >= clearance from every footprint;
+                        the ceiling is a **hard cap** (not a clearance problem: it cannot fly through).
 
-用法
+Usage
 ----
     from feasibility_gate import GateParams, judge, box_dist
     gp = GateParams(ceiling=8.0, clearance=0.6, uav_h_min=1.0, uav_h_max=40.0)
     res = judge(uav_h=7.5, uav_traj=traj, boxes=boxes, gp=gp)   # -> dict
 
-自测（本机即可跑，纯 numpy）：
+Self-test (runs on this machine, pure numpy):
     python feasibility_gate.py --self-test
 """
 
@@ -33,21 +33,21 @@ __all__ = ['GateParams', 'judge', 'box_dist', 'box_center_size', 'SELFTEST_CASES
 
 
 # --------------------------------------------------------------------------- #
-# 参数
+# parameters
 # --------------------------------------------------------------------------- #
 class GateParams(object):
-    """可行性门参数。几何级与图像级必须由同一份 JSON/构造参数实例化。"""
+    """Feasibility-gate parameters. Geometry and imaging must instantiate from the same JSON or arguments."""
 
     def __init__(self, ceiling=8.0, clearance=0.6,
                  uav_h_min=1.0, uav_h_max=40.0,
                  ugv_z=0.0, ugv_z_tol=0.35, apply=True):
-        self.ceiling = float(ceiling)      # 天花板硬上限（m）；<=0 表示开放空域
-        self.clearance = float(clearance)  # R2 与占位体最小间隙（m）
-        self.uav_h_min = float(uav_h_min)  # R1 飞行包络下限（m）
-        self.uav_h_max = float(uav_h_max)  # R1 飞行包络上限（m）
-        self.ugv_z = float(ugv_z)          # UGV 地面锁定高度
-        self.ugv_z_tol = float(ugv_z_tol)  # UGV 地面锁定容差
-        self.apply = bool(apply)           # False = sanity（关掉门，Route B 应 == Route A）
+        self.ceiling = float(ceiling)      # ceiling hard cap (m); <=0 means open airspace
+        self.clearance = float(clearance)  # R2 minimum clearance from a footprint (m)
+        self.uav_h_min = float(uav_h_min)  # R1 flight envelope lower bound (m)
+        self.uav_h_max = float(uav_h_max)  # R1 flight envelope upper bound (m)
+        self.ugv_z = float(ugv_z)          # UGV ground-locked height
+        self.ugv_z_tol = float(ugv_z_tol)  # UGV ground-lock tolerance
+        self.apply = bool(apply)           # False = sanity mode (gate off; Route B must then equal Route A)
 
     def to_dict(self):
         return dict(ceiling=self.ceiling, clearance=self.clearance,
@@ -67,10 +67,10 @@ class GateParams(object):
 
 
 # --------------------------------------------------------------------------- #
-# 几何原语（与本轮 s_device_feasible.py 逐等价）
+# geometric primitives (equivalent to this round's s_device_feasible.py)
 # --------------------------------------------------------------------------- #
 def box_center_size(b):
-    """兼容 occ.Box（bmin,bmax）与 dict（center,size）两种表示。"""
+    """Accept both the occ.Box (bmin,bmax) and dict (center,size) representations."""
     if isinstance(b, dict):
         return np.asarray(b['center'], float), np.asarray(b['size'], float)
     bmin = np.asarray(b.bmin, float)
@@ -79,7 +79,7 @@ def box_center_size(b):
 
 
 def box_dist(center, size, p):
-    """点 p 到轴对齐盒的最近距离（盒内为 0）。"""
+    """Nearest distance from point p to an axis-aligned box (0 inside the box)."""
     c = np.asarray(center, float)
     half = np.asarray(size, float) / 2.0
     d = np.abs(np.asarray(p, float) - c) - half
@@ -88,7 +88,7 @@ def box_dist(center, size, p):
 
 
 def min_clearance(uav_traj, boxes):
-    """UAV 站位轨迹全程到所有占位体的最小距离，以及是否达标所需的信息。"""
+    """Minimum distance from the whole UAV station track to every footprint, plus what is needed to judge it."""
     traj = np.atleast_2d(np.asarray(uav_traj, float))
     if len(boxes) == 0:
         return float('inf'), None
@@ -104,35 +104,35 @@ def min_clearance(uav_traj, boxes):
 
 
 # --------------------------------------------------------------------------- #
-# 判定
+# decision
 # --------------------------------------------------------------------------- #
 def envelope_ok(uav_h, gp):
-    """R1：设备运动学包络（UAV 飞行高度区间）。"""
+    """R1: device kinematic envelope (the UAV flight-height interval)."""
     return bool((uav_h >= gp.uav_h_min) and (uav_h <= gp.uav_h_max))
 
 
 def clearance_ok(uav_traj, boxes, gp):
-    """R2：占位/间隙（含天花板硬上限）。
+    """R2: footprint / clearance (including the ceiling hard cap).
 
-    返回 (bool, reason, info)，info 为 dict，含两个**彼此独立、符号明确**的量：
+    Returns (bool, reason, info); info is a dict holding two **independent, well-signed** quantities:
 
       ceiling_residual   float|None
-          天花板剩余高度 = ceiling − uav_h。**<=0 表示站位超高（飞不过去）**；
-          gp.ceiling<=0（开放空域）时为 None。负值只来自这一支。
+          ceiling_residual  float  ceiling - uav_h. **<=0 means the station is too high (cannot fly through)**;
+          None when gp.ceiling<=0 (open airspace). Only this branch gives a negative value.
       obstacle_clearance float
-          轨迹到最近占位体的最小距离（盒内为 0 = 实际碰撞）。**恒 >= 0**，
-          永不为负——"负距离 = 穿透占位体"的归因是错的，负值必来自天花板支。
-      min_dist           float  （向后兼容）
-          超高时 = ceiling_residual；否则 = obstacle_clearance。
+          obstacle_clearance float  minimum distance from the track to the nearest footprint (0 inside a box =
+          an actual collision). **Always >= 0**: a negative distance never means penetration.
+      min_dist          float  (backward compatible)
+          equals ceiling_residual when too high, otherwise obstacle_clearance.
 
-    旧版把二者混在单个带符号 min_dist 里，导致 §5.4 把 −22 m 误读成
-    "UAV 落在占位体 AABB 内部"。这里显式拆开，便于论文分别披露。
+    The old version mixed the two into one signed min_dist, which made §5.4 read -22 m as "the UAV sits
+    inside a footprint AABB". They are split apart here so the paper can disclose them separately.
     """
     uav_h = float(np.asarray(uav_traj, float)[..., 2].mean())
     ceiling_residual = None
     if gp.ceiling and gp.ceiling > 0:
         ceiling_residual = float(gp.ceiling - uav_h)
-    # 天花板硬上限（室内顶棚/林下/受限空域：飞不过去）—— 独立判据
+    # ceiling hard cap (interior ceiling / under canopy / constrained airspace: it cannot fly through) -- a separate criterion
     if ceiling_residual is not None and ceiling_residual < 0:
         info = dict(ceiling_residual=ceiling_residual,
                     obstacle_clearance=0.0, min_dist=ceiling_residual)
@@ -149,21 +149,21 @@ def clearance_ok(uav_traj, boxes, gp):
 
 
 def judge(uav_h, uav_traj, boxes, gp):
-    """完整判定。返回 dict（含逐项原因），便于跨层审计。
+    """Full decision. Returns a dict (with a per-item reason) for cross-layer auditing.
 
-    返回字段：
-      feasible           bool   最终是否可行
-      r1_env             bool   R1 包络是否通过
-      r2_ok              bool   R2 间隙是否通过
-      reason             str    不可行的主因（ok / envelope / ceiling_hard_cap / clearance…）
-      min_dist           float  向后兼容：超高时为天花板剩余，否则为占位体间隙
-      ceiling_residual   float|None  天花板剩余高度（<=0 表示超高）
-      obstacle_clearance float|None  到占位体的最小距离（盒内 0 = 碰撞，恒 >=0）
+    Returned fields:
+      feasible           bool   whether the configuration is ultimately feasible
+      r1_env             bool   whether the R1 envelope passed
+      r2_ok              bool   whether the R2 clearance passed
+      reason             str    main cause of infeasibility (ok / envelope / ceiling_hard_cap / clearance)
+      min_dist           float  backward compatible: ceiling residual when too high, else footprint clearance
+      ceiling_residual   float|None  ceiling residual (<=0 means too high)
+      obstacle_clearance float|None  minimum distance to a footprint (0 inside = collision, always >=0)
     """
     boxes = list(boxes or [])
     traj = np.atleast_2d(np.asarray(uav_traj, float))
 
-    if not gp.apply:                       # sanity：关掉门
+    if not gp.apply:                       # sanity: gate off
         dmin, _ = min_clearance(traj, boxes)
         return dict(feasible=True, r1_env=True, r2_ok=True,
                     reason='gate_disabled', min_dist=dmin,
@@ -182,19 +182,19 @@ def judge(uav_h, uav_traj, boxes, gp):
 
 
 # --------------------------------------------------------------------------- #
-# 自测：本机 CPU 即可验证（不依赖 risk_gate / CarlaAir / ROS2）
+# self-test: verifiable on this machine's CPU (no risk_gate / CarlaAir / ROS2 needed)
 # --------------------------------------------------------------------------- #
 SELFTEST_CASES = [
     # (name, uav_h, boxes, expect_feasible, expect_reason)
-    ('开放空域·低空·无阻挡', 5.0, [], True, 'ok'),
-    ('开放空域·低于飞行包络下限', 0.5, [], False, 'envelope'),
-    ('天花板8m·飞到9m(硬上限)', 9.0,
+    ('open airspace, low, unobstructed', 5.0, [], True, 'ok'),
+    ('open airspace, below the envelope floor', 0.5, [], False, 'envelope'),
+    ('ceiling 8 m, flying at 9 m (hard cap)', 9.0,
      [{'center': [0, 0, 8.0], 'size': [40, 40, 0.5], 'kind': 'ceiling'}],
      False, 'ceiling_hard_cap'),
-    ('天花板8m·飞到6m(通过)', 6.0,
+    ('ceiling 8 m, flying at 6 m (passes)', 6.0,
      [{'center': [0, 0, 8.0], 'size': [40, 40, 0.5], 'kind': 'ceiling'}],
      True, 'ok'),
-    ('树冠3.45m·贴太近(clearance 0.6)', 3.0,
+    ('canopy at 3.45 m, too close (clearance 0.6)', 3.0,
      [{'center': [0, 0, 3.45], 'size': [6, 6, 0.3], 'kind': 'canopy'}],
      False, 'clearance'),
 ]
@@ -205,11 +205,11 @@ def _self_test(gp=None, verbose=True):
     n_bad = 0
     rows = []
     for name, h, boxes, exp_f, exp_r in SELFTEST_CASES:
-        # 构造一条静止站位轨迹（与 s_device_feasible 的 uav 同形 (N,3)）
+        # build a static station track (same (N,3) shape as s_device_feasible's uav)
         traj = np.tile(np.array([0.0, 0.0, float(h)]), (4, 1))
         r = judge(h, traj, boxes, gp)
         ok = (r['feasible'] == exp_f)
-        # 原因允许前缀匹配（clearance<0.6@canopy 以 'clearance' 开头）
+        # the reason allows prefix matching (clearance<0.6@canopy starts with 'clearance')
         if exp_r != 'ok':
             ok = ok and str(r['reason']).startswith(exp_r.split('@')[0])
         else:
@@ -218,27 +218,27 @@ def _self_test(gp=None, verbose=True):
             n_bad += 1
         rows.append((name, exp_f, r['feasible'], r['reason'], 'PASS' if ok else 'FAIL'))
     if verbose:
-        print('=== feasibility_gate 自测（纯 numpy，本机） ===')
-        print('门参数：%s' % gp)
-        print('%-34s %8s %8s %-24s %s' % ('用例', '期望', '实际', '原因', '判定'))
+        print('=== feasibility_gate self-test (pure numpy, this machine) ===')
+        print('gate params: %s' % gp)
+        print('%-34s %8s %8s %-24s %s' % ('case', 'expected', 'actual', 'reason', 'verdict'))
         for name, exp_f, got_f, why, st in rows:
             print('%-34s %8s %8s %-24s %s'
                   % (name, str(exp_f), str(got_f), str(why), st))
-        print('结果：%d/%d PASS' % (len(rows) - n_bad, len(rows)))
+        print('result: %d/%d PASS' % (len(rows) - n_bad, len(rows)))
     return n_bad == 0, rows
 
 
 def main():
     import argparse
-    ap = argparse.ArgumentParser(description='R1+R2 可行性门（跨层共用真相源）')
-    ap.add_argument('--self-test', action='store_true', help='运行本机自测')
+    ap = argparse.ArgumentParser(description='R1+R2 feasibility gate (source of truth shared across layers)')
+    ap.add_argument('--self-test', action='store_true', help='run the local self-test')
     ap.add_argument('--ceiling', type=float, default=8.0)
     ap.add_argument('--clearance', type=float, default=0.6)
     a = ap.parse_args()
     gp = GateParams(ceiling=a.ceiling, clearance=a.clearance)
     ok, _rows = _self_test(gp)
     if not ok:
-        print('\n可行性门自测未通过 —— 禁止用它跑任何一层实验。')
+        print('\nfeasibility_gate self-test FAILED -- do not run any layer with it.')
     raise SystemExit(0 if ok else 1)
 
 

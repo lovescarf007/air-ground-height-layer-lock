@@ -146,7 +146,7 @@
   },
   "audit_41": {
     "status": "SKIPPED",
-    "reason": "41 号正本不在本机（目标机常见），降级 INFO"
+    "reason": "master document 41 is not on this machine (usual on the target), degrade to INFO"
   },
   "outputs": [
     "tab_s5_11_L2_doubleblind_N40.csv",

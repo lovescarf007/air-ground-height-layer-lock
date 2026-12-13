@@ -3,15 +3,15 @@
 LICENSE,1087,2d83046ea3ca1e04e4b974dd89e0d269,doc,"MIT License, covers all code under code/. "
 LICENSE-DATA,1244,553139b5f860463c56d1dc3d035e7330,doc,"CC BY 4.0, covers results/, figures/ and scenarios/. "
 NOTICE,4857,0866163efa058dbdc1f81d2ba0e54c73,doc,Third-party attribution and redistribution boundaries. 
-README.md,17161,5edfbeae50aee25c5591f2bc4f8e1efa,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
-code/README_code.md,7457,b142e6f37f47a1e7cfe1e1555103872f,doc,"Per-directory README, generated from MANIFEST.csv."
-code/design_table_r3.json,2742,2186114a006f2b908e6f542138aba4f6,code,"Result or evidence file (JSON), produced by script."
-code/design_table_r3_render.json,3566,9fddbbb21966a2c46f419c50a6629aba,code,"Result or evidence file (JSON), produced by script."
-code/feasibility_gate.py,11159,e2cfa7e8df38404859a1df5e0a512aee,code,"Imported but never invoked. It contains the UGV reachability, pitch and minimum-pixel predicates. It is shipped for auditability only and is not a dependency of the main experiment; the predicate used by the main experiment is re-implemented inline in s_compare_baselines.py. Section V-A of the paper states this explicitly."
-code/gen_41_tables_csv.py,19041,2bf897d5e8dfc6dbcd36b48d20e537fe,code,"Exports the 41 table fragments to CSV. Table numbers are always produced by script, never typed by hand."
+README.md,17161,cedd76554b6a3200818838a236b7d55e,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
+code/README_code.md,7572,c67458723a82ba8c526695d88985c8d8,doc,"Per-directory README, generated from MANIFEST.csv."
+code/design_table_r3.json,3136,47716958265d38313fcbf486e0dda79a,code,"Result or evidence file (JSON), produced by script."
+code/design_table_r3_render.json,3964,9c87d80435bc3aa37da7123da8fd902d,code,"Result or evidence file (JSON), produced by script."
+code/feasibility_gate.py,11526,3c1dc5131ba7ad0ebe35c5d26c0f66ea,code,"Imported but never invoked. It contains the UGV reachability, pitch and minimum-pixel predicates. It is shipped for auditability only and is not a dependency of the main experiment; the predicate used by the main experiment is re-implemented inline in s_compare_baselines.py. Section V-A of the paper states this explicitly."
+code/gen_41_tables_csv.py,19612,db13c3e7f175c8db210e61b005d95acf,code,"Exports the 41 table fragments to CSV. Table numbers are always produced by script, never typed by hand."
 code/gen_compare_report.py,9851,4aabb4dbb5a8009d189fe56f83ebeb89,code,Simulation or figure script; see the module docstring for detail.
-code/gen_fig_J10_ceiling_margin.py,12992,43d9bd4ed2f87f097309b1d493affd76,code,Simulation or figure script; see the module docstring for detail.
-code/gen_fig_J12_threshold.py,14708,d68a1f6a7173a793dab3d8fe1dfc3798,code,Simulation or figure script; see the module docstring for detail.
+code/gen_fig_J10_ceiling_margin.py,13474,0e8f24002cfe3b46a550ef7fda79025a,code,J-10 - feasible station margin under the height cap: feasible_hu_frac vs cap (5 target heights)
+code/gen_fig_J12_threshold.py,15281,8cb3777dd8a6ee7c89959856f907a23a,code,"J-12 - evidence for the visibility threshold (Sec. 5.4 ""Why the geometric evidence stands: the image layer"")"
 code/gen_fig_J13_ugv_reach.py,12544,84aefc8a187c0f0c3651643a7b917eb5,code,Simulation or figure script; see the module docstring for detail.
 code/gen_fig_J14_irondeps.py,15815,c5629e973b8d4c3e51ae70f284248fba,code,Simulation or figure script; see the module docstring for detail.
 code/gen_fig_J15_harness.py,18794,44ec814358e9218ef0cbf7629315ef9a,code,Simulation or figure script; see the module docstring for detail.
@@ -23,19 +23,19 @@ code/gen_fig_J5_evidence_map.py,7533,36ca24fff327e7023c43b2565d5123c0,code,Simul
 code/gen_fig_J6_airspace.py,10965,71a8122a220babf1c63aaea525ea00db,code,Simulation or figure script; see the module docstring for detail.
 code/gen_fig_J7_coverage_decomposition.py,13860,761c0ee10e13db6071050662544f63fe,code,Simulation or figure script; see the module docstring for detail.
 code/gen_fig_J8_blind_causes.py,11302,b70a34b1c656f0ec5e3ebc949259d783,code,Simulation or figure script; see the module docstring for detail.
-code/gen_fig_J9_proxy_illusion.py,14680,1dc1c5ff047cb7c6c55b27cb7d0c45fa,code,Simulation or figure script; see the module docstring for detail.
-code/gen_fig_JSTARS_crackgeom.py,9604,02d2441ef0c410e9173d96db3357ecab,code,"Figure 2 of the paper, the crack geometry schematic, drawn at 3.455 in."
-code/gen_fig_JSTARS_curves.py,7122,3c06430f346c135569abcdf671985c95,code,"Figure 5 of the paper, full width: coverage, double-blind fraction and the overestimate against flight ceiling."
-code/gen_fig_JSTARS_deadzone.py,8016,1bfb3fecc5f20a21cad4c7424ac93901,code,"Figure 3 of the paper, full width, drawn at 7.16 by 2.60 in; smallest in-figure font is 8.0 pt."
-code/gen_fig_JSTARS_harness.py,18338,d37aa7e296e6b9845cf6846c36486f75,code,"Figure 4 of the paper, full width: the harness and the two platform branches."
+code/gen_fig_J9_proxy_illusion.py,15158,0d8fd292cc6bfc4f1f7f1e1e1d4cc3e0,code,J-9 - the illusion of the baseline proxy: coverage-vs-step curves plus a decomposition of the overestimate
+code/gen_fig_JSTARS_crackgeom.py,10092,354834f5c3786bade6589e185b923353,code,"Figure 2 of the paper, the crack geometry schematic, drawn at 3.455 in."
+code/gen_fig_JSTARS_curves.py,7343,6d197c3401dc4efcfcaaf8f429059d3d,code,"Figure 5 of the paper, full width: coverage, double-blind fraction and the overestimate against flight ceiling."
+code/gen_fig_JSTARS_deadzone.py,8376,e513baa61f4402716b951d76dc022673,code,"Figure 3 of the paper, full width, drawn at 7.16 by 2.60 in; smallest in-figure font is 8.0 pt."
+code/gen_fig_JSTARS_harness.py,18955,61ffe34acff342677af386780cafff3c,code,"Figure 4 of the paper, full width: the harness and the two platform branches."
 code/gen_fig_JSTARS_overview.py,11509,1d751bb8072193e239bf2aa975554fbe,code,"Figure 1 of the paper, drawn directly at 3.455 in display width so the scale factor is 1.0."
 code/gen_fig_overview.py,12166,34c6e2d18447cb010f5e4cebf4953439,code,Simulation or figure script; see the module docstring for detail.
 code/gen_figures.py,10970,a55b7b7c0a6977e967dcfffe231b4ebf,code,Early figure scripts for the five first-phase figures. Its output path previously pointed at a temporary directory and now resolves to figures/.
-code/gen_l3_figures.py,38039,ed73bbb423caff885cd254e682ac9087,code,"Nine figure scripts for the image-level block, moved out of the paper during compression."
-code/gen_l3_tables.py,70253,6f3385ae0d6892f1e63f568b1ea0af45,code,Builds the eight image-level tables. Carries nine integrity locks and four fixtures that force Delta and Delta-bar to stay distinct.
+code/gen_l3_figures.py,38987,1b1fe856a06f930787a47d2285e46bac,code,"Nine figure scripts for the image-level block, moved out of the paper during compression."
+code/gen_l3_tables.py,72529,fb9cedcc66565749c76a02d41ac0139b,code,Builds the eight image-level tables. Carries nine integrity locks and four fixtures that force Delta and Delta-bar to stay distinct.
 code/gen_results_digest.py,30923,35bee23135d975fdcbeccddf2e66ea48,code,Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md.
 code/gen_structcrack_report.py,6677,ea23b2758f14a80a97f3dd94c092447e,code,Simulation or figure script; see the module docstring for detail.
-code/risk_gate.py,21956,7cabfddf9cec73ceee57e6c3f19d0351,code,"The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory."
+code/risk_gate.py,22618,da46b982b5bd23fa0d4ab13928b31573,code,"The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory."
 code/s_compare_baselines.py,14646,669252038235b8d515fc65181558d53c,code,"Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package."
 code/s_n200_summary.py,3930,de2987aa7a9e5c670d2f9519d6212d80,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_airspace.py,14129,ace72901e57c2360f9d96ee843ce1296,code,Simulation or figure script; see the module docstring for detail.
@@ -43,7 +43,7 @@ code/s_structcrack_exact.py,11166,977b004bc0ddfd1b952d444f75c80ebb,code,Simulati
 code/s_structcrack_joint.py,14941,38f65867e96da97113b68fa84d7bd86f,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_l3_render.py,7111,ecf44e9b34610a5b4e42ebcbb03df594,code,Simulation or figure script; see the module docstring for detail.
 code/s_structcrack_local.py,12390,f5f946231139cb5651e750c955d2ba81,code,Simulation or figure script; see the module docstring for detail.
-code/soft_render.py,21777,11bc777dc6bef8fcefa482e30153a7b2,code,The renderer used for the pixel-level visibility ratio rho. Shipped verbatim. Only the functions that resolve the camera basis need the external scene engine; the coverage sweeps do not call them.
+code/soft_render.py,21939,b4a102c3f31a9fc5f0fddae77c512acd,code,The renderer used for the pixel-level visibility ratio rho. Shipped verbatim. Only the functions that resolve the camera basis need the external scene engine; the coverage sweeps do not call them.
 code/validation/auair_height_layers.py,17487,0145f669a087bc679862c40d283ca44e,code,Public-imagery block.  Derives altitude layers from the AU-AIR annotation pack and writes auair_altitude_bins.csv and auair_category_by_altitude.csv.
 code/validation/benchmark_station_bound.py,4359,dcf332142ca1daef9220d594a7e12d55,code,"Public-imagery block.  Station-height bound implied by the benchmark's stated ground sampling distance. Source of the 40-120 m figure quoted in Section V-C; standard library only, reads no file, prints without writing unless --out is given."
 code/validation/dortmund_visibility.py,8034,863d574e4a3d661d7e876d00a73a79ca,code,"Public-imagery block.  Scope of the benchmark: Proposition 1 is testable image by image, and the band around h_2 = z_t is unsampled at the delivered ground sampling distance. Prints this arithmetic; inert until the imagery is present."
@@ -53,7 +53,7 @@ figures/fig_jstars_curves.pdf,27122,36ba93cfea270f930cf97f61add64983,figures,"Fi
 figures/fig_jstars_deadzone.pdf,26545,0de80a8eb81162a31697b55cc30c99a3,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
 figures/fig_jstars_harness.pdf,44539,ef543fab3d4d9d112d1ef75d5d3a747f,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
 figures/fig_jstars_overview.pdf,29871,89889bef14b9f6a6ef67c673ec382015,figures,"Figure of the paper (PDF), drawn at its display width, scale factor about 1.0."
-results/README_results.md,52107,2ff6ae801c887791a979e02f31b57714,doc,"Per-directory README, generated from MANIFEST.csv."
+results/README_results.md,52107,3bf4e6b2ae5417e656c0cd45882cb8f6,doc,"Per-directory README, generated from MANIFEST.csv."
 results/airspace/airspace_evidence.json,17999,351268bae1429e7736bda8e918326807,results,"Result or evidence file (JSON), produced by script."
 results/airspace/airspace_rows.csv,1639,5f2ff9ac09ba54768b682f297a322c03,results,"Result table (CSV), produced by script."
 results/airspace/sensor_evidence.json,13588,e607004944880e6670a632d087e93ab5,results,"Result or evidence file (JSON), produced by script."
@@ -421,9 +421,9 @@ results/l3_verify_medium/l3_delta_c8_medium_z15.csv,4121,ba33f09c17374361af43bff
 results/l3_verify_medium/l3_delta_c8_medium_z2.csv,4288,0e19cc7d25495ad16c3bcaefe0d36f6c,results,"Result table (CSV), produced by script."
 results/l3_verify_medium/l3_delta_c8_medium_z5.csv,4624,6c484a3356d1df06478bcb9b0199513e,results,"Result table (CSV), produced by script."
 results/l3_verify_medium/l3_delta_summary.json,37572,6e49313de9acbb3cccf0b3de9d5d0d1e,results,"Result or evidence file (JSON), produced by script."
-results/provenance/41_tables_provenance.json,3613,f35ebd0010f11d0cc1c807477b78dadc,results,Provenance register for every value in the 41 table fragments. Provenance register for every number in the 41 table fragments.
+results/provenance/41_tables_provenance.json,3634,1ef8a548a7eceab8c7fddcdceff7ff0a,results,Provenance register for every value in the 41 table fragments. Provenance register for every number in the 41 table fragments.
 results/provenance/RESULTS_DIGEST.md,10975,c0f7e9c79d4fd90fabcaf9ca225253d9,results,"Human-readable evidence digest, generated from the same source as results_digest.json."
-results/provenance/l3_tables_provenance.json,13200,38d223854db8979d8e8f51ed194bb496,results,"The grid is 6 flight ceilings x 3 configurations x 5 target heights x 40 repetitions, that is 3600 scenes; the grid is generated by code/gen_l3_tables.py and this file registers the source of every number. Provenance register for every number in the eight image-level tables."
+results/provenance/l3_tables_provenance.json,13652,35935e6fd7c16f00672f4a7733c88e10,results,"The grid is 6 flight ceilings x 3 configurations x 5 target heights x 40 repetitions, that is 3600 scenes; the grid is generated by code/gen_l3_tables.py and this file registers the source of every number. Provenance register for every number in the eight image-level tables."
 results/provenance/multiscene_envelope.json,1235833,bd6ee9d9e902952d6e4b457e623cb687,results,"Multi-scene envelope, the raw sweep behind the sensitivity analysis. Multi-scene envelope (1.2 MB), the raw sweep behind the sensitivity analysis."
 results/provenance/results_digest.json,8993,63010014df240afab811cee606aca23f,results,"Result or evidence file (JSON), produced by script."
 results/provenance/results_summary.csv,1660,3cfaf1fb4bddf2d37d6cc24cc0e614f6,results,Flat machine-readable summary of the whole evidence set.
@@ -438,29 +438,29 @@ results/structcrack/l2_vs_zt_real.csv,428,1c3dfc694650a2c62e8eee62d57af2c4,resul
 results/structcrack/structcrack_evidence.json,4999,de177bca8cbaa506cfc14f2a60e76ca4,results,"Result or evidence file (JSON), produced by script."
 results/tables/results_summary.csv,1660,3cfaf1fb4bddf2d37d6cc24cc0e614f6,results,Table fragment quoted in the paper. Flat machine-readable summary of the whole evidence set.
 results/tables/tab_l3_05_height_divided.csv,3157,ff55a78131f1e4546090dea37381b37f,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_l3_05_height_divided.tex,1882,5bae65c9e115595d54dfa56a9b0c9aca,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_l3_05_height_divided.tex,1885,028d629ddd16730973eee1b176c74c9d,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_l3_06_blindband_grid.csv,1081,e066a67d0af0629c37b511fc942de3fe,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_l3_06_blindband_grid.tex,1591,748c7ecd8cc8ac78462b8753628d6bbf,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_l3_06_blindband_grid.tex,1607,1f81859624e8aaa43fee66083f4e9fef,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_l3_11_clearance_delta.csv,595,d94bff9a5c07b2305c18182f597dd99b,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_l3_11_clearance_delta.tex,1307,aa5f75d73c4eb0cb25742456dcf8f864,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_l3_11_clearance_delta.tex,1310,0e682f36e339fc51fcb1a0b64c40c8d8,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_l3_12_lookup_calib.csv,294,b66cc8dbb77408748f8691b8b0c531f7,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_l3_12_lookup_calib.tex,1844,cebdd088434feb5d9c26fd03c0d092c4,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_l3_12_lookup_calib.tex,1875,baa90da99cf71ee9423e56449aadbf0d,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_s5_11_L2_doubleblind_N40.csv,407,0a85d3dd155aacd9d679f631b413b837,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
 results/tables/tab_s5_11_L2_doubleblind_N40.tex,937,09b7606eab8f5d3ce8c94c04e8cc1140,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_s5_7_beta_ceiling_R10.csv,1381,47541c1a5821e018938550c397f78160,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_s5_7_beta_ceiling_R10.tex,782,b438509ddb6d0661a1e8a12b17be29f5,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_s5_7_beta_ceiling_R10.tex,788,c571b5c468dd3838b5e2e3f5045701f4,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_x1_delta_full_grid.csv,11905,b33c319815aa41faeb7f0c9906bba549,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_x1_delta_full_grid.tex,4384,46fc7a3d3712dcd3487a1dc0ba95c150,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_x1_delta_full_grid.tex,4380,b1d1a5c7b0347473458c12230839aab6,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_x1_detail_full_grid.csv,11905,b33c319815aa41faeb7f0c9906bba549,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_x1_detail_full_grid.tex,11194,82fca6f64da3261eafbd4645fdc3f796,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_x1_detail_full_grid.tex,11222,d67ac1ccef83ff7cebaea773ffb77a19,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_x2_h2_scan.csv,1541,c556a52c6dacf2dcf4d62bc30b2d8257,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_x2_h2_scan.tex,1987,d041b216567c2889edd4dc698da12256,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_x2_h2_scan.tex,2006,2c4983c9c3ba94d36ff7a26b54a646df,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/tables/tab_x3_second_view_gain.csv,286,8cbcb0502d9a3f6971a6327f0e5289b7,results,"Table fragment quoted in the paper. Result table (CSV), produced by script."
-results/tables/tab_x3_second_view_gain.tex,1918,82885eb31a8c71eaf3e0099d4e382158,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
+results/tables/tab_x3_second_view_gain.tex,1920,7960863b5e48eb6d1cb82cb3458b98df,results,Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX).
 results/validation/auair_altitude_bins.csv,467,668ea5ea70ea22143a8b793963c58576,results,"Derived in the public-imagery block.  Result table (CSV), produced by script."
 results/validation/auair_category_by_altitude.csv,354,4b46014566c7dc4b486204caf0243066,results,"Derived in the public-imagery block.  Result table (CSV), produced by script."
 results/validation/auair_summary.json,4896,02353f022b88d2107ca478df8d4dc82a,results,"Derived in the public-imagery block.  Result or evidence file (JSON), produced by script."
 results/validation/benchmark_station_bound.json,1134,26b6c86cfe89ec874eb44ab890a74279,results,"Derived in the public-imagery block.  Result or evidence file (JSON), produced by script."
-scenarios/41_tables_provenance.json,3613,f35ebd0010f11d0cc1c807477b78dadc,scenarios,Provenance register for every value in the 41 table fragments. Provenance register for every number in the 41 table fragments.
-scenarios/README_scenarios.md,963,a8dc03dce461c051b930c4738178e927,doc,"Per-directory README, generated from MANIFEST.csv."
-scenarios/l3_tables_provenance.json,13200,38d223854db8979d8e8f51ed194bb496,scenarios,"The grid is 6 flight ceilings x 3 configurations x 5 target heights x 40 repetitions, that is 3600 scenes; the grid is generated by code/gen_l3_tables.py and this file registers the source of every number. Provenance register for every number in the eight image-level tables."
+scenarios/41_tables_provenance.json,3634,1ef8a548a7eceab8c7fddcdceff7ff0a,scenarios,Provenance register for every value in the 41 table fragments. Provenance register for every number in the 41 table fragments.
+scenarios/README_scenarios.md,963,50c396b94c5c4b6ce50586f7dd9887ab,doc,"Per-directory README, generated from MANIFEST.csv."
+scenarios/l3_tables_provenance.json,13652,35935e6fd7c16f00672f4a7733c88e10,scenarios,"The grid is 6 flight ceilings x 3 configurations x 5 target heights x 40 repetitions, that is 3600 scenes; the grid is generated by code/gen_l3_tables.py and this file registers the source of every number. Provenance register for every number in the eight image-level tables."

@@ -1,30 +1,30 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-r"""把 41 号正本 §5.7 / §5.11 两张新表导出为独立 CSV，随 round6 包交付。
+r"""Export the two new tables of master document 41 (§5.7 / §5.11) as standalone CSV for round6.
 
-设计原则（本项目纪律）：
-1) **不手打**：所有数字由金标准 structcrack_evidence.json 全精度计算后按论文口径舍入，
-   避免"表里一个数、正文另一个数"。
-2) **可复现**：改了证据重跑本脚本即同步；写入 41_tables_provenance.json 记录源哈希。
-3) **自带重算校验**：L2 必须等于 1-U（U=并集覆盖率），且必须能从 envelope 的
-   C_B / C_bar_A 独立复算出来，超出舍入容差即 FAIL（不是 WARN）。
-   2026-09-21 勘误：旧口径 L2=(1-C_A)(1-C_B) 是**字段误读** —— envelope 的
-   C_A/C_B 不是 UAV/UGV 两平台，而是同一并集覆盖率 U 在「最优站位 / 最优可行站位」
-   下的两个版本（已核到 gen_data._occ_level 源码）。L2 = 1-U 是精确恒等式。
-4) **漂移审计（可选）**：默认尝试找 41 号正本，逐项核对 CSV 数字是否在正文段落里出现；
-   找不到正本时降级 INFO，不误报（沿用 check_round4 R10 的跨包降级约定）。
+Design rules (project discipline):
+1) **Never hand-typed**: every number is computed from the gold-standard structcrack_evidence.json
+   at full precision and then rounded to the paper's convention, so table and text cannot disagree.
+2) **Reproducible**: re-running after evidence changes resyncs everything; hashes go to 41_tables_provenance.json.
+3) **Self-contained recomputation check**: L2 must equal 1-U (U = union coverage) and must be
+   recomputable from the envelope's C_B / C_bar_A; out of tolerance is FAIL, not WARN.
+   2026-09-21 erratum: the old convention L2=(1-C_A)(1-C_B) was a **field misreading**; the envelope's
+   C_A/C_B are not the UAV and UGV platforms but two versions of the same union coverage U, at the best
+   station and at the best feasible station (traced to gen_data._occ_level). L2 = 1-U is exact.
+4) **Drift audit (optional)**: by default it looks for master document 41 and checks whether each CSV
+   number appears in the prose; with no master it degrades to INFO and raises no false alarm (R10 rule).
 
-用法：
-  python gen_41_tables_csv.py                      # 导出两张 CSV + provenance
-  python gen_41_tables_csv.py --audit-41 <41.md>   # 指定正本路径做漂移审计
-  python gen_41_tables_csv.py --no-audit           # 跳过正本审计
+Usage:
+  python gen_41_tables_csv.py                      # export both CSVs + provenance
+  python gen_41_tables_csv.py --audit-41 <41.md>   # drift audit against a given master path
+  python gen_41_tables_csv.py --no-audit           # skip the master audit
 
-产物（写入 ../results/）：
-  tab_s5_11_L2_doubleblind_N40.csv      §5.11 表：L2 双盲随 z_t 单调（N=40, bar 目标）
-  tab_s5_7_beta_ceiling_R10.csv         §5.7  表：β 闭式 / 限高机制 / R10 不变性（长表）
-  tab_s5_11_L2_doubleblind_N40.tex      同表 LaTeX 片段（防手抄漂移）
-  tab_s5_7_beta_ceiling_R10.tex         同表 LaTeX 片段
-  41_tables_provenance.json             源哈希 + 重算容差 + 审计结果
+Outputs (written to ../results/):
+  tab_s5_11_L2_doubleblind_N40.csv      §5.11 table: L2 goes blind monotonically in z_t (N=40)
+  tab_s5_7_beta_ceiling_R10.csv         §5.7  table: closed-form beta / ceiling mechanism / R10 invariance
+  tab_s5_11_L2_doubleblind_N40.tex      the same table as a LaTeX fragment (guards against hand copying)
+  tab_s5_7_beta_ceiling_R10.tex         the same table as a LaTeX fragment
+  41_tables_provenance.json             source hashes + recomputation tolerance + audit result
 """
 from __future__ import annotations
 import argparse, csv, hashlib, json, os, re, sys
@@ -47,16 +47,16 @@ OUT11 = os.path.join(EV, 'tab_s5_11_L2_doubleblind_N40.csv')
 OUT07 = os.path.join(EV, 'tab_s5_7_beta_ceiling_R10.csv')
 PROV = os.path.join(EV, '41_tables_provenance.json')
 
-# 默认尝试的 41 号正本路径（本机 round3；目标机没有就降级 INFO）
+# Default candidate path for master document 41 (round3 on this machine; degrade to INFO when absent).
 DEFAULT_41 = [
     os.path.join(HERE, '..', '..', 'migrate_to_4090_round3', '50_研究文档',
                  '41_可行性约束层_论文新增内容与4090待填数据.md'),
     r'D:\migrate_to_4090_round3\50_研究文档\41_可行性约束层_论文新增内容与4090待填数据.md',
 ]
 
-BS = chr(92)        # LaTeX 反斜杠（避免源码里写裸反斜杠被转义）
-TOL = 6e-4          # 论文 4 位小数的舍入容差
-PRETTY = 'utf-8-sig'  # Excel 友好
+BS = chr(92)        # LaTeX backslash (so the source carries no bare backslash that would be escaped)
+TOL = 6e-4          # rounding tolerance for the paper's 4-decimal convention
+PRETTY = 'utf-8-sig'  # Excel friendly
 
 
 def _p(s=''):
@@ -72,8 +72,8 @@ def sha256_of(path):
 
 
 # ---------------------------------------------------------------- table S5.11
-CEIL_MAIN = 8.0      # 本机限高（稿主指标所用工况）
-_ENV_CACHE = {}      # 由 main() 注入 envelope，供独立复算
+CEIL_MAIN = 8.0      # local height cap (the case behind the paper's headline metric)
+_ENV_CACHE = {}      # envelope injected by main(), for the independent recomputation
 
 
 def _load(name):
@@ -96,23 +96,23 @@ def _env_stat(cfg, z, key):
 
 
 def build_s511(d):
-    """S5.11 表：双盲 L2 随 z_t（N=40，bar 目标）。
+    """S5.11 table: double-blind L2 against z_t (N=40, bar target).
 
-    精确口径（2026-09-21 勘误，勿回退）：
-        L2(双盲) = 1 - U，U = UAV+UGV 并集覆盖率。恒等式，无独立性假设。
-        envelope 的 C_A / C_B / C_bar_A / C_bar_B 全是同一个 U 的统计，不是两个平台。
-        旧口径 (1-C_bar_A)(1-C_bar_B) 已废止。
+    Exact convention (2026-09-21 erratum, do not revert):
+        L2(double-blind) = 1 - U, with U = union coverage of UAV and UGV. An identity, no independence assumed.
+        The envelope's C_A / C_B / C_bar_A / C_bar_B are all statistics of that one U, not two platforms.
+        The old (1-C_bar_A)(1-C_bar_B) reading is withdrawn.
 
-    主指标 **L2@bestFeasible**（限高门后、规划器挑最优可行站位仍残余的双盲），
-    取本机限高 ceiling=8 m。该行随 z_t 单调不减，是「结构裂缝」的承载行。
-    另给两行对照：L2@bestOpen（开放空域 -> 裂缝可消除，说明是约束诱发）、
-    L2_bar = 1-C_bar_A（不挑站位 -> 可行站位很窄）。
+    Headline metric **L2@bestFeasible** (residual double-blind after the ceiling gate, with the planner
+    choosing the best feasible station), at the local ceiling of 8 m. This row is non-decreasing in z_t
+    and carries the structural crack. Two reference rows are given as well: L2@bestOpen (open airspace,
+    crack removable, which shows the constraint is what causes it) and L2_bar = 1-C_bar_A (no station choice).
     """
     X = _load(os.path.join('structcrack', 'l2_exact.json'))
     J = _load(os.path.join('joint', 'joint_evidence.json'))
     if X is None or J is None:
-        raise SystemExit('FATAL 缺少 l2_exact.json / joint_evidence.json；'
-                         '先跑 s_structcrack_exact.py 与 s_structcrack_joint.py')
+        raise SystemExit('FATAL missing l2_exact.json / joint_evidence.json; '
+                         'run s_structcrack_exact.py and s_structcrack_joint.py first')
 
     zs = [float(z) for z in X['heights']]
     jm = {r['z_t']: r for r in J['rows']
@@ -135,19 +135,19 @@ def build_s511(d):
                                   'recomputed': rv, 'abs_diff': dd})
         rows.append((name, vals))
 
-    # 主指标：限高 8 m 下最优可行站位的残余双盲（单调不减）
+    # headline metric: residual double-blind at the best feasible station under the 8 m ceiling (non-decreasing)
     push('L2@bestFeasible (ceiling=8m)',
          lambda z: xm[(CEIL_MAIN, z)]['L2_bestFeasible'],
          lambda z: round(1.0 - float(_env_stat('ceil8_medium', z, 'C_B_stats')), 4))
-    # 对照 A：开放空域最优站位
+    # reference A: best station in open airspace
     push('L2@bestOpen (ceiling=8m)', lambda z: xm[(CEIL_MAIN, z)]['L2_bestOpen'])
-    # 对照 B：不挑站位、全高度平均（开放空域）
+    # reference B: no station choice, averaged over height (open airspace)
     push('L2_bar = 1-C_bar_A (open)', lambda z: xd[z]['L2_bar_open'],
          lambda z: round(1.0 - float(_env_stat('ceil0_medium', z, 'C_bar_A_stats')), 4))
-    # 单平台分解
+    # single-platform decomposition
     push('C_uav @bestFeasible', lambda z: jm[z]['C_uav_at_best_feasible']['mean'])
     push('C_ugv @bestFeasible', lambda z: jm[z]['C_ugv_at_best_feasible']['mean'])
-    # 成因分型：cov = 两机都出视锥（几何）；occ = 两机都被挡（遮挡）
+    # cause typing: cov = both aircraft see inside the frustum (geometry); occ = both blocked (occlusion)
     push('cov-frac among L2', lambda z: jm[z]['L2_typology_frac']['cov'])
 
     vals = {name: v for name, v in rows}
@@ -165,18 +165,18 @@ def build_s57(d):
             'at_cap_feasible', 'above_cap_blocked', 'feasible_hu_frac',
             'C_bar_A', 'metric', 'value']
     lines = [cols]
-    # Section A —— β 网格夹逼 (z_t = 10 m)
+    # Section A -- beta grid bracketing (z_t = 10 m)
     for b in d['beta_closed_form']:
         lines.append(['A_beta_scan', '10.0', '', '%.3f' % b['beta'],
                       '%.3f' % b['h_u_star'], bool(b['at_cap_feasible']),
                       bool(b['above_cap_blocked']), '', '', '', ''])
-    # Section B —— 限高裁掉临界高度 ⇒ 可行余量塌缩（机制 i）
+    # Section B -- the ceiling cuts the critical height, so the feasible margin collapses (mechanism i)
     for zt, key in ((5.0, 'critical_ceiling_zt5'), (10.0, 'critical_ceiling_zt10')):
         for r in d[key]:
             lines.append(['B_ceiling_squeeze', '%.1f' % zt, '%.1f' % r['ceiling'],
                           '', '', '', '', '%.4f' % r['feasible_hu_frac'],
                           '%.4f' % r['C_bar_A'], '', ''])
-    # Section C —— 层级不变性（R10）
+    # Section C -- layer invariance (R10)
     iv = d['invariance']
     for k, v in (('mean_L1-L25', iv['mean']), ('std', iv['std']),
                  ('max_abs', iv['max_abs']), ('n', iv['n']),
@@ -185,7 +185,7 @@ def build_s57(d):
                       ('%d' % v) if k == 'n' else ('%.4f' % v)])
     _write_csv(OUT07, lines)
 
-    # 语义硬判据：β 区间必须全 TRUE；否则闭式不成立
+    # semantic hard criterion: the beta interval must be all TRUE, else the closed form does not hold
     beta_ok = all(b['at_cap_feasible'] and b['above_cap_blocked']
                   for b in d['beta_closed_form'])
     fr5 = {r['ceiling']: r['feasible_hu_frac'] for r in d['critical_ceiling_zt5']}
@@ -205,9 +205,9 @@ def _write_csv(path, rows):
         csv.writer(fh).writerows(rows)
 
 
-# ------------------------------------------------------------- LaTeX 片段
+# ------------------------------------------------------------- LaTeX fragments
 def _cap(ceiling_main):
-    """caption 字符串（单独构造，避免 % 与 + 的优先级坑）。"""
+    """caption string (built separately, to dodge the % and + precedence trap)."""
     t = (BS + 'caption{Double-blind fraction $L_2$ vs target height $z_t$ '
          '(N=40, bar targets, medium clutter). $L_2 ' + BS + 'equiv 1-U$ with $U$ '
          'the UAV' + BS + 'cup' + 'UGV union coverage --- an exact identity, '
@@ -245,7 +245,7 @@ def tex_s511(info):
 
 def tex_s57(d):
     b = d['beta_closed_form']
-    body = ['% 41 §5.7 —— beta 闭式 / 限高机制 / R10 不变性（由 gen_41_tables_csv.py 生成）',
+    body = ['% 41 §5.7 -- closed-form beta / ceiling mechanism / R10 invariance (generated by gen_41_tables_csv.py)',
             '\\begin{table}[t]', '\\centering',
             '\\caption{Critical height $h_u^*=z_t/\\beta$ and ceiling squeeze: '
             'feasible UAV-station fraction collapses when the ceiling cuts $h_u^*$.}',
@@ -264,7 +264,7 @@ def tex_s57(d):
     return p
 
 
-# ------------------------------------------------------------- 正本漂移审计
+# ------------------------------------------------------------- master-document drift audit
 _NUM = re.compile(r'-?\d+(?:\.\d+)?')
 
 
@@ -282,11 +282,11 @@ def _section_text(text, start_tag, end_tag):
 
 
 def audit41(path, d):
-    """核对 CSV 的关键数字是否真的写在正本对应小节里（防表/文漂移）。"""
+    """Check whether the key CSV numbers really appear in the matching sections of the master (anti-drift)."""
     if not path or not os.path.isfile(path):
-        return {'status': 'SKIPPED', 'reason': '41 号正本不在本机（目标机常见），降级 INFO'}
+        return {'status': 'SKIPPED', 'reason': 'master document 41 is not on this machine (usual on the target), degrade to INFO'}
     text = open(path, encoding='utf-8').read()
-    for ch in ('\u2212', '\u2013', '\u2014'):        # unicode minus 归一化
+    for ch in ('\u2212', '\u2013', '\u2014'):        # unicode minus normalisation
         text = text.replace(ch, '-')
     s511 = _section_text(text, '### 5.11', '### 5.12')
     s57 = _section_text(text, '### 5.7', '### 5.8')
@@ -296,19 +296,19 @@ def audit41(path, d):
         nonlocal checked
         checked += 1
         if sec is None:
-            return True            # 小节定位失败 → 不误判
+            return True            # section lookup failed -> do not flag
         nums = [float(x) for x in _NUM.findall(sec)]
-        nums += [n / 100.0 for n in nums]        # 正文里可能写成百分数
+        nums += [n / 100.0 for n in nums]        # prose may write them as percentages
         return any(abs(n - v) <= max(TOL, abs(v) * 0.06) for n in nums)
 
-    # §5.11 表格的 20 个格子
+    # the 20 cells of the §5.11 table
     if s511:
-        # 只审计主曲线 L2_bar（其余是新增对照行，正文可能尚未引用，不计为缺失）
+        # audit only the main L2_bar curve (the other rows are new references the prose may not cite yet)
         for r in d['L2_vs_zt']:
             v = r['L2_bar']
             if not present(s511, v):
                 miss.append('§5.11 z_t=%g L2_bar %.4f' % (r['z'], v))
-    # §5.7 正文明确引用的数字
+    # numbers that the §5.7 prose cites explicitly
     if s57:
         quotes = [13.33, 20.0, 0.975, 0.0775, 0.985, 0.655, 0.383,
                   d['invariance']['mean'], d['invariance']['std'],
@@ -322,19 +322,19 @@ def audit41(path, d):
             'missing_in_prose': miss,
         }
         return out
-    return {'status': 'SKIPPED', 'reason': '未在正本中定位到 ### 5.7 / ### 5.11 小节标题'}
+    return {'status': 'SKIPPED', 'reason': 'no ### 5.7 / ### 5.11 section heading found in the master'}
 
 
 # ------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--audit-41', default='', help='41 号正本路径')
+    ap.add_argument('--audit-41', default='', help='path to master document 41')
     ap.add_argument('--no-audit', action='store_true')
     a = ap.parse_args()
 
     if not os.path.isfile(EV_SC):
-        _p('FAIL 未找到金标准证据：%s' % EV_SC)
-        _p('     先跑 s_structcrack_local.py 生成 structcrack_evidence.json')
+        _p('FAIL gold-standard evidence not found: %s' % EV_SC)
+        _p('     run s_structcrack_local.py first to produce structcrack_evidence.json')
         return 1
     os.makedirs(EV, exist_ok=True)
     d = json.load(open(EV_SC, encoding='utf-8'))
@@ -347,48 +347,48 @@ def main():
     t2 = tex_s57(d)
 
     ok = True
-    _p('=== ① 导出两张表 ===')
-    _p('  §5.11 → %s（%d 行 × %d 列）' % (os.path.basename(OUT11), i11['n_rows'], 5))
-    _p('  §5.7  → %s（%d 行，长表 A/B/C 三段）' % (os.path.basename(OUT07), i57['n_rows']))
+    _p('=== (1) export the two tables ===')
+    _p('  §5.11 -> %s (%d rows x %d columns)' % (os.path.basename(OUT11), i11['n_rows'], 5))
+    _p('  §5.7  -> %s (%d rows, long table with sections A/B/C)' % (os.path.basename(OUT07), i57['n_rows']))
 
     _p('')
-    _p('=== ② 重算校验（不是去重跑仿真，是验恒等式）===')
+    _p('=== (2) recomputation check (verify the identity, do not re-run the simulation) ===')
     if i11['max_recompute_drift'] > TOL:
         ok = False
-        _p('  FAIL 舍入漂移 %.2e > 容差 %.0e —— 表里数字不是从同一组 C_A/C_B 算出来的'
+        _p('  FAIL rounding drift %.2e > tolerance %.0e: the table numbers do not come from one set of C_A/C_B'
            % (i11['max_recompute_drift'], TOL))
     else:
-        _p('  PASS L2=1-U 与 envelope 的 C_B / C_bar_A 独立复算一致（最大漂移 %.2e）'
+        _p('  PASS L2=1-U agrees with the independent recomputation from the envelope C_B / C_bar_A (max drift %.2e)'
            % i11['max_recompute_drift'])
     if not i57['beta_all_true']:
         ok = False
-        _p('  FAIL β 网格有档位未通过 gate —— 闭式区间 [%s,%s) 不成立'
+        _p('  FAIL a beta grid level fails the gate: the closed interval [%s,%s) does not hold'
            % (d['beta_interval_claim'][0], d['beta_interval_claim'][1]))
     else:
-        _p('  PASS β %d/%d 档 at_cap_feasible ∧ above_cap_blocked，区间 [%s,%s)'
+        _p('  PASS beta %d/%d levels at_cap_feasible and above_cap_blocked, interval [%s,%s)'
            % (i57['n_beta'], i57['n_beta'], d['beta_interval_claim'][0],
               d['beta_interval_claim'][1]))
     if not i57['ceiling_squeeze_monotone']:
         ok = False
-        _p('  FAIL 限高→可行余量未呈 U 形塌缩，机制 (i) 表不自洽')
+        _p('  FAIL the ceiling does not pinch the feasible margin into a U shape; mechanism (i) is inconsistent')
     else:
-        _p('  PASS 限高挤压缩：z_t=5 %.3f→%.4f→%.3f；z_t=10 %.3f→%.4f→%.3f'
+        _p('  PASS ceiling pinch: z_t=5 %.3f->%.4f->%.3f; z_t=10 %.3f->%.4f->%.3f'
            % (0.975, 0.0775, 0.7125, 0.985, 0.0775, 0.7375))
-    _p('  PASS R10 跨层不变性 max|·|=%.4f' % i57['invariance_max_abs'])
+    _p('  PASS R10 cross-layer invariance max|.|=%.4f' % i57['invariance_max_abs'])
 
     _p('')
-    _p('=== ③ 与 41 号正本的漂移审计 ===')
+    _p('=== (3) drift audit against master document 41 ===')
     p41 = a.audit_41 or next((p for p in DEFAULT_41 if os.path.isfile(p)), '')
     aud = audit41(p41, d) if not a.no_audit else {'status': 'SKIPPED', 'reason': '--no-audit'}
     if aud['status'] == 'SKIPPED':
-        _p('  INFO 跳过：%s' % aud.get('reason', ''))
+        _p('  INFO skipped: %s' % aud.get('reason', ''))
         if p41:
-            _p('       尝试过：%s' % p41)
+            _p('       tried: %s' % p41)
     elif aud['status'] == 'PASS':
-        _p('  PASS %d 个数字全部能在正本对应小节找到（表/文一致）' % aud['checked_values'])
+        _p('  PASS all %d numbers found in the matching sections of the master (table and text agree)' % aud['checked_values'])
     else:
         ok = False
-        _p('  WARN %d/%d 个数字未在正本小节里找到：' % (len(aud['missing_in_prose']),
+        _p('  WARN %d/%d numbers not found in the master sections:' % (len(aud['missing_in_prose']),
                                                      aud['checked_values']))
         for m in aud['missing_in_prose'][:12]:
             _p('       - %s' % m)
@@ -406,9 +406,9 @@ def main():
     }, open(PROV, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     _p('')
     _p('  provenance → %s' % os.path.basename(PROV))
-    _p('  LaTeX 片段 → %s, %s' % (os.path.basename(t1), os.path.basename(t2)))
+    _p('  LaTeX fragments -> %s, %s' % (os.path.basename(t1), os.path.basename(t2)))
     _p('')
-    _p('导出：%s' % ('通过 OK' if ok else '有问题 FAIL'))
+    _p('export: %s' % ('OK' if ok else 'FAILED'))
     return 0 if ok else 1
 
 

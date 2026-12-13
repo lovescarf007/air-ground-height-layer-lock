@@ -1,37 +1,37 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-r"""gen_l3_figures.py —— R3+R10 稿① L3 图像级章节出图（matplotlib / Agg）。
+r"""gen_l3_figures.py -- paper 1 (R3+R10), L3 image-level section figures (matplotlib / Agg).
 
-与既有 gen_figures.py 的分工
+Division of labour with the existing gen_figures.py
 ----------------------------
-gen_figures.py   覆盖 L1 几何级五图（curve a/b/c/d + L2 exact）—— 面向 §5.2
-本脚本          覆盖 L3 图像级四图 —— 面向 §5.3–§5.5 的点名需求：
+gen_figures.py   covers the five L1 geometric figures (curve a/b/c/d + L2 exact) -- for Sec. 5.2
+this script        covers the four L3 image-level figures -- for the named needs of Sec. 5.3-5.5:
 
-  fig_l3_11_clearance_delta.pdf   Figure 3  (L3-11 clearance 扫描 · D3)
-  fig_l3_06_blindband_coupling    Figure ?  (L3-06 盲带 z_t × h_u 耦合)
-  fig_l3_05_second_view           Figure ?  (L3-05 高度分离第二视角 · D5)
-  fig_l3_12_lookup_calib          Figure ?  (L3-12 查表标定 · D2)
+  fig_l3_11_clearance_delta.pdf   Figure 3  (L3-11 clearance sweep, D3)
+  fig_l3_06_blindband_coupling    Figure ?  (L3-06 blind band, z_t x h_u coupling)
+  fig_l3_05_second_view           Figure ?  (L3-05 height-separated second view, D5)
+  fig_l3_12_lookup_calib          Figure ?  (L3-12 lookup calibration, D2)
 
-  fig_x1_delta_vs_zt              X1 主图  (Δ / Δ̄ 随 z_t，按 ceiling 2×3 分面)
-  fig_x1_delta_vs_ceil            X1 主图  (Δ 随 ceiling 的三条 density 曲线 + Δ̄)
-  fig_x1_predicate_scatter        X1 主图  (3600 逐场景 Δrender vs Δgeom + 13 分歧格)
+  fig_x1_delta_vs_zt              X1 main figure  (Delta / Delta-bar vs z_t, faceted by ceiling, 2x3)
+  fig_x1_delta_vs_ceil            X1 main figure  (Delta vs ceiling, three density curves + Delta-bar)
+  fig_x1_predicate_scatter        X1 main figure  (3600 per-scene Delta^render vs Delta^geom + 13 divergent cells)
 
-  后三张对应补齐计划 §3-B：3600 场景的主结果此前一张图都没有，且 $z_t$ 这一维
-  被聚合表折叠掉了。
+  The last three serve completion plan Sec. 3-B: the 3600-scene main result previously had no figure at all,
+  and the $z_t$ dimension had been collapsed away by the aggregate tables.
 
-纪律
+Discipline
 ----
-1) 数字全部来自 results/l3_p5/*.json 与 design_table_r3*.json 的 rows 级
-   原始数据，本脚本不引入任何新模型、不外推未跑过的配置。
-2) 标签一律英文（沿用 gen_figures.py 约定，规避 CJK 字体缺失）。
-3) 凡渲染侧曲线必并列几何侧，且两者用同色系虚实区分 —— 视觉上不允许
-   出现「只见渲染不见几何」的单口径图（对应口径红线）。
-4) 只写 figures/ 与 results/figures/ 两个目录，不覆盖 gen_figures.py 的产物。
+1) Every number comes from the row-level data in results/l3_p5/*.json and design_table_r3*.json;
+   this script introduces no new model and extrapolates to no configuration that has not been run.
+2) All labels are English (the gen_figures.py convention, which avoids missing CJK fonts).
+3) Every rendering-side curve is always accompanied by its geometric counterpart, and the two are
+   separated by line style within one colour family -- a single-basis figure showing rendering but not geometry is not allowed (this is the basis red line).
+4) Only figures/ and results/figures/ are written; gen_figures.py outputs are left untouched.
 
-输出
+Output
 ----
-  ../figures/            （\graphicspath 已指向，供骨架 tex 编译）
-  ../results/figures/ （随包交付）
+  ../figures/            (already on \graphicspath, used when the skeleton tex is compiled)
+  ../results/figures/ (shipped with the package)
 """
 from __future__ import annotations
 
@@ -90,10 +90,10 @@ def load(p):
 
 
 # --------------------------------------------------------------------------- #
-# Figure 3 · L3-11  clearance 扫描与 Δ 不变性（D3）
-#   左轴：Δ(geom) / Δ(render) —— 两条几乎重合，直观坐实"不变"
-#   ⚠ 数据是 extremal Δ（Delta_*_mean），不是非极值 Δ̄ —— 标签必须写 Δ
-#   右轴：可行率 —— 单调下降，解释"不变 Δ 不等于不变代价"
+# Figure 3 - L3-11  clearance sweep and Delta invariance (D3)
+#   left axis: Delta(geom) / Delta(render) -- the two nearly coincide, visual evidence of invariance
+#   warning: the quantity is the extremal Delta (Delta_*_mean), not the non-extremal Delta-bar -- label it Delta
+#   right axis: feasibility rate -- monotonically decreasing, i.e. invariant Delta is not invariant cost
 # --------------------------------------------------------------------------- #
 def fig_l3_11(d11):
     agg = d11["agg"]
@@ -130,8 +130,8 @@ def fig_l3_11(d11):
 
 
 # --------------------------------------------------------------------------- #
-# L3-06  盲带随高度耦合 z_t × h_u
-#   每条曲线一个 h_u，横轴 z_t；实线几何、虚线渲染
+# L3-06  blind band coupled with height, z_t x h_u
+#   one curve per h_u, z_t on the abscissa; solid for geometry, dashed for rendering
 # --------------------------------------------------------------------------- #
 def fig_l3_06(d6):
     grid = d6["grid"]
@@ -159,8 +159,8 @@ def fig_l3_06(d6):
 
 
 # --------------------------------------------------------------------------- #
-# L3-05  高度分离第二视角（D5）
-#   2×2 分面，每面一个 z_t；每面两条曲线（俯视/仰视），横轴 h2
+# L3-05  height-separated second view (D5)
+#   2x2 facets, one z_t per facet; two curves per facet (looking down / looking up), h2 on the abscissa
 # --------------------------------------------------------------------------- #
 def fig_l3_05(d5):
     agg = d5["agg"]
@@ -197,9 +197,9 @@ def fig_l3_05(d5):
 
 
 # --------------------------------------------------------------------------- #
-# L3-12  目标高度层 → 平台配置查表标定（D2）
-#   横轴 z_t；三条曲线：round6 解析列 / 联合几何 / 联合渲染
-#   —— 目视即可看出两口径在高目标处收敛、在低目标处分离（故 D2 不成立）
+# L3-12  target height layer -> platform configuration lookup calibration (D2)
+#   z_t on the abscissa; three curves: round6 analytic column / joint geometric / joint rendering
+#   -- the eye alone shows the two bases converging at high targets and separating at low ones (so D2 fails)
 # --------------------------------------------------------------------------- #
 def fig_l3_12(dt, dtr):
     parse = dt["L2_double_blind_vs_zt"]
@@ -229,45 +229,45 @@ def fig_l3_12(dt, dtr):
 
 
 # --------------------------------------------------------------------------- #
-# X1 主结果三图（3600 场景 / 90 格）—— 补齐计划 §3-B
+# X1 main-result trio (3600 scenes / 90 cells) -- completion plan Sec. 3-B
 #
-#   数据源：results/l3_delta_full/l3_delta_summary.json + 90 份 per-cell CSV
-#   ★ 口径红线：Δ（extremal）与 Δ̄（non-extremal）必须**视觉可分**
-#     （实线 vs 虚线 + 图例点名 extremal/non-extremal），二者绝不互换。
-#   所有数字由 rows/聚合重算，并在 main() 末尾对照 MD_FIX 做机器自检（红线 6）。
+#   source: results/l3_delta_full/l3_delta_summary.json + 90 per-cell CSVs
+#   red line: Delta (extremal) and Delta-bar (non-extremal) must be visually separable
+#     (solid vs dashed plus a legend naming extremal/non-extremal); the two are never interchangeable.
+#   every number is recomputed from rows/aggregates and machine-checked against MD_FIX at the end of main().
 # --------------------------------------------------------------------------- #
 X1_SUM = os.path.join(EV, "l3_delta_full", "l3_delta_summary.json")
 
-# 与 gen_l3_tables.py 的 MD_FIXTURES 同源的硬数字（此处只做复核，不生成内容）
+# hard numbers shared with MD_FIXTURES in gen_l3_tables.py (checked here only, nothing is generated)
 MD_FIX = {
-    "delta_geom_mean": 0.4199,      # md §5.3 定稿
-    "bar_delta_geom_mean": 0.2036,  # P0 修正后新增
+    "delta_geom_mean": 0.4199,      # md Sec. 5.3 final
+    "bar_delta_geom_mean": 0.2036,  # added after the P0 correction
     "bar_delta_neg_cells": 15,
     "gap_gt_0p01_cells": 13,
     "scenes": 3600,
     "cells": 90,
 }
 
-# ---- X2 · L3-10 第二平台站位 h_2 扫描（补齐计划：36 格此前只有表、没有图）----
+# ---- X2 - L3-10 second-platform station h_2 sweep (completion plan: 36 cells had a table but no figure) ----
 X2_SRC = os.path.join(EV, "l3_p4", "l3_p4_h2.json")
 
-# ⚠ 符号含义（与骨架 L227 / table_x2 同源）：$L_2 \equiv 1-U$ 是**双盲占比**，
-#   所以 **越小越好**；$L_2=1$ 是「第二个平台完全白给」的失效态，不是最好。
-#   图上必须写明 "lower is better"，否则视觉方向会被读反。
+# warning, symbol meaning (same source as skeleton L227 / table_x2): $L_2 \equiv 1-U$ is the double-blind share,
+#   so lower is better; $L_2=1$ is the failed state where the second platform adds nothing at all, not the best case.
+#   the figure must state "lower is better", or the visual direction is read backwards.
 X2_UP = r"up-looking $-30^\circ$"
 X2_DOWN = r"down-looking $+55^\circ$"
 
 MD_FIX_X2 = {
-    "scenes": 1440,        # 36 格 × 40 场景
-    "cells": 36,           # 2 朝向 × 9 offset × 2 z_t
+    "scenes": 1440,        # 36 cells x 40 scenes
+    "cells": 36,           # 2 orientations x 9 offsets x 2 z_t
     "per_cell": 40,
-    "down_z10_geom": 0.990,    # md Table X2 死区行（3 位小数）
+    "down_z10_geom": 0.990,    # md Table X2 dead-zone row (3 decimals)
     "down_z10_render": 0.995,
     "up_z10_geom": 0.973,
     "up_z10_render": 0.990,
-    "worst_gap": 0.5833,       # 逐场景最大分歧 @ up / z_t=10
-    "n_nonzero_cells": 4,      # max_abs > 0 的格（全部落在 offset=0）
-    "n_diff_scenes": 8,        # 逐场景两谓词不一致的场景数
+    "worst_gap": 0.5833,       # largest per-scene disagreement @ up / z_t=10
+    "n_nonzero_cells": 4,      # cells with max_abs > 0 (all of them at offset=0)
+    "n_diff_scenes": 8,        # scenes where the two predicates disagree
 }
 
 CHECKS: list[tuple[str, bool, str]] = []
@@ -280,17 +280,17 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 
 
 def _cell_rows(c: dict) -> list[dict]:
-    """读单格 40 行 CSV（相对 round6 根的路径做两级回退）。"""
+    """Read one cell's 40-row CSV (two-level fallback on paths relative to the round6 root)."""
     base = os.path.basename(c["csv"])
     for p in (os.path.join(EV, "l3_delta_full", base), os.path.join(EV, base)):
         if os.path.exists(p):
             with io.open(p, encoding="utf-8") as f:
                 return list(csv.DictReader(f))
-    raise FileNotFoundError("per-cell CSV 未找到: %s" % c["csv"])
+    raise FileNotFoundError("per-cell CSV not found: %s" % c["csv"])
 
 
 def _x1_grouped(summary: dict):
-    """按 (ceiling, z_t) / (ceiling) 分组，返回跨 density 的均值与 min/max 带宽。"""
+    """Group by (ceiling, z_t) / (ceiling); return the mean over density and the min/max band."""
     by_cz, by_c = {}, {}
     for c in summary["cells"]:
         ce, z, dn = float(c["ceiling"]), float(c["z_t"]), c["density"]
@@ -302,10 +302,10 @@ def _x1_grouped(summary: dict):
 
 
 def fig_x1_delta_vs_zt(summary: dict) -> None:
-    r"""Δ 与 Δ̄ 随 $z_t$，按 ceiling 2×3 分面（每条线跨 density 取均值，浅带为 min–max）。
+    r"""Delta and Delta-bar vs $z_t$, faceted by ceiling 2x3 (each line averaged over density, band = min-max).
 
-    这张图的存在理由是：论文核心 claim「目标越高、加一个空中视角的增益越大」
-    此前完全靠 19 行聚合表撑着，$z_t$ 这一维被折叠掉了。
+    This figure is here because the central claim -- the higher the target, the larger the gain from
+    adding one aerial view -- rested entirely on a 19-row aggregate table, with the $z_t$ dimension collapsed.
     """
     by_cz, _ = _x1_grouped(summary)
     ceils = sorted({float(c["ceiling"]) for c in summary["cells"]})
@@ -346,11 +346,11 @@ def fig_x1_delta_vs_zt(summary: dict) -> None:
 
 
 def fig_x1_delta_vs_ceil(summary: dict) -> None:
-    r"""Δ 随 $c_{\rm ceil}$（三条 density 曲线 + Δ̄ 均值虚线）。
+    r"""Delta vs $c_{\rm ceil}$ (three density curves plus a dashed Delta-bar mean).
 
-    两个此前没写进正文的事实：(i) ceiling 效应**非单调** —— 起点近 0，在
-    $c_{\rm ceil}=4$ 跳到峰值后单调下降；(ii) 三条 density 曲线几乎重合
-    （极差 < 0.022）⇒ 机制是几何驱动而非遮挡密度驱动。
+    Two facts not previously in the text: (i) the ceiling effect is non-monotone -- it starts near 0,
+    jumps to a peak at $c_{\rm ceil}=4$ and then falls monotonically; (ii) the three density curves nearly
+    coincide (range < 0.022), so the mechanism is geometric rather than occlusion-density driven.
     """
     by_cz, by_c = _x1_grouped(summary)
     ceils = sorted({float(c["ceiling"]) for c in summary["cells"]})
@@ -371,9 +371,9 @@ def fig_x1_delta_vs_ceil(summary: dict) -> None:
     ax.plot(ceils, bar, "--", color="#2ca02c", lw=1.6, marker="^", ms=4,
             label=r"$\bar\Delta$ (non-extremal, mean)")
 
-    # ⚠ 两个 density 极差口径不同，必须分开写（同名不同聚合口径是历史事故源）：
-    #   per_ceil_dev = 固定 ceiling 时三条 density 曲线的极差之最大值（图上可逐点核对）
-    #   grid_dev     = 对全网格按 density 取均值后的主效应极差（正文 §3-E 引用的那个）
+    # warning: the two density-spread bases differ and must be stated separately (the same name under
+    #   different aggregation is a known source of past incidents):
+    #   per_ceil_dev = largest spread of the three density curves at a fixed ceiling (checkable point by point)
     per_ceil_dev = max(max(spread[j][i] for j in range(len(dens)))
                        - min(spread[j][i] for j in range(len(dens)))
                        for i in range(len(ceils)))
@@ -404,10 +404,10 @@ def fig_x1_delta_vs_ceil(summary: dict) -> None:
 
 
 def fig_x1_predicate_scatter(summary: dict) -> None:
-    r"""3600 个逐场景散点：$\Delta^{\rm render}$ vs $\Delta^{\rm geom}$ + 对角线。
+    r"""3600 per-scene points: $\Delta^{\rm render}$ vs $\Delta^{\rm geom}$ plus the diagonal.
 
-    高亮的是两种谓词真正分歧的格（逐格 mean gap > 0.01）。这些格**全部**落在
-    $z_t\le2$\,m 且多为 medium/dense —— 不是随机噪声，而是"矮目标 × 高遮挡"这一个角。
+    Highlighted are the cells where the two predicates genuinely disagree (per-cell mean gap > 0.01). All of
+    them sit at $z_t\le2$\,m and are mostly medium/dense -- not random noise but one corner: short target, heavy occlusion.
     """
     div_tags = {c["tag"] for c in summary["cells"]
                 if float(c["mean_abs_gap_render_vs_geom"]) > 0.01}
@@ -426,7 +426,7 @@ def fig_x1_predicate_scatter(summary: dict) -> None:
     zmax = max(div_z) if div_z else float("nan")
     fig, (axA, axB) = plt.subplots(1, 2, figsize=(9.0, 3.9))
 
-    # ---- 左：3600 逐场景全量（诚实展示：极值统计量的质量本就集中在 0 与 1）----
+    # ---- left: all 3600 per-scene points (honest view: an extremal statistic concentrates its mass at 0 and 1) ----
     axA.plot([-0.02, 1.02], [-0.02, 1.02], "-", color=GREY, lw=0.9, zorder=1,
              label="identity $\\Delta^{\\rm render}=\\Delta^{\\rm geom}$")
     if keep:
@@ -445,7 +445,7 @@ def fig_x1_predicate_scatter(summary: dict) -> None:
     axA.set_title("all %d scenes (point mass at 0 and 1 is expected\nfor an "
                   "extremal statistic)" % (len(keep) + len(div)), fontsize=9)
 
-    # ---- 右：逐格 mean gap vs z_t —— 分歧集中在哪，一眼看出 ----
+    # ---- right: per-cell mean gap vs z_t -- where the disagreement sits, at a glance ----
     zs = [float(c["z_t"]) for c in summary["cells"]]
     gaps = [float(c["mean_abs_gap_render_vs_geom"]) for c in summary["cells"]]
     ok_z = [z for z, g in zip(zs, gaps) if g <= 0.01]
@@ -471,17 +471,17 @@ def fig_x1_predicate_scatter(summary: dict) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# X2 两图（L3-10 第二平台站位扫描，36 格 × 40 = 1440 场景）
+# X2 duo (L3-10 second-platform station sweep, 36 cells x 40 = 1440 scenes)
 #
-#   ⚠ 方向和 X1 的 Δ **正好相反**：Δ 越大越好，$L_2\equiv 1-U$ 越小越好。
-#     $L_2=1$ 是「第二个平台完全白给」的失效态，不是最好成绩 —— 两张图都必须
-#     在轴标签里写明 (lower is better)，不让读者自己去回忆定义。
-#   ⚠ 同名不同口径（历史事故模式）：这里的 max_abs 是**逐场景最大值**，
-#     而 X1 的 mean_abs_gap_* 是**逐场景均值**；图中标注一律写 per-scene maximum。
-#   所有数字由 rows 重算，硬倒查值放在 MD_FIX_X2 做机器自检（红线 6）。
+#   warning: the direction is the exact opposite of Delta in X1: larger Delta is better, smaller $L_2\equiv 1-U$ is better.
+#     $L_2=1$ is the failed state where the second platform adds nothing, not the best score -- both figures must
+#     say (lower is better) in the axis label, so the reader need not recall the definition.
+#   warning: same name, different basis (a recurring incident pattern): max_abs here is a per-scene maximum,
+#     whereas mean_abs_gap_* in X1 is a per-scene mean; annotations in the figures always read per-scene maximum.
+#   every number is recomputed from the rows; the hard reverse-check values live in MD_FIX_X2 for machine checking.
 # --------------------------------------------------------------------------- #
 def _x2_cells(d: dict) -> dict:
-    """由 rows 重算 36 格（不读 agg），与 gen_l3_tables.table_x2 同口径。"""
+    """Recompute the 36 cells from the rows (never from the aggregate); same basis as gen_l3_tables.table_x2."""
     by: dict = {}
     for r in d["rows"]:
         by.setdefault((r["orient"], round(float(r["offset"]), 3),
@@ -499,12 +499,12 @@ def _x2_cells(d: dict) -> dict:
 
 
 def fig_x2_h2_scan(cells: dict) -> None:
-    r"""X2 主图：双盲占比 $L_2$ 随站位偏移 $h_2-z_t$ 的变化，按 $z_t$ 分面。
+    r"""X2 main figure: the double-blind share $L_2$ against the station offset $h_2-z_t$, faceted by $z_t$.
 
-    这张图兑现此前缺席的三件事：(i) **单侧性** —— down 只在 $h_2>z_t$ 有效、
-    up 只在 $h_2<z_t$ 有效，两条曲线互为镜像；(ii) **死区**是唯一让两臂同时
-    离开平台的 offset；(iii) $z_t=15$\,m 复刻了 $z_t=10$\,m 的形状 —— 而表
-    里只报了 $z_t=10$\,m。
+    This figure delivers three things that were missing: (i) one-sidedness -- down is effective only for
+    $h_2>z_t$ while up is effective only for $h_2<z_t$, the two curves being mirror images; (ii) the dead zone
+    is the only offset that takes both arms off the platform at once; (iii) $z_t=15$\,m reproduces the shape at
+    $z_t=10$\,m -- yet the table only ever reported $z_t=10$\,m.
     """
     offs = sorted({k[1] for k in cells})
     zts = sorted({k[2] for k in cells})
@@ -548,11 +548,11 @@ def fig_x2_h2_scan(cells: dict) -> None:
 
 
 def fig_x2_predicate_consistency(d: dict, cells: dict) -> None:
-    r"""X2 副图：两谓词的分歧**只**发生在重合行，且逐场景几乎处处一致。
+    r"""X2 companion figure: disagreement between the two predicates happens only on the overlap rows,
 
-    左面板给逐格 max_abs（per-scene maximum），右面板给 1440 个逐场景点。
-    之所以两张都要：只看左面板会以为「0.583 的分歧」很大，其实 1440 个场景里
-    只有 8 个在任何一个谓词上不同 —— 这正是该怎么读这两列的关键。
+    and is almost everywhere absent per scene. The left panel gives per-cell max_abs (per-scene maximum),
+    the right panel the 1440 per-scene points. Both are needed: the left panel alone makes the 0.583
+    disagreement look large, yet only 8 of 1440 scenes differ under either predicate -- which is how to read these columns.
     """
     rows = d["rows"]
     same, diff = [], []
@@ -576,7 +576,7 @@ def fig_x2_predicate_consistency(d: dict, cells: dict) -> None:
         ymax = max(ymax, max(vs))
         axA.bar(xs, vs, w, color=col, label=lab)
         if o == "up" and z == 10.0:
-            worst_x = xs[len(offs) // 2]      # offset=0 那一根
+            worst_x = xs[len(offs) // 2]      # the offset=0 bar
     axA.set_xticks(range(len(offs)))
     axA.set_xticklabels(["%g" % o for o in offs])
     axA.set_xlabel(r"station offset $h_2-z_t$ (m)")
@@ -620,7 +620,7 @@ def fig_x2_predicate_consistency(d: dict, cells: dict) -> None:
 
 def main() -> int:
     print("=" * 62)
-    print("稿① L3 章节出图")
+    print("paper 1, L3 section figures")
     print("=" * 62)
 
     need = [os.path.join(P5, "l3_11_clearance_delta.json"),
@@ -629,7 +629,7 @@ def main() -> int:
             DT, DT_RENDER, X1_SUM, X2_SRC]
     miss = [p for p in need if not os.path.exists(p)]
     if miss:
-        print("[ERROR] 证据缺失:")
+        print("[ERROR] missing evidence:")
         for m in miss:
             print("   ", m)
         return 2
@@ -651,7 +651,7 @@ def main() -> int:
     fig_x2_h2_scan(x2cells)
     fig_x2_predicate_consistency(x2doc, x2cells)
 
-    # ---- 自检：图上画出来的量必须与 md 定稿 / X1 表口径一致（红线 6）----
+    # ---- self-check: every plotted quantity must match the md final numbers / the X1 table basis (red line 6) ----
     cells = x1["cells"]
     nscene = sum(len(_cell_rows(c)) for c in cells)
     dg = statistics.mean(float(c["delta_geom"]["mean"]) for c in cells)
@@ -674,24 +674,24 @@ def main() -> int:
                                if float(c["ceiling"]) == ce)
                for ce in sorted({float(c["ceiling"]) for c in cells}))
 
-    check("X1·图 场景点 = 3600", nscene == MD_FIX["scenes"], "got=%d" % nscene)
-    check("X1·图 格数 = 90", len(cells) == MD_FIX["cells"], "got=%d" % len(cells))
-    check("X1·图 mean Δ = 0.4199", round(dg, 4) == MD_FIX["delta_geom_mean"],
+    check("X1 fig: scene points = 3600", nscene == MD_FIX["scenes"], "got=%d" % nscene)
+    check("X1 fig: cells = 90", len(cells) == MD_FIX["cells"], "got=%d" % len(cells))
+    check("X1 fig: mean Delta = 0.4199", round(dg, 4) == MD_FIX["delta_geom_mean"],
           "got=%.6f" % dg)
-    check("X1·图 mean Δ̄ = 0.2036", round(bg, 4) == MD_FIX["bar_delta_geom_mean"],
+    check("X1 fig: mean Delta-bar = 0.2036", round(bg, 4) == MD_FIX["bar_delta_geom_mean"],
           "got=%.6f" % bg)
-    check("X1·图 Δ̄ 负值格数 = 15", nbar_neg == MD_FIX["bar_delta_neg_cells"],
+    check("X1 fig: cells with a negative Delta-bar = 15", nbar_neg == MD_FIX["bar_delta_neg_cells"],
           "got=%d" % nbar_neg)
-    check("X1·图 分歧格数 = 13", ndiv == MD_FIX["gap_gt_0p01_cells"], "got=%d" % ndiv)
-    check("X1·图 分歧格全部 z_t ≤ 2 m", div_z and max(div_z) <= 2.0,
-          "z_t 集=%s" % div_z)
-    check("X1·图 Δ 随 z_t 单调不减",
+    check("X1 fig: divergent cells = 13", ndiv == MD_FIX["gap_gt_0p01_cells"], "got=%d" % ndiv)
+    check("X1 fig: all divergent cells at z_t <= 2 m", div_z and max(div_z) <= 2.0,
+          "z_t set = %s" % div_z)
+    check("X1 fig: Delta non-decreasing in z_t",
           all(zcurve[i] <= zcurve[i + 1] + 1e-9 for i in range(len(zcurve) - 1)),
           "%.4f → %.4f" % (zcurve[0], zcurve[-1]))
-    check("X1·图 ceiling 峰值 = 0.776", round(peak, 3) == 0.776, "got=%.6f" % peak)
-    check("X1·图 density 全网格极差 < 0.022（正文引用口径）", spread < 0.022,
+    check("X1 fig: ceiling peak = 0.776", round(peak, 3) == 0.776, "got=%.6f" % peak)
+    check("X1 fig: whole-grid density spread < 0.022 (the basis cited in the text)", spread < 0.022,
           "grid-level spread=%.6f" % spread)
-    # 与上面**不同**的口径：固定 ceiling 时的最大极差（图上注记的第二个数）
+    # a basis different from the line above: the largest spread at a fixed ceiling (the second note in the figure)
     per_ceil = max(
         max(statistics.mean(float(c["delta_geom"]["mean"]) for c in cells
                             if float(c["ceiling"]) == ce and c["density"] == dn)
@@ -700,20 +700,20 @@ def main() -> int:
                               if float(c["ceiling"]) == ce and c["density"] == dn)
               for dn in ("sparse", "medium", "dense"))
         for ce in sorted({float(c["ceiling"]) for c in cells}))
-    check("X1·图 density 逐 ceiling 最大极差 ≤ 0.065", per_ceil <= 0.065,
-          "per-ceiling max=%.6f（勿与上一条 0.022 混用）" % per_ceil)
+    check("X1 fig: per-ceiling density spread <= 0.065", per_ceil <= 0.065,
+          "per-ceiling max=%.6f (do not confuse with the 0.022 above)" % per_ceil)
 
-    # ---- X2 自检：36 格 / 1440 场景 -------------------------------------- #
-    # ⚠ 方向提醒：$L_2\equiv 1-U$ 是**双盲占比**，越小越好；$L_2=1$ 是失效态。
-    #   这里所有「单调」都是指在**有效半空间内**、随 $|h_2-z_t|$ 增大而下降。
+    # ---- X2 self-check: 36 cells / 1440 scenes --------------------------------- #
+    # warning, direction: $L_2\equiv 1-U$ is the double-blind share, so smaller is better; $L_2=1$ is a failed state.
+    #   every "monotone" below means decreasing in $|h_2-z_t|$ inside the effective half-space.
     f2 = MD_FIX_X2
     x2rows = x2doc["rows"]
-    check("X2·图 场景数 = %d" % f2["scenes"], len(x2rows) == f2["scenes"],
+    check("X2 fig: scenes = %d" % f2["scenes"], len(x2rows) == f2["scenes"],
           "got=%d" % len(x2rows))
-    check("X2·图 格数 = %d" % f2["cells"], len(x2cells) == f2["cells"],
+    check("X2 fig: cells = %d" % f2["cells"], len(x2cells) == f2["cells"],
           "got=%d" % len(x2cells))
     ns = sorted({v["n"] for v in x2cells.values()})
-    check("X2·图 每格 %d 场景" % f2["per_cell"], ns == [f2["per_cell"]],
+    check("X2 fig: %d scenes per cell" % f2["per_cell"], ns == [f2["per_cell"]],
           "got=%s" % ns)
 
     x2dev = 0.0
@@ -724,17 +724,17 @@ def main() -> int:
         x2dev = max(x2dev, abs(c["g"] - float(a["L2_geom_mean"])),
                     abs(c["r"] - float(a["L2_render_mean"])),
                     abs(c["mabs"] - float(a["max_abs"])))
-    check("X2·图 L2 由 rows 重算一致", x2dev <= 1e-4, "max dev=%.2e" % x2dev)
+    check("X2 fig: L2 recomputed from the rows agrees", x2dev <= 1e-4, "max dev=%.2e" % x2dev)
 
     offs2 = sorted({k[1] for k in x2cells})
     zts2 = sorted({k[2] for k in x2cells})
     dz = x2cells[("down", 0.0, 10.0)]
     uz = x2cells[("up", 0.0, 10.0)]
-    check("X2·md down 死区 %.3f/%.3f" % (f2["down_z10_geom"], f2["down_z10_render"]),
+    check("X2 md: down dead zone %.3f/%.3f" % (f2["down_z10_geom"], f2["down_z10_render"]),
           round(dz["g"], 3) == f2["down_z10_geom"]
           and round(dz["r"], 3) == f2["down_z10_render"],
           "got=%.6f/%.6f" % (dz["g"], dz["r"]))
-    check("X2·md up 死区 %.3f/%.3f" % (f2["up_z10_geom"], f2["up_z10_render"]),
+    check("X2 md: up dead zone %.3f/%.3f" % (f2["up_z10_geom"], f2["up_z10_render"]),
           round(uz["g"], 3) == f2["up_z10_geom"]
           and round(uz["r"], 3) == f2["up_z10_render"],
           "got=%.6f/%.6f" % (uz["g"], uz["r"]))
@@ -744,59 +744,59 @@ def main() -> int:
         for off in offs2:
             dn, up = x2cells[("down", off, z)], x2cells[("up", off, z)]
             if off < 0 and dn["g"] < 0.999:
-                bad.append("down z%g off%g=%.4f 应=1" % (z, off, dn["g"]))
+                bad.append("down z%g off%g=%.4f should be 1" % (z, off, dn["g"]))
             if off > 0 and up["g"] < 0.999:
-                bad.append("up z%g off%g=%.4f 应=1" % (z, off, up["g"]))
+                bad.append("up z%g off%g=%.4f should be 1" % (z, off, up["g"]))
             if off > 0 and dn["g"] > 0.95:
-                bad.append("down z%g off%g=%.4f 应显著<1" % (z, off, dn["g"]))
+                bad.append("down z%g off%g=%.4f should be well below 1" % (z, off, dn["g"]))
             if off < 0 and up["g"] > 0.95:
-                bad.append("up z%g off%g=%.4f 应显著<1" % (z, off, up["g"]))
-    check("X2·图 D6 单侧性（36/36 格）", not bad, "违例=%s" % (bad or "无"))
+                bad.append("up z%g off%g=%.4f should be well below 1" % (z, off, up["g"]))
+    check("X2 fig: one-sidedness D6 (36/36 cells)", not bad, "violations=%s" % (bad or "none"))
 
     mono, mdet = True, []
     for z in zts2:
         for o, sgn in (("down", 1), ("up", -1)):
             seq = [x2cells[(o, off, z)]["g"] for off in offs2
                    if (off > 0 if sgn > 0 else off < 0)]
-            seq = seq if sgn > 0 else seq[::-1]      # 由近及远（|offset| 递增）
+            seq = seq if sgn > 0 else seq[::-1]      # near to far (|offset| increasing)
             okv = all(seq[i] >= seq[i + 1] - 1e-9 for i in range(len(seq) - 1))
             mono = mono and okv
             mdet.append("%s/z%g=%s" % (o, z, "mono" if okv else "NOT"))
-    check("X2·图 有效半空间内 $L_2$ 单调下降（4/4）", mono, " ".join(mdet))
+    check("X2 fig: $L_2$ decreasing inside the effective half-space (4/4)", mono, " ".join(mdet))
 
     nzc = sum(1 for v in x2cells.values() if v["mabs"] > 0)
     nzoff = sorted({k[1] for k, v in x2cells.items() if v["mabs"] > 0})
-    check("X2·图 分歧格 = %d 且全部 offset=0" % f2["n_nonzero_cells"],
+    check("X2 fig: divergent cells = %d, all at offset=0" % f2["n_nonzero_cells"],
           nzc == f2["n_nonzero_cells"] and nzoff == [0.0],
-          "格数=%d offset 集=%s" % (nzc, nzoff))
+          "cells=%d offset set=%s" % (nzc, nzoff))
     wk = max(x2cells.items(), key=lambda t: t[1]["mabs"])
-    check("X2·图 最差分歧 = %.4f @ up/$z_t$=10" % f2["worst_gap"],
+    check("X2 fig: worst disagreement = %.4f @ up/$z_t$=10" % f2["worst_gap"],
           round(wk[1]["mabs"], 4) == f2["worst_gap"]
           and wk[0][0] == "up" and wk[0][2] == 10.0,
           "got=%.6f @ %s/off%g/z%g" % (wk[1]["mabs"], wk[0][0], wk[0][1], wk[0][2]))
     ndfs = sum(1 for r in x2rows
                if abs(float(r["L2_render"]) - float(r["L2_geom"])) > 1e-9)
-    check("X2·图 逐场景偏离 = %d" % f2["n_diff_scenes"],
+    check("X2 fig: per-scene deviations = %d" % f2["n_diff_scenes"],
           ndfs == f2["n_diff_scenes"], "got=%d" % ndfs)
     fea = all(bool(r["feasible"]) for r in x2rows)
     cei = sorted({float(r["ceiling"]) for r in x2rows})
-    check("X2·图 可行性门不绑定（ceiling 恒 40 且 feasible 全 True）",
+    check("X2 fig: feasibility gate not binding (ceiling always 40, feasible all True)",
           fea and cei == [40.0], "ceiling=%s feasible_all=%s" % (cei, fea))
-    # z_t=15 与 z_t=10 的差别随 |offset| 增大而消失（图中两面板同形状的定量版）
+    # the z_t=15 versus z_t=10 difference vanishes as |offset| grows (the quantitative twin of the identical panels)
     gapdiff = [x2cells[("down", off, 15.0)]["g"] - x2cells[("down", off, 10.0)]["g"]
                for off in offs2 if off > 0]
-    check("X2·图 $z_t$ 间差异随 $|h_2-z_t|$ 缩小（down 臂）",
+    check("X2 fig: $z_t$ difference shrinks with $|h_2-z_t|$ (down arm)",
           all(gapdiff[i] >= gapdiff[i + 1] - 1e-9 for i in range(len(gapdiff) - 1))
           and gapdiff[0] > 0, "Δ=%.4f→%.4f" % (gapdiff[0], gapdiff[-1]))
 
     print()
-    print("输出目录:")
-    print("  ", os.path.abspath(OUT_TEX), "  (tex \\graphicspath)")  # figtext-ok（终端提示里提到的 tex 命令，不上图）
-    print("  ", os.path.abspath(OUT_PKG), "  (随包交付)")
+    print("output directories:")
+    print("  ", os.path.abspath(OUT_TEX), "  (tex \\graphicspath)")  # figtext-ok (a tex command in a terminal message, never drawn)
+    print("  ", os.path.abspath(OUT_PKG), "  (shipped with the package)")
     print()
     print("-" * 62)
     nok = sum(1 for _, o, _ in CHECKS if o)
-    print("自检: %d/%d PASS" % (nok, len(CHECKS)))
+    print("self-check: %d/%d PASS" % (nok, len(CHECKS)))
     for n, o, d in CHECKS:
         print("  %s %-34s %s" % ("[OK]  " if o else "[FAIL]", n, d))
     return 0 if nok == len(CHECKS) else 1

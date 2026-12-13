@@ -1,5 +1,5 @@
 {
-  "_doc": "稿① L3 章节四张表的来源登记（Table 3/6/7/12）",
+  "_doc": "Provenance register for the four L3 tables of Paper I (Tables 3/6/7/12)",
   "generator": "gen_l3_tables.py",
   "tolerance": 5e-05,
   "sources": {
@@ -33,12 +33,12 @@
   ],
   "checks": [
     {
-      "name": "X1 全格由 rows 重算一致",
+      "name": "X1 every cell recomputed from rows agrees",
       "pass": true,
       "detail": "max dev=5.00e-07"
     },
     {
-      "name": "X1 自验 3600/3600",
+      "name": "X1 self-check 3600/3600",
       "pass": true,
       "detail": "self_check ok/n"
     },
@@ -53,114 +53,114 @@
       "detail": "got=0.419302 md=0.4193"
     },
     {
-      "name": "X1·md 平均 gap",
+      "name": "X1.md mean gap",
       "pass": true,
       "detail": "got=0.004356 md=0.0044"
     },
     {
-      "name": "X1·md 最大 gap",
+      "name": "X1.md max gap",
       "pass": true,
       "detail": "got=0.056944 md=0.0569"
     },
     {
-      "name": "X1·md 饱和格数",
+      "name": "X1.md saturated cells",
       "pass": true,
       "detail": "got=21 md=21"
     },
     {
-      "name": "X1·md gap>0.01 格数",
+      "name": "X1.md cells with gap>0.01",
       "pass": true,
       "detail": "got=13 md=13"
     },
     {
-      "name": "X1·md CI 不含 0 格数",
+      "name": "X1.md cells whose CI excludes 0",
       "pass": true,
       "detail": "got=64 md=64"
     },
     {
-      "name": "X1 最大 gap 所在格",
+      "name": "X1 cell holding the largest gap",
       "pass": true,
       "detail": "got=c6_dense_z2"
     },
     {
-      "name": "X1·Δ̄geom 均值",
+      "name": "X1.Δbar_geom mean",
       "pass": true,
       "detail": "got=0.203585 md=0.2036"
     },
     {
-      "name": "X1·Δ̄render 均值",
+      "name": "X1.Δbar_render mean",
       "pass": true,
       "detail": "got=0.203892 md=0.2039"
     },
     {
-      "name": "X1·Δ̄geom 负值格数",
+      "name": "X1.Δbar_geom negative-cell count",
       "pass": true,
       "detail": "got=15 md=15"
     },
     {
-      "name": "X1·|Δ−Δ̄|>0.01 格数",
+      "name": "X1.|Δ-Δbar|>0.01 cell count",
       "pass": true,
       "detail": "got=71 md=71"
     },
     {
-      "name": "X1·Δ 与 Δ̄ 逐格从不相等（不可互换）",
+      "name": "X1.Δ and Δbar never equal cell by cell (not interchangeable)",
       "pass": true,
-      "detail": "相等格数=0（Δ−Δ̄ 最大 0.7856）"
+      "detail": "equal cells=0 (largest Δ-Δbar 0.7856)"
     },
     {
-      "name": "X1·Δ̄ 取值域合法 [-1,1]",
+      "name": "X1.Δbar stays within [-1,1]",
       "pass": true,
       "detail": "[-0.0250, 0.6518]"
     },
     {
-      "name": "X1·Δ̄ 两谓词跨层一致（格均值）",
+      "name": "X1.Δbar two predicates agree across layers (cell mean)",
       "pass": true,
       "detail": "max |Δ̄r−Δ̄g|=0.0337"
     },
     {
-      "name": "X1·Δ̄ 与 envelope 侧逐格一致",
+      "name": "X1.Δbar agrees with the envelope side cell by cell",
       "pass": true,
       "detail": "n=90 max dev=0.00e+00"
     },
     {
-      "name": "X1·Δ̄ 负值仅出现在 c_ceil=0",
+      "name": "X1.Δbar is negative only at c_ceil=0",
       "pass": true,
-      "detail": "负值 ceiling 集=[0.0]"
+      "detail": "negative ceiling set=[0.0]"
     },
     {
-      "name": "X1·L3-03 显著集 rows↔summary 一致",
+      "name": "X1.L3-03 significant set rows vs summary agree",
       "pass": true,
       "detail": "rows=40 summary=40"
     },
     {
-      "name": "X1·L3-03 符号检验显著格数",
+      "name": "X1.L3-03 cells significant under the sign test",
       "pass": true,
       "detail": "got=40 md=40"
     },
     {
-      "name": "X1·L3-03 geom=render 同集",
+      "name": "X1.L3-03 geom and render give the same set",
       "pass": true,
-      "detail": "geom=40 render=40 差集=∅"
+      "detail": "geom=40 render=40 difference=∅"
     },
     {
-      "name": "X1·L3-03 符号检验 ⊂ CI",
+      "name": "X1.L3-03 sign test subset of CI",
       "pass": true,
       "detail": "|sig\\CI|=0 |CI\\sig|=24"
     },
     {
-      "name": "X1·L3-03 Δgeom 非负（Prop. bias 适用范围）",
+      "name": "X1.L3-03 Δgeom non-negative (Prop. bias scope)",
       "pass": true,
-      "detail": "负值格数=0"
+      "detail": "negative cells=0"
     },
     {
-      "name": "X4·附录 CSV = X1 CSV 逐字节（无第二计算路径）",
+      "name": "X4 appendix CSV equals X1 CSV byte for byte (no second computation path)",
       "pass": true,
       "detail": "x1=56523722690c app=56523722690c"
     },
     {
-      "name": "X4·网格完整（18 组 × 5 个 $z_t$ = 90）",
+      "name": "X4 grid complete (18 groups x 5 $z_t$ levels = 90)",
       "pass": true,
-      "detail": "组数=18 z_t档=5 行数=90"
+      "detail": "groups=18 z_t levels=5 rows=90"
     },
     {
       "name": "X4·flag saturated",
@@ -183,32 +183,32 @@
       "detail": "got=40 md=40"
     },
     {
-      "name": "X4·分歧格全部落在 $z_t\\le2$ m",
+      "name": "X4 divergent cells all at $z_t\\le2$ m",
       "pass": true,
       "detail": "n=13 max z_t=2"
     },
     {
-      "name": "X4·Δ 与 Δ̄ 逐行从不相等（90/90）",
+      "name": "X4 Δ and Δbar never equal row by row (90/90)",
       "pass": true,
-      "detail": "相等行数=0"
+      "detail": "equal rows=0"
     },
     {
-      "name": "X4·Δ 逐组单调**不成立**（7/18 组违例；仅聚合均值可主张单调）",
+      "name": "X4 Δ is **not** monotone per group (7/18 groups violate; only the aggregate mean may be claimed)",
       "pass": true,
-      "detail": "违例组=c0/medium, c8/dense, c12/medium, c12/sparse, c20/dense, c20/medium, c20/sparse"
+      "detail": "violating groups=c0/medium, c8/dense, c12/medium, c12/sparse, c20/dense, c20/medium, c20/sparse"
     },
     {
-      "name": "X4·Δ 面板级单调（单 ceiling 跨 density）3/6",
+      "name": "X4 Δ monotone at panel level (single ceiling across density) 3/6",
       "pass": true,
-      "detail": "非单调面板=c0, c12, c20"
+      "detail": "non-monotone panels=c0, c12, c20"
     },
     {
-      "name": "X4·Δ 聚合均值随 $z_t$ 单调",
+      "name": "X4 Δ aggregate mean monotone in $z_t$",
       "pass": true,
       "detail": "0.0775 0.1178 0.4041 0.6792 0.8208"
     },
     {
-      "name": "X2 L2 / max_abs 由 rows 重算一致",
+      "name": "X2 L2 / max_abs recomputed from rows agree",
       "pass": true,
       "detail": "max dev=5.00e-05"
     },
@@ -233,12 +233,12 @@
       "detail": "got=0.989583 md=0.9900"
     },
     {
-      "name": "X2 D6·两侧只在各自半空间有效",
+      "name": "X2 D6 both sides valid only in their own half-space",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "X3 UAV2 独有贡献由 rows 重算一致",
+      "name": "X3 UAV2 unique contribution recomputed from rows agrees",
       "pass": true,
       "detail": "max dev=4.16e-05"
     },
@@ -253,52 +253,52 @@
       "detail": "got=0.401042 md=0.4010"
     },
     {
-      "name": "X3 D5·计入格全部通过",
+      "name": "X3 D5 every counted cell passes",
       "pass": true,
       "detail": "2/2"
     },
     {
-      "name": "X3 caveat·上视低于同高镜像",
+      "name": "X3 caveat upward view below its same-height mirror",
       "pass": true,
       "detail": "['0.0576<0.1292', '0.0146<0.0410']"
     },
     {
-      "name": "T3 Δ 均值由 rows 重算一致",
+      "name": "T3 mean Δ recomputed from rows agrees",
       "pass": true,
       "detail": "max dev=2.91e-05"
     },
     {
-      "name": "T3 可行率由 rows 重算一致",
+      "name": "T3 feasibility fraction recomputed from rows agrees",
       "pass": true,
       "detail": "max dev=4.87e-05"
     },
     {
-      "name": "T3 D3·L2 跨 clearance 不变",
+      "name": "T3 D3.L2 invariant across clearance",
       "pass": true,
       "detail": "recomputed=True recorded=True"
     },
     {
-      "name": "T3 D3·可行率单调下降",
+      "name": "T3 D3.feasibility fraction monotone decreasing",
       "pass": true,
       "detail": "recomputed=True recorded=True"
     },
     {
-      "name": "T6 uav2_unique / blind 由 rows 重算一致",
+      "name": "T6 uav2_unique / blind recomputed from rows agree",
       "pass": true,
       "detail": "max dev=4.72e-05"
     },
     {
-      "name": "T7 blind 由 rows 重算一致",
+      "name": "T7 blind recomputed from rows agrees",
       "pass": true,
       "detail": "max dev=4.72e-05"
     },
     {
-      "name": "T12 三列轴 z_t 对齐",
+      "name": "T12 the three column axes z_t are aligned",
       "pass": true,
       "detail": "parse=[0.3, 2.0, 5.0, 10.0, 15.0] geom=[0.3, 2.0, 5.0, 10.0, 15.0] render=[0.3, 2.0, 5.0, 10.0, 15.0]"
     },
     {
-      "name": "T12 max_abs(render vs geom) 复算相符",
+      "name": "T12 max_abs(render vs geom) recomputes to the registered value",
       "pass": true,
       "detail": "recomputed=0.0268 recorded=0.0268"
     },
@@ -308,12 +308,12 @@
       "detail": "n_clearance=11 L2_render_all_1.0=True"
     },
     {
-      "name": "P4·L3-04 feas 端点 0.3187->0.2687 (z=10)",
+      "name": "P4.L3-04 feas end points 0.3187->0.2687 (z=10)",
       "pass": true,
       "detail": "recomputed=0.3187->0.2687"
     },
     {
-      "name": "P4·L3-04 feas 随 clearance 单调降 (z=10)",
+      "name": "P4.L3-04 feas falls monotonically with clearance (z=10)",
       "pass": true,
       "detail": "0.3187->0.2687"
     },
@@ -323,22 +323,22 @@
       "detail": "n_clearance=11 L2_render_all_1.0=True"
     },
     {
-      "name": "P4·L3-04 feas 端点 0.3208->0.2812 (z=15)",
+      "name": "P4.L3-04 feas end points 0.3208->0.2812 (z=15)",
       "pass": true,
       "detail": "recomputed=0.3208->0.2812"
     },
     {
-      "name": "P4·L3-04 feas 随 clearance 单调降 (z=15)",
+      "name": "P4.L3-04 feas falls monotonically with clearance (z=15)",
       "pass": true,
       "detail": "0.3208->0.2812"
     },
     {
-      "name": "P4·L3-08 pitch 全档 L2=1.0 (z=10)",
+      "name": "P4.L3-08 pitch L2=1.0 at every offset (z=10)",
       "pass": true,
       "detail": "n_pitch=5 range=35-75"
     },
     {
-      "name": "P4·L3-08 pitch 全档 L2=1.0 (z=15)",
+      "name": "P4.L3-08 pitch L2=1.0 at every offset (z=15)",
       "pass": true,
       "detail": "n_pitch=5 range=35-75"
     }
@@ -425,13 +425,13 @@
         0.288671,
         0.179518
       ],
-      "note": "聚合层面的 z_t 单调是本稿的主张口径；逐组层面 7/18 组违例，不得过度声明"
+      "note": "Monotonicity at the aggregate level is what the paper claims; 7/18 groups violate it at group level and must not be over-claimed"
     }
   },
   "red_lines": [
-    "红线6: 主表数字全部由 rows 级原始证据重算导出, 未手打",
-    "口径红线: L3-12 解析列(独立近似) 与 渲染层复核列(联合) 分列隔离, 不混排",
-    "双口径同报: 凡渲染侧数值必并列几何侧",
-    "★P0 口径红线: Δ(Eq.eq:delta, 极值) 与 Δ̄(Eq.eq:bardelta, 非极值) 分列共存、绝不可互换; 非负性仅适用于 Δ, 不得外推到 Δ̄(实测 15 格为负)"
+    "red line 6: all main-table numbers recomputed from row-level evidence, never typed",
+    "convention red line: L3-12 parsed (independent approximation) and render-checked (joint) stay apart",
+    "both conventions reported: a render-side number always sits beside its geometric counterpart",
+    "P0 convention red line: Δ (Eq.eq:delta, extremal) and Δbar (Eq.eq:bardelta, non-extremal) coexist in separate columns, never interchangeable; non-negativity applies to Δ only, not Δbar (15 cells negative)"
   ]
 }

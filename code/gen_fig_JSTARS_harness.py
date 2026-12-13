@@ -1,33 +1,33 @@
 # -*- coding: utf-8 -*-
 r"""
-gen_fig_JSTARS_harness.py —— 稿① JSTARS 双栏通栏版「harness 流程图」
+gen_fig_JSTARS_harness.py -- paper 1, JSTARS two-column full-width harness flow figure
 
-与 03_structcrack/gen_fig_J15_harness.py 的分工
+Division of labour with 03_structcrack/gen_fig_J15_harness.py
 ----------------------------------------------
-  旧脚本 → figures/fig_harness_flow.pdf    49 页骨架用，画布 12.2x6.95 in
-  本脚本 → figures/fig_jstars_harness.pdf  JSTARS 压缩版用，画布 7.16x4.25 in
+  old script -> figures/fig_harness_flow.pdf    for the 49-page skeleton, canvas 12.2x6.95 in
+  this script -> figures/fig_jstars_harness.pdf for the compressed JSTARS version, canvas 7.16x4.25 in
 
-  旧图物理宽 11.24 in 塞进 3.455 in 单栏 ⇒ 缩放 0.31 ⇒ 6.9 pt 印成 2.1 pt。
-  本版改为**通栏**（\textwidth = 7.16 in）并按 7.16 in 直出，缩放系数 1.0。
+  the old figure was 11.24 in wide and went into a 3.455 in single column => scale 0.31 => 6.9 pt printed at 2.1 pt.
+  this version goes full width (\textwidth = 7.16 in) and renders at 7.16 in directly, scale factor 1.0.
 
-★ 反手写铁律（与旧脚本完全一致，一条不放松）
+* no-hand-written-numbers rule (identical to the old script, nothing relaxed)
 --------------------------------------------
-1. 谓词清单用 ast 从 see_uav / see_ugv 源码解析，**不手写**。
-   `if naive: return True` 的位置决定「共享 / ours-only」分界，也是解析出来的。
-   判据短标签按条件源码特征匹配，**匹配不上即 FAIL**（代码改了图会报错）。
-2. 所有常量（d_max / UAV_H_MIN / 死区半宽 / FOV / pitch）从模块 import 取。
-3. 调用计数、ugv_wiring 状态从 summary.json 的 provenance 取。
-4. 规模（cells/场景、候选数）用同一 seed 现场生成统计，不抄旧数。
+1. The predicate list is parsed from the see_uav / see_ugv source with ast -- never written by hand.
+   The position of `if naive: return True` decides the shared / ours-only split, and is parsed too.
+   Short labels for the conditions are matched on source features; a failed match is a FAIL (edit the code and the figure errors out).
+2. Every constant (d_max / UAV_H_MIN / dead-zone half-width / FOV / pitch) is imported from the module.
+3. Call counts and the ugv_wiring state come from the provenance block of summary.json.
+4. Scales (cells/scenes, candidate counts) are drawn on the spot with the same seed, never copied from old numbers.
 
-★ 本版相对旧脚本的三处改动
+* three changes against the old script
 --------------------------
-(i)  画布 7.16x4.25 in，字号全部抬到 >=8 pt（IEEE 下限）。
-(ii) (b) 的 note 列由长句压成短码（如 "$|h_2-z_c|<\Delta h^*$ out"
-     -> "dh*"）。3.35 in 宽的半栏放不下「标签 + 长句 + 两列开关」四元组。
-(iii) 旧脚本底部 5 行 7.2 pt 脚注删掉，只留 1 行 8 pt；其余文字移入 caption。
-      理由：5 行 x 7.2 pt 在 7.16 in 宽下要 8.2 in，会直接撑爆画布。
+(i)   canvas 7.16x4.25 in, every font size raised to >=8 pt (the IEEE floor).
+(ii) the note column of (b) is squeezed from sentences into short codes (e.g. "$|h_2-z_c|<\Delta h^*$ out"
+     -> "dh*"). A 3.35 in half column cannot hold the four-tuple of label + sentence + two switch columns.
+(iii) the five-line 7.2 pt footnote at the bottom of the old script is gone, leaving one line at 8 pt; the rest moved into the caption.
+      Reason: five lines at 7.2 pt need 8.2 in at 7.16 in width, which blows the canvas apart.
 
-落点：§V-A \ref{sec:exp:harness}。自校验 FAIL 即 exit(1)。
+Landing point: Sec. V-A \ref{sec:exp:harness}. A failed self-check exits with 1.
 """
 import ast
 import csv
@@ -61,7 +61,7 @@ SCRIPT = os.path.join(HERE, "s_compare_baselines.py")
 SUMMARY = _D("compare_baselines", "summary.json")
 
 sys.path.insert(0, HERE)
-import s_compare_baselines as H          # noqa: E402  有 __main__ 守卫，import 安全
+import s_compare_baselines as H          # has a __main__ guard, safe to import
 
 AX_TXT = "#2C3E50"
 AX_SUB = "#5A6C7D"
@@ -73,11 +73,11 @@ C_SHARED = "#4A5568"
 C_GHOST = "#8A97A3"
 C_EDGE = "#8A97A3"
 
-# ---- 画布与字号（通栏 7.16 in 直出 ⇒ 缩放系数 1.0）----
+# ---- canvas and font sizes (full width 7.16 in straight out => scale factor 1.0) ----
 FIG_W, FIG_H = 7.16, 4.25
-FS_T = 8.5    # 框标题 / 面板标题
-FS_B = 8.0    # 正文与标签
-FS_N = 8.0    # note 列
+FS_T = 8.5    # box titles / panel titles
+FS_B = 8.0    # body text and labels
+FS_N = 8.0    # note column
 
 FAILS = []
 
@@ -91,13 +91,13 @@ def ck(name, ok, detail=""):
 
 
 # --------------------------------------------------------------------------- #
-# ① 从源码解析谓词（ast，不手写）
+# (1) parse the predicates from source (ast, never by hand)
 # --------------------------------------------------------------------------- #
 SRC = io.open(SCRIPT, encoding="utf-8").read()
 SRCLINES = SRC.splitlines()
 TREE = ast.parse(SRC)
 FUNCS = {n.name: n for n in TREE.body if isinstance(n, ast.FunctionDef)}
-ck("源码含 see_uav / see_ugv", "see_uav" in FUNCS and "see_ugv" in FUNCS,
+ck("source contains see_uav / see_ugv", "see_uav" in FUNCS and "see_ugv" in FUNCS,
    "funcs=%d" % len(FUNCS))
 
 
@@ -113,7 +113,7 @@ def _first_ret(body):
 
 
 def parse_predicates(fname):
-    """按源码顺序抽出顶层判据 -> [(kind, cond, ret, lineno, tag)]"""
+    """Extract the top-level conditions in source order -> [(kind, cond, ret, lineno, tag)]"""
     out = []
     for st in FUNCS[fname].body:
         if isinstance(st, ast.If):
@@ -125,7 +125,7 @@ def parse_predicates(fname):
 
 
 def tag_of(lineno):
-    """取该行行尾注释里的铁事实编号，如 '# A4 限高硬边界' -> 'A4'"""
+    """Take the iron-fact tag out of the trailing comment on that line, e.g. '# A4 height-cap hard boundary' -> 'A4'"""
     ln = SRCLINES[lineno - 1]
     m = [t for t in ("A2", "A3", "A4", "A5") if ("# " + t) in ln]
     return m[0] if m else ""
@@ -133,12 +133,12 @@ def tag_of(lineno):
 
 PRED_UAV = parse_predicates("see_uav")
 PRED_UGV = parse_predicates("see_ugv")
-ck("see_uav 判据数 = 7", len(PRED_UAV) == 7, "got=%d" % len(PRED_UAV))
-ck("see_ugv 判据数 = 5", len(PRED_UGV) == 5, "got=%d" % len(PRED_UGV))
+ck("see_uav predicate count = 7", len(PRED_UAV) == 7, "got=%d" % len(PRED_UAV))
+ck("see_ugv predicate count = 5", len(PRED_UGV) == 5, "got=%d" % len(PRED_UGV))
 
 
 def split_by_naive(pred):
-    """naive 早退之前的判据两方共享，之后的仅 ours 启用"""
+    """Conditions before the naive early return are shared; those after belong to ours only."""
     for i, (kind, cond, ret, ln) in enumerate(pred):
         if kind == "if" and cond.strip() == "naive" and ret.strip() == "True":
             return i
@@ -147,14 +147,14 @@ def split_by_naive(pred):
 
 IDX_UAV = split_by_naive(PRED_UAV)
 IDX_UGV = split_by_naive(PRED_UGV)
-ck("see_uav 内存在 naive 早退", IDX_UAV >= 0, "idx=%d" % IDX_UAV)
-ck("see_ugv 内存在 naive 早退", IDX_UGV >= 0, "idx=%d" % IDX_UGV)
-ck("naive 早退前有共享判据（两侧 >= 2 条）", IDX_UAV >= 2 and IDX_UGV >= 2,
+ck("see_uav contains the naive early return", IDX_UAV >= 0, "idx=%d" % IDX_UAV)
+ck("see_ugv contains the naive early return", IDX_UGV >= 0, "idx=%d" % IDX_UGV)
+ck("shared conditions precede the naive early return (>= 2 on both sides)", IDX_UAV >= 2 and IDX_UGV >= 2,
    "uav=%d ugv=%d" % (IDX_UAV, IDX_UGV))
 
 # --------------------------------------------------------------------------- #
-# ② 判据 -> 图内短标签（按条件源码特征匹配；匹配不上即 FAIL）
-#    note 列在本版压成短码：3.35 in 半栏放不下「标签 + 长句 + 两列开关」
+# (2) condition -> short label inside the figure (matched on source features; a failed match is a FAIL)
+#    the note column is squeezed into short codes here: a 3.35 in half column cannot hold label + sentence + two switch columns
 # --------------------------------------------------------------------------- #
 def label_for(cond, tag, who):
     c = cond.replace(" ", "")
@@ -184,10 +184,10 @@ for who, pred, idx in (("uav", PRED_UAV, IDX_UAV), ("ugv", PRED_UGV, IDX_UGV)):
     for i, (kind, cond, ret, ln) in enumerate(pred):
         lab, note = label_for(cond, tag_of(ln), who)
         if lab is None:
-            ck("判据标签可识别", False, "未识别条件: %s" % cond)
+            ck("condition label recognisable", False, "unrecognised condition: %s" % cond)
             lab, note = cond, ""
         if i == idx:
-            ours_on, naive_on = False, True     # 基线在此处直接声称覆盖
+            ours_on, naive_on = False, True     # the baseline claims coverage right here
             kindrow = "exit"
         elif i < idx:
             ours_on, naive_on = True, True
@@ -199,31 +199,31 @@ for who, pred, idx in (("uav", PRED_UAV, IDX_UAV), ("ugv", PRED_UGV, IDX_UGV)):
                          naive=naive_on, kind=kindrow, tag=tag_of(ln),
                          ret=ret))
 
-ck("矩阵行数 = 12（UAV 7 + UGV 5）", len(ROWS) == 12, "got=%d" % len(ROWS))
+ck("matrix rows = 12 (UAV 7 + UGV 5)", len(ROWS) == 12, "got=%d" % len(ROWS))
 _tags = set(r["tag"] for r in ROWS)
-ck("ours-only 判据覆盖 A2 / A3 / A4",
+ck("ours-only conditions cover A2 / A3 / A4",
    {"A2", "A3", "A4"} <= _tags, "tags=%s" % sorted(t for t in _tags if t))
-ck("每条 ours-only 判据 naive 均为关",
+ck("every ours-only condition is switched off under naive",
    all((r["naive"] is False) for r in ROWS if r["kind"] == "ours"))
 
 # --------------------------------------------------------------------------- #
-# ③ 常量 / 规模 / 调用计数（全部现算）
+# (3) constants / scales / call counts (all computed here)
 # --------------------------------------------------------------------------- #
 SUM = json.load(io.open(SUMMARY, encoding="utf-8"))
 PROV = SUM.get("provenance", {})
 CALL_UAV = int(PROV.get("predicate_calls", {}).get("see_uav", 0))
 CALL_UGV = int(PROV.get("predicate_calls", {}).get("see_ugv", 0))
-ck("两条平台分支均已接线（调用数 > 0）", CALL_UAV > 0 and CALL_UGV > 0,
+ck("both platform branches are wired (call count > 0)", CALL_UAV > 0 and CALL_UGV > 0,
    "see_uav=%d  see_ugv=%d" % (CALL_UAV, CALL_UGV))
-ck("provenance 记录 ugv 接线已修复",
+ck("provenance records the ugv wiring fix",
    "fixed" in str(PROV.get("ugv_wiring", "")), str(PROV.get("ugv_wiring")))
-ck("provenance 记录 feasibility_gate 未调用",
+ck("provenance records that feasibility_gate is never called",
    "never-invoked" in str(PROV.get("feasibility_gate", "")),
    str(PROV.get("feasibility_gate")))
 
-ck("is_uav_cand: UGV 高度判为 UGV", H.is_uav_cand([0, 0, H.UGV_H]) is False,
+ck("is_uav_cand: a UGV height is classed as UGV", H.is_uav_cand([0, 0, H.UGV_H]) is False,
    "UGV_H=%.2f" % H.UGV_H)
-ck("is_uav_cand: 全部 UAV 高度层判为 UAV",
+ck("is_uav_cand: every UAV height layer is classed as UAV",
    all(H.is_uav_cand([0, 0, h]) for h in H.UAV_HS if h >= H.UAV_H_MIN),
    "layers=%d" % len([h for h in H.UAV_HS if h >= H.UAV_H_MIN]))
 
@@ -234,7 +234,7 @@ for _ in range(H.N_SCENES):
     _ncells.append(len(_c))
 C_MIN, C_MAX = min(_ncells), max(_ncells)
 C_MEAN = sum(_ncells) / float(len(_ncells))
-ck("场景数 = %d，每场景目标 %d" % (H.N_SCENES, H.N_TARGETS),
+ck("scenes = %d, targets per scene %d" % (H.N_SCENES, H.N_TARGETS),
    len(_ncells) == H.N_SCENES, "cells min/max/mean=%d/%d/%.1f"
    % (C_MIN, C_MAX, C_MEAN))
 
@@ -242,27 +242,27 @@ C_DEF = SUM.get("ceiling_default", 8.0)
 CANDS = H.candidates(C_DEF)
 N_UAV_C = sum(1 for c in CANDS if H.is_uav_cand(c))
 N_UGV_C = len(CANDS) - N_UAV_C
-ck("候选集 = UAV + UGV 且两分支非空", N_UAV_C > 0 and N_UGV_C > 0,
+ck("candidate set = UAV + UGV, both branches non-empty", N_UAV_C > 0 and N_UGV_C > 0,
    "C=%g -> %d (UAV %d + UGV %d)" % (C_DEF, len(CANDS), N_UAV_C, N_UGV_C))
-ck("UGV 候选数 = 25（5x5 地面网格）", N_UGV_C == 25, "got=%d" % N_UGV_C)
+ck("UGV candidates = 25 (5x5 ground grid)", N_UGV_C == 25, "got=%d" % N_UGV_C)
 
 with io.open(_D("compare_baselines",
                           "coverage_vs_step.csv"), encoding="utf-8") as f:
     _rows = list(csv.DictReader(f))
 O_FINAL = float(_rows[-1]["ours_mean"])
 N_FINAL = float(_rows[-1]["naive_mean"])
-ck("曲线 a 末值 ours = 0.8859（正文口径）", abs(O_FINAL - 0.8859) < 5e-5,
+ck("curve a final value ours = 0.8859 (as in the text)", abs(O_FINAL - 0.8859) < 5e-5,
    "%.4f" % O_FINAL)
-ck("曲线 a 末值 naive = 0.9915（正文口径）", abs(N_FINAL - 0.9915) < 5e-5,
+ck("curve a final value naive = 0.9915 (as in the text)", abs(N_FINAL - 0.9915) < 5e-5,
    "%.4f" % N_FINAL)
 
-print("\n  实测规模：场景 %d x 目标 %d ｜ cells/场景 %d-%d（均值 %.1f）｜ 候选 %d "
-      "(UAV %d + UGV %d)\n  谓词调用：see_uav %s ｜ see_ugv %s"
+print("\n  measured scale: scenes %d x targets %d | cells/scene %d-%d (mean %.1f) | candidates %d "
+      "(UAV %d + UGV %d)\n  predicate calls: see_uav %s | see_ugv %s"
       % (H.N_SCENES, H.N_TARGETS, C_MIN, C_MAX, C_MEAN, len(CANDS),
          N_UAV_C, N_UGV_C, format(CALL_UAV, ","), format(CALL_UGV, ",")))
 
 # --------------------------------------------------------------------------- #
-# ④ 作图
+# (4) draw
 # --------------------------------------------------------------------------- #
 fig = plt.figure(figsize=(FIG_W, FIG_H))
 
@@ -279,13 +279,13 @@ def arrow(ax, p1, p2, color=C_EDGE, lw=1.3, ls="-"):
                                  zorder=4))
 
 
-# ---------------- (a) 数据流 pipeline ----------------
+# ---------------- (a) data-flow pipeline ----------------
 axA = fig.add_axes([0.040, 0.610, 0.920, 0.305])
 axA.set_xlim(0, 1)
 axA.set_ylim(0, 1)
 axA.axis("off")
 
-# 框内文字按 1.10 in 框宽重排：8 pt 下每行约 17 字符，超出即换行
+# box text is re-broken for a 1.10 in box width: at 8 pt about 17 characters per line, wrap beyond that
 STAGES = [
     ("scene generation",
      "seed %d\n%d scenes\n%d targets each\n%d-%d cells"
@@ -326,7 +326,7 @@ axA.text(0.010, 0.055,
 axA.set_title("(a) data flow: one pipeline, two agents", fontsize=FS_T,
               color=AX_TXT, pad=6)
 
-# ---------------- (b) 谓词开关矩阵 ----------------
+# ---------------- (b) predicate switch matrix ----------------
 axB = fig.add_axes([0.040, 0.085, 0.468, 0.470])
 axB.set_xlim(0, 1)
 axB.set_ylim(0, 1)
@@ -337,7 +337,7 @@ DISPLAY += [("row", r) for r in ROWS if r["who"] == "uav"]
 DISPLAY += [("head", "UGV predicate (see_ugv)")]
 DISPLAY += [("row", r) for r in ROWS if r["who"] == "ugv"]
 n = len(DISPLAY)
-ck("显示行数 = 14（2 组标题 + 12 判据）", n == 14, "got=%d" % n)
+ck("displayed rows = 14 (2 group headers + 12 conditions)", n == 14, "got=%d" % n)
 
 y_top, y_bot = 0.880, 0.045
 rh = (y_top - y_bot) / n
@@ -374,7 +374,7 @@ for i, (kind, payload) in enumerate(DISPLAY):
 axB.set_title("(b) which predicate is on for which agent", fontsize=FS_T,
               color=AX_TXT, pad=6)
 
-# ---------------- (c) 真相源审计 ----------------
+# ---------------- (c) ground-truth audit ----------------
 axC = fig.add_axes([0.535, 0.085, 0.425, 0.470])
 axC.set_xlim(0, 1)
 axC.set_ylim(0, 1)
@@ -397,8 +397,8 @@ axC.text(0.5, 0.424, "in predicate and in candidate filter",
          ha="center", va="center", fontsize=FS_N, color=AX_SUB)
 
 arrow(axC, (0.5, 0.700), (0.5, 0.590), C_GHOST, 1.2, "--")
-# 两框之间净空 0.096 归一化单位（约 14 pt）。放 8 pt 字后上下各余约 2 pt，
-# 再往任何一边挪 0.01 就会被 FancyBboxPatch 的 pad=0.012 吃掉。
+# the clearance between the two boxes is 0.096 normalised units (about 14 pt). With 8 pt text each side keeps
+# about 2 pt; moving either way by 0.01 is swallowed by the pad=0.012 of FancyBboxPatch.
 axC.text(0.520, 0.642, "re-implemented", fontsize=FS_N, color=C_GHOST,
          ha="left", va="center")
 
@@ -416,7 +416,7 @@ arrow(axC, (0.5, 0.360), (0.5, 0.282), C_GHOST, 1.2)
 
 axC.set_title("(c) truth-source audit", fontsize=FS_T, color=AX_TXT, pad=6)
 
-# ---------------- 脚注：1 行 8 pt（旧版 5 行 7.2 pt 在 7.16 in 下会撑爆）----
+# ---------------- footnote: one line at 8 pt (five lines at 7.2 pt blew the canvas at 7.16 in) ----
 fig.text(0.5, 0.016,
          "Panel (b) is parsed from see_uav / see_ugv source by this script, "
          "not typed in; the naive early return decides what is shared.",
@@ -434,8 +434,8 @@ print("\nwrote figures/fig_jstars_harness.pdf / .png  (%.2f x %.2f in)"
       % (FIG_W, FIG_H))
 
 n_fail = len(FAILS)
-print("\n结论：FAIL=%d" % n_fail)
+print("\nconclusion: FAIL=%d" % n_fail)
 if n_fail:
-    print("!! 自检未通过：%s" % "; ".join(FAILS))
+    print("!! self-check failed: %s" % "; ".join(FAILS))
     sys.exit(1)
-print("[ok] JSTARS harness 流程图与源码/证据一致")
+print("[ok] JSTARS harness flow figure agrees with source/evidence")

@@ -37,7 +37,7 @@ does not assert it.
 
 ## 2. Size
 
-The package holds **465 files totalling 8.4 MB**. The composition
+The package holds **465 files totalling 8.5 MB**. The composition
 is 364 CSV result tables, 40 Python scripts, 35 JSON evidence
 files, 10 LaTeX table fragments, and 6 Markdown documents.
 `MANIFEST.csv` lists every file in the package except itself, with its byte

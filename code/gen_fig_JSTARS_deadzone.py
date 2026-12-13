@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-gen_fig_JSTARS_deadzone.py — 稿① JSTARS 双栏版「符号匹配死区与朝向锁」(C2)
+gen_fig_JSTARS_deadzone.py -- the sign-matching dead zone and orientation lock (C2) of Paper I, JSTARS two-column edition
 
-原图 gen_fig_J3_deadzone.py 的画布是 10.6 x 4.0 in，bbox 紧裁后实际 8.57 x 3.28 in，
-挂在双栏通栏（\\textwidth = 7.16 in）下缩放系数 0.836 ⇒ 图内 8.4 pt 字只印出 7.0 pt。
+The original gen_fig_J3_deadzone.py had a 10.6 x 4.0 in canvas, 8.57 x 3.28 in after a tight bbox crop, and
+under a full-width figure (\textwidth = 7.16 in) it scaled by 0.836, so 8.4 pt type printed at 7.0 pt.
 
-本脚本改用「按目标显示宽度直出」的通用解法：figsize = (7.16, 2.60)，
-subplots_adjust 拉到接近 0 让 axes 吃满画布，savefig **不套 bbox_inches**，
-⇒ 输出画布严格 = 7.16 in，缩放系数 ≈ 1.0，图内字号就等于印出字号。
+This script uses the general fix of drawing at the target display width: figsize = (7.16, 2.60),
+subplots_adjust pushed near zero so the axes fill the canvas, and savefig **without bbox_inches**,
+so the output canvas is exactly 7.16 in, the scale factor is about 1.0, and in-figure type equals printed type.
 
-三格并排，只改一件事：观察站相对目标顶的高度（h2 vs z_t）。
-  (a) h2 > z_t  -> 俯视锥有效
-  (b) h2 ≈ z_t  -> 两个朝向同时失效（height-layer coincident dead zone，半宽 Δh* ≈ 2 m, A2）
-  (c) h2 < z_t  -> 仰视锥有效
+Three panels side by side, changing one thing only: the observer's height relative to the target top (h2 vs z_t).
+  (a) h2 > z_t  -> the downward frustum works
+  (b) h2 = z_t  -> both orientations fail at once (height-layer coincident dead zone, half-width dh* = 2 m, A2)
+  (c) h2 < z_t  -> the upward frustum works
 
-红线遵守：
-  - 全图 schematic（不画实测曲线），图内标 "schematic"；
-  - 图内不引入新数字：半宽 ±2 m 取自骨架 A2 登记表（coincident dead zone,
-    half-width Δh* ≈ 2 m）；z_t = 10 m 为示意取值，**不是实测值**；
-  - 图内所有字号 >= 8.0 pt，缩放系数 ≈ 1.0 ⇒ 印出即 >= 8 pt（IEEE 下限）。
+Red lines honoured:
+  - the whole figure is schematic (no measured curve) and carries the word "schematic";
+  - no new number enters: the half-width +-2 m comes from the skeleton's A2 register (coincident dead zone,
+    half-width dh* = 2 m); z_t = 10 m is a schematic choice and **not a measured value**;
+  - every in-figure font size is >= 8.0 pt and the scale factor is about 1.0, so what prints is >= 8 pt (IEEE floor).
 """
 import os
 import math
@@ -41,35 +41,35 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "figures")
 os.makedirs(OUT, exist_ok=True)
 
-# ---------- 画布：严格等于通栏显示宽度，使缩放系数 = 1.0 ----------
+# ---------- canvas: exactly the full-width display width, so the scale factor is 1.0 ----------
 FIG_W, FIG_H = 7.16, 2.60
 
-# ---------- 字号：全部 >= 8.0 pt ----------
-FS_TITLE = 9.0    # (a)(b)(c) 标题
+# ---------- font sizes: all >= 8.0 pt ----------
+FS_TITLE = 9.0    # (a)(b)(c) titles
 FS_STAT1 = 8.5    # first line of the status stack
 FS_STAT2 = 9.5    # verdict word (effective / fail)
 FS_STAT3 = 8.0    # third line
-FS_NOTE  = 8.0    # 脚注、"schematic"、z_t
-FS_SUB   = 8.0    # 次要说明
-FS_AXIS  = 8.0    # 目标高度标注
+FS_NOTE  = 8.0    # footnote, "schematic", z_t
+FS_SUB   = 8.0    # secondary notes
+FS_AXIS  = 8.0    # target height labels
 
-# ---------- 配色 ----------
-C_OK   = "#C0DD97"   # 目标可见段
-C_BAD  = "#F09595"   # 目标不可见段
-C_UP   = "#85B7EB"   # 仰视锥
-C_DOWN = "#EF9F27"   # 俯视锥
-C_DEAD = "#F7C1C1"   # 死区带
+# ---------- colours ----------
+C_OK   = "#C0DD97"   # target visible segment
+C_BAD  = "#F09595"   # target invisible segment
+C_UP   = "#85B7EB"   # upward frustum
+C_DOWN = "#EF9F27"   # downward frustum
+C_DEAD = "#F7C1C1"   # dead-zone band
 C_GREEN = "#3B6D11"
 C_RED  = "#A32D2D"
 AX_TXT = "#2C2C2A"
 AX_SUB = "#5F5E5A"
 
-Z_T = 10.0      # 示意目标高度（非实测）
-DH_STAR = 2.0   # A2 登记：死区半宽 Δh* ≈ 2 m
+Z_T = 10.0      # schematic target height (not measured)
+DH_STAR = 2.0   # registered in A2: dead-zone half-width dh* = 2 m
 
 
 def _cone(ax, apex, half_deg, length, color, up, alpha=0.45):
-    """手动画锥（三角形），避免自动纵横比下 Wedge 被拉扁成椭圆。"""
+    """Draw the frusta by hand (triangles), so that an automatic aspect ratio cannot squash a Wedge into an ellipse."""
     x0, y0 = apex
     s = 1.0 if up else -1.0
     dx = length * math.cos(math.radians(90 - half_deg))
@@ -88,7 +88,7 @@ def _scene(ax, title):
 
 
 def _bar(ax, top_seg=None):
-    """目标竖条。top_seg=(y_lo, color) 时上段另着色。"""
+    """Target bar. With top_seg=(y_lo, color) the upper segment gets its own colour."""
     if top_seg is None:
         ax.add_patch(Rectangle((-0.32, 0), 0.64, Z_T, facecolor=C_OK,
                                edgecolor=AX_TXT, linewidth=0.8, zorder=5))
@@ -116,10 +116,10 @@ def _zt(ax):
 
 
 def _stack(ax, x, ha, l1, l2, l3, color):
-    """三行状态说明，堆叠在空白带（ y = 6.4 / 5.2 / 3.7 ）。
+    """Three status lines stacked in the blank strips (y = 6.4 / 5.2 / 3.7).
 
-    每行都必须短到装进「目标竖条一侧」的空白带：通栏面板宽只有 2.33 in，
-    8.5 pt 一行也就约 17 个字符，长句一律进 caption。
+    Each line must be short enough for the blank strip beside the target bar: a full-width panel is only
+    2.33 in wide, which is about 17 characters at 8.5 pt, so long sentences go to the caption.
     """
     ax.text(x, 6.4, l1, ha=ha, va="center", fontsize=FS_STAT1, color=color)
     ax.text(x, 5.2, l2, ha=ha, va="center", fontsize=FS_STAT2, color=color)
@@ -133,7 +133,7 @@ def main():
         _scene(ax, ti)
         _zt(ax)
 
-    # -------- (a) h2 > z_t：俯视锥有效 --------
+    # -------- (a) h2 > z_t: the downward frustum works --------
     axA = axes[0]
     axA.text(-3.25, 14.1, "schematic", fontsize=FS_NOTE, color=AX_SUB,
              style="italic", va="center")
@@ -143,7 +143,7 @@ def main():
     _stack(axA, -3.2, "left", "down-looking", "effective",
            "above the top", C_GREEN)
 
-    # -------- (b) h2 ≈ z_t：两个朝向同时失效 --------
+    # -------- (b) h2 = z_t: both orientations fail together --------
     axB = axes[1]
     axB.text(-3.25, 14.1, "schematic", fontsize=FS_NOTE, color=AX_SUB,
              style="italic", va="center")
@@ -160,7 +160,7 @@ def main():
     _stack(axB, -3.2, "left", "both cones", "fail",
            "at the top", C_RED)
 
-    # -------- (c) h2 < z_t：仰视锥有效 --------
+    # -------- (c) h2 < z_t: the upward frustum works --------
     axC = axes[2]
     axC.text(3.25, 14.1, "schematic", fontsize=FS_NOTE, color=AX_SUB,
              style="italic", va="center", ha="right")
@@ -170,20 +170,20 @@ def main():
     _stack(axC, 0.62, "left", "up-looking", "effective",
            "below the top", C_GREEN)
 
-    # ★ axes 吃满画布：这样 savefig 不套 bbox_inches 时输出严格 = figsize
+    # * axes fill the canvas, so savefig without bbox_inches gives exactly figsize
     fig.subplots_adjust(left=0.002, right=0.998, top=0.985, bottom=0.015,
                         wspace=0.03)
 
     pdf = os.path.join(OUT, "fig_jstars_deadzone.pdf")
     png = os.path.join(OUT, "fig_jstars_deadzone.png")
-    # 不套 bbox_inches：套了会把 figsize 裁小，缩放系数就不再是 1.0
+    # no bbox_inches: with it the canvas shrinks and the scale factor is no longer 1.0
     fig.savefig(pdf)
     fig.savefig(png, dpi=170)
     plt.close(fig)
 
     import subprocess
-    # ★ 只用纯 ASCII 断言画布尺寸：本机 pdfinfo 走 GBK 控制台，直接读会
-    #   UnicodeDecodeError（这不是图的问题，是 Windows 编码，别被它带偏）。
+    # * assert the canvas size with pure ASCII only: pdfinfo on this machine runs through a GBK console and
+    #   reading its output raises UnicodeDecodeError (a Windows encoding issue, not a figure issue -- do not chase it)
     try:
         with open(pdf, "rb") as fh:
             raw = fh.read()
