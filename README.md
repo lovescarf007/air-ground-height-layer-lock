@@ -109,7 +109,7 @@ structcrack_release/
 |   |-- s_structcrack_l3_render.py image-level render grid
 |   |-- gen_l3_tables.py           the eight L3 tables, with integrity locks
 |   |-- gen_fig_JSTARS_*.py        the five figures printed in the paper
-|   `-- validation/                public-imagery validation scripts
+|   `-- validation/                public-imagery scope checks
 |-- figures/             the five PDF figures used in the paper
 |-- scenarios/           grid-definition provenance
 `-- results/             every raw evidence file
@@ -237,7 +237,7 @@ needed only for a fresh image-level campaign.
 
 ---
 
-## 7b. Validation block
+## 7b. Public-imagery block
 
 ```bash
 # Derived quantities from public unmanned aerial vehicle imagery.
@@ -264,7 +264,7 @@ metres, while the ground stations stand at eye height. Its record ships as
 `results/validation/benchmark_station_bound.json`, and it writes nothing unless
 `--out` is given.
 
-The second script is the protocol and not a result. Nothing it would produce
+The third script is the protocol and not a result. Nothing it would produce
 appears in the manuscript, because the benchmark imagery does not sample the
 height band the paper is about: its aerial stations fly tens of metres above the
 roof and its ground stations stand at eye height. `NOTICE` section 2.2 states the

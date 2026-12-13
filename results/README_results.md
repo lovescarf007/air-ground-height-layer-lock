@@ -410,7 +410,7 @@ All raw evidence. Every number in the paper comes from a CSV or JSON file in thi
 | `results/tables/tab_x2_h2_scan.tex` | 1987 | `d041b216567c` | Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX). |
 | `results/tables/tab_x3_second_view_gain.csv` | 286 | `8cbcb0502d9a` | Table fragment quoted in the paper. Result table (CSV), produced by script. |
 | `results/tables/tab_x3_second_view_gain.tex` | 1918 | `82885eb31a8c` | Table fragment quoted in the paper. Table fragment quoted in the paper (LaTeX). |
-| `results/validation/auair_altitude_bins.csv` | 467 | `668ea5ea70ea` | Derived in the validation block.  Result table (CSV), produced by script. |
-| `results/validation/auair_category_by_altitude.csv` | 354 | `4b46014566c7` | Derived in the validation block.  Result table (CSV), produced by script. |
-| `results/validation/auair_summary.json` | 4896 | `02353f022b88` | Derived in the validation block.  Result or evidence file (JSON), produced by script. |
-| `results/validation/benchmark_station_bound.json` | 1134 | `26b6c86cfe89` | Derived in the validation block.  Result or evidence file (JSON), produced by script. |
+| `results/validation/auair_altitude_bins.csv` | 467 | `668ea5ea70ea` | Derived in the public-imagery block.  Result table (CSV), produced by script. |
+| `results/validation/auair_category_by_altitude.csv` | 354 | `4b46014566c7` | Derived in the public-imagery block.  Result table (CSV), produced by script. |
+| `results/validation/auair_summary.json` | 4896 | `02353f022b88` | Derived in the public-imagery block.  Result or evidence file (JSON), produced by script. |
+| `results/validation/benchmark_station_bound.json` | 1134 | `26b6c86cfe89` | Derived in the public-imagery block.  Result or evidence file (JSON), produced by script. |
