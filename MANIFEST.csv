@@ -3,7 +3,7 @@
 LICENSE,1087,2d83046ea3ca1e04e4b974dd89e0d269,doc,"MIT License, covers all code under code/. "
 LICENSE-DATA,1244,553139b5f860463c56d1dc3d035e7330,doc,"CC BY 4.0, covers results/, figures/ and scenarios/. "
 NOTICE,4857,0866163efa058dbdc1f81d2ba0e54c73,doc,Third-party attribution and redistribution boundaries. 
-README.md,17098,3b94956e7b464b5d5574eb66d28945ed,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
+README.md,17161,5edfbeae50aee25c5591f2bc4f8e1efa,doc,"Package documentation in the nine-section form recommended by IEEE for datasets: Description, Size, Platform, Environment, Major component, setup, run, Output, Contact."
 code/README_code.md,7457,5f3c06e01a732ca3bfa2cc415e48977f,doc,"Per-directory README, generated from MANIFEST.csv."
 code/design_table_r3.json,2742,2186114a006f2b908e6f542138aba4f6,code,"Result or evidence file (JSON), produced by script."
 code/design_table_r3_render.json,3566,9fddbbb21966a2c46f419c50a6629aba,code,"Result or evidence file (JSON), produced by script."

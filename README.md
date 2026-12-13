@@ -40,8 +40,9 @@ does not assert it.
 The package holds **465 files totalling 8.4 MB**. The composition
 is 364 CSV result tables, 40 Python scripts, 35 JSON evidence
 files, 10 LaTeX table fragments, and 6 Markdown documents.
-`MANIFEST.csv` lists every file with its byte count and MD5 digest
-(**465 entries**).
+`MANIFEST.csv` lists every file in the package except itself, with its byte
+count and MD5 digest (**465 entries**; the manifest cannot hash
+itself).
 
 No single file exceeds a few megabytes, and the whole package downloads in one
 request.
