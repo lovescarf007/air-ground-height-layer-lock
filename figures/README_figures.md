@@ -11,4 +11,4 @@ The five PDF figures that appear in the paper. Each is drawn at its final displa
 | `figures/fig_jstars_curves.pdf` | 27122 | `36ba93cfea27` | Figure of the paper (PDF), drawn at its display width, scale factor about 1.0. |
 | `figures/fig_jstars_deadzone.pdf` | 26545 | `0de80a8eb811` | Figure of the paper (PDF), drawn at its display width, scale factor about 1.0. |
 | `figures/fig_jstars_harness.pdf` | 44539 | `ef543fab3d4d` | Figure of the paper (PDF), drawn at its display width, scale factor about 1.0. |
-| `figures/fig_jstars_overview.pdf` | 29871 | `89889bef14b9` | Figure of the paper (PDF), drawn at its display width, scale factor about 1.0. |
+| `figures/fig_jstars_overview.pdf` | 29871 | `fe13995171fc` | Figure of the paper (PDF), drawn at its display width, scale factor about 1.0. |

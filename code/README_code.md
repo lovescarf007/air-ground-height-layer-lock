@@ -14,23 +14,23 @@ All simulation, analysis and figure scripts of the study. The five scripts named
 | `code/gen_compare_report.py` | 9851 | `4aabb4dbb5a8` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J10_ceiling_margin.py` | 13474 | `0e8f24002cfe` | J-10 - feasible station margin under the height cap: feasible_hu_frac vs cap (5 target heights) |
 | `code/gen_fig_J12_threshold.py` | 15281 | `8cb3777dd8a6` | J-12 - evidence for the visibility threshold (Sec. 5.4 "Why the geometric evidence stands: the image layer") |
-| `code/gen_fig_J13_ugv_reach.py` | 12544 | `84aefc8a187c` | Simulation or figure script; see the module docstring for detail. |
-| `code/gen_fig_J14_irondeps.py` | 15815 | `c5629e973b8d` | Simulation or figure script; see the module docstring for detail. |
-| `code/gen_fig_J15_harness.py` | 18794 | `44ec814358e9` | Simulation or figure script; see the module docstring for detail. |
+| `code/gen_fig_J13_ugv_reach.py` | 12912 | `d844801f7cd1` | J-13 -- closed-form test of UGV station reachability, and its closure against measurement |
+| `code/gen_fig_J14_irondeps.py` | 15939 | `aa4d85095a1e` | J-14 -- iron-fact dependency graph (A1--A8) -> Sec. 3.3, fig_iron_deps |
+| `code/gen_fig_J15_harness.py` | 18806 | `ef2e3426b06e` | J-15 -- pure-simulation harness flow chart -> Sec. 5.1, fig_harness_flow |
 | `code/gen_fig_J1_crackgeom.py` | 8146 | `61fb7266d34d` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J2_l2partition.py` | 8340 | `dcdd94abb90a` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J3_deadzone.py` | 5667 | `f02a81b4cb42` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J4_grid_heatmap.py` | 11526 | `fc24782616f9` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J5_evidence_map.py` | 7533 | `36ca24fff327` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J6_airspace.py` | 10965 | `71a8122a220b` | Simulation or figure script; see the module docstring for detail. |
-| `code/gen_fig_J7_coverage_decomposition.py` | 13860 | `761c0ee10e13` | Simulation or figure script; see the module docstring for detail. |
+| `code/gen_fig_J7_coverage_decomposition.py` | 14064 | `9cdafb6b7e16` | J-7 -- four-way decomposition of the union coverage: UAV-only / UGV-only / shared / double-blind L2 |
 | `code/gen_fig_J8_blind_causes.py` | 11302 | `b70a34b1c656` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_fig_J9_proxy_illusion.py` | 15158 | `0d8fd292cc6b` | J-9 - the illusion of the baseline proxy: coverage-vs-step curves plus a decomposition of the overestimate |
 | `code/gen_fig_JSTARS_crackgeom.py` | 10092 | `354834f5c378` | Figure 2 of the paper, the crack geometry schematic, drawn at 3.455 in. |
 | `code/gen_fig_JSTARS_curves.py` | 7343 | `6d197c3401dc` | Figure 5 of the paper, full width: coverage, double-blind fraction and the overestimate against flight ceiling. |
 | `code/gen_fig_JSTARS_deadzone.py` | 8376 | `e513baa61f44` | Figure 3 of the paper, full width, drawn at 7.16 by 2.60 in; smallest in-figure font is 8.0 pt. |
 | `code/gen_fig_JSTARS_harness.py` | 18955 | `61ffe34acff3` | Figure 4 of the paper, full width: the harness and the two platform branches. |
-| `code/gen_fig_JSTARS_overview.py` | 11509 | `1d751bb80721` | Figure 1 of the paper, drawn directly at 3.455 in display width so the scale factor is 1.0. |
+| `code/gen_fig_JSTARS_overview.py` | 11947 | `afc20f6b24bc` | Figure 1 of the paper, drawn directly at 3.455 in display width so the scale factor is 1.0. |
 | `code/gen_fig_overview.py` | 12166 | `34c6e2d18447` | Simulation or figure script; see the module docstring for detail. |
 | `code/gen_figures.py` | 10970 | `a55b7b7c0a69` | Early figure scripts for the five first-phase figures. Its output path previously pointed at a temporary directory and now resolves to figures/. |
 | `code/gen_l3_figures.py` | 38987 | `1b1fe856a06f` | Nine figure scripts for the image-level block, moved out of the paper during compression. |
@@ -38,7 +38,7 @@ All simulation, analysis and figure scripts of the study. The five scripts named
 | `code/gen_results_digest.py` | 30923 | `35bee23135d9` | Aggregates all evidence into results_digest.json and RESULTS_DIGEST.md. |
 | `code/gen_structcrack_report.py` | 6677 | `ea23b2758f14` | Simulation or figure script; see the module docstring for detail. |
 | `code/risk_gate.py` | 22618 | `da46b982b5bd` | The gate logic behind the L0/L1/L2 partition and the feasible-station test. Shipped verbatim, comments included, so that the paper's visibility bookkeeping can be audited line by line. Its default engine paths point at its own directory. |
-| `code/s_compare_baselines.py` | 14646 | `669252038235` | Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package. |
+| `code/s_compare_baselines.py` | 14846 | `1a9524995645` | Main experiment: ours against a naive proxy, writing coverage_vs_step, l2_vs_zt and delta_vs_ceiling plus summary.json. All values were re-run after a wiring defect was fixed on 2026-10-20: candidate UGV stations had been misclassified as UAV, so the UGV predicate never executed. Superseded values are archived outside this package. |
 | `code/s_n200_summary.py` | 3930 | `de2987aa7a9e` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_airspace.py` | 14129 | `ace72901e57c` | Simulation or figure script; see the module docstring for detail. |
 | `code/s_structcrack_exact.py` | 11166 | `977b004bc0dd` | Simulation or figure script; see the module docstring for detail. |

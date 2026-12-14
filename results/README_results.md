@@ -16,7 +16,7 @@ All raw evidence. Every number in the paper comes from a CSV or JSON file in thi
 | `results/compare_baselines/coverage_vs_step.csv` | 869 | `19dcf811e432` | Result table (CSV), produced by script. |
 | `results/compare_baselines/delta_vs_ceiling.csv` | 210 | `6815c64967a5` | Result table (CSV), produced by script. |
 | `results/compare_baselines/l2_vs_zt.csv` | 141 | `a1ac382bfcae` | Result table (CSV), produced by script. |
-| `results/compare_baselines/summary.json` | 3629 | `af20a58f6bd5` | Summary metrics of the main comparison: terminal values of ours and the naive proxy, the gap, and the convergence steps. |
+| `results/compare_baselines/summary.json` | 3645 | `dac4b2f05d6e` | Summary metrics of the main comparison: terminal values of ours and the naive proxy, the gap, and the convergence steps. |
 | `results/joint/joint_L2_by_cfg.csv` | 10617 | `698d4e30c7bb` | Result table (CSV), produced by script. |
 | `results/joint/joint_evidence.json` | 182380 | `9b4efdb846b8` | Result or evidence file (JSON), produced by script. |
 | `results/l3_delta_crack/l3_delta_c0_medium_z0.3.csv` | 3982 | `0ffb5afe6467` | Result table (CSV), produced by script. |

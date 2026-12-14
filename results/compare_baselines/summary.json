@@ -198,7 +198,7 @@
   },
   "provenance": {
     "ugv_wiring": "fixed-2026-10-19",
-    "ugv_wiring_note": "precompute_vis 原用 c[2]>=0.5 判类型，UGV 候选 UGV_H=0.6 被误判为 UAV，see_ugv 调用数为 0，A3 与 UGV pitch 未执行；现按 UGV_H 精确比对并设运行时自检。修复前归档见 02_evidence/_archive/compare_baselines_pre_ugvfix_20261019/",
+    "ugv_wiring_note": "precompute_vis used c[2]>=0.5 to type candidates, so UGV_H=0.6 was taken for a UAV, see_ugv was never called and neither A3 nor the UGV pitch ran. It now compares UGV_H exactly with a runtime self-check. Pre-fix evidence: 02_evidence/_archive/compare_baselines_pre_ugvfix_20261019/",
     "feasibility_gate": "imported-but-never-invoked (A4 re-implemented inline)",
     "predicate_calls": {
       "see_uav": 6392000,

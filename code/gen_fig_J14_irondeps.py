@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 """
-J-14 · 铁事实依赖图 (A1--A8) -> §3.3  fig_iron_deps
+J-14 -- iron-fact dependency graph (A1--A8) -> Sec. 3.3, fig_iron_deps
 
-要说明 : §3.3 只列了 8 条铁事实的清单，没有说明它们之间怎么咬合。本图补两张：
-        (a) 依赖 DAG —— 谁支撑谁，每条边都挂正文依据；
-        (b) 根节点 A2 的死区半空间判据（A2 是最底层几何原理，其余挂在它或它的并列事实上）。
-        引用计数**从正文实时 grep**，不硬编码 —— 正文改了，图跟着改。
+Purpose : Sec. 3.3 lists the eight iron facts but not how they interlock.
+        Two panels supply that. (a) Dependency DAG: who supports whom, every edge
+        carrying its textual source; (b) the dead-zone half-space criterion at root A2,
+        the most basic fact. Citation counts are grepped live from the text, never typed.
 
-依赖结构（四条独立事实 + 三层推导）：
-        独立事实(入度 0) : A2 几何原理 / A3 场景尺度界 / A5 实测界 / A6 未接线的孤立事实
-        机制层          : A4  <- A2, A5
-        论断层          : A1  <- A4, A3
-        出口层          : A7  <- A2, A3, A4     A8  <- A4, A5
+Dependency structure (four independent facts + three derived layers):
+        Independent (in-degree 0): A2 geometry / A3 scene-scale bound / A5 measured bound / A6 orphan
+        Mechanism layer        : A4  <- A2, A5
+        Argument layer         : A1  <- A4, A3
+        Exit layer             : A7  <- A2, A3, A4     A8  <- A4, A5
 
-数据来源 : 全部来自 R3_R10_结构裂缝_骨架.tex（结构 + 数字），不引入任何新数字。
-落点     : §3.3 \ref{sec:form:iron}。
+Source    : the 49-page skeleton .tex for both structure and numbers; no new number is introduced.
+Landing   : Sec. 3.3, \\ref{sec:form:iron}.
 
-自校验    : 见下方 ck()，FAIL 即 exit(1)。
+Self-check: ck() below; a FAIL exits with code 1.
 """
 import io
 import os
@@ -35,12 +35,12 @@ TEX = os.path.join(os.path.dirname(HERE), "R3_R10_结构裂缝_骨架.tex")
 
 AX_TXT = "#2C3E50"
 AX_SUB = "#5A6C7D"
-C_ROOT = "#123A63"     # A2 几何原理
-C_BOUND = "#B26A00"    # A3/A5 边界事实
-C_MECH = "#6A4C93"     # A4 机制
-C_CLAIM = "#A32D2D"    # A1 核心论断
-C_EXIT = "#2E6B4F"     # A7/A8 出口
-C_ORPHAN = "#8A97A3"   # A6 孤立
+C_ROOT = "#123A63"     # A2 geometry principle
+C_BOUND = "#B26A00"    # A3 / A5 bound facts
+C_MECH = "#6A4C93"     # A4 mechanism
+C_CLAIM = "#A32D2D"    # A1 core claim
+C_EXIT = "#2E6B4F"     # A7 / A8 exit
+C_ORPHAN = "#8A97A3"   # A6 orphan
 C_EDGE = "#8A97A3"
 
 FAILS = []
@@ -55,10 +55,10 @@ def ck(name, ok, detail=""):
 
 
 # --------------------------------------------------------------------------- #
-# ① 正文读取 + 引用计数（实时，不硬编码）
+# Read the text and count citations (live, never hard-coded)
 # --------------------------------------------------------------------------- #
 if not os.path.exists(TEX):
-    print("[FAIL] 找不到正文：%s" % TEX)
+    print("[FAIL] text not found: %s" % TEX)
     sys.exit(1)
 BODY = io.open(TEX, encoding="utf-8").read()
 LINES = BODY.splitlines()
@@ -70,11 +70,11 @@ for i, ln in enumerate(LINES):
     if DEF_LO is not None and DEF_HI is None and i > DEF_LO and "\\section{" in ln:  # figtext-ok
         DEF_HI = i
         break
-ck("定位到 §3.3 铁事实定义区", DEF_LO is not None and DEF_HI is not None,
+ck("located the iron-fact definition block of Sec. 3.3", DEF_LO is not None and DEF_HI is not None,
    "L%d–L%d" % ((DEF_LO or -1) + 1, (DEF_HI or -1) + 1))
 
 A_KEYS = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"]
-SWEEP = re.compile(r"\(A1-{1,2}A8\)")   # 统括式引用不计入任何单条
+SWEEP = re.compile(r"\(A1-{1,2}A8\)")   # a lumped A1--A8 reference is counted for no single fact
 
 
 def cite_count(a):
@@ -90,12 +90,12 @@ def cite_count(a):
 
 
 CITE = {a: cite_count(a) for a in A_KEYS}
-print("\n  正文实质引用计数（定义区之外，统括式 A1--A8 不计）：")
+print("\n  substantive citation counts in the text (outside the definitions; a lumped A1--A8 counts for none):")
 for a in A_KEYS:
     print("     %s : %d" % (a, CITE[a]))
 
 # --------------------------------------------------------------------------- #
-# ② 节点（标签逐条对应 §3.3；A6 为孤立事实）
+# Nodes (one label per fact in Sec. 3.3; A6 is the orphan)
 # --------------------------------------------------------------------------- #
 NODE = {
     "A2": dict(x=0.50, y=0.10, c=C_ROOT, layer="root",
@@ -134,7 +134,7 @@ NODE = {
                kind="falsification"),
 }
 
-# 边：(from, to, 标签) —— 每条都必须能在正文里找到出处
+# Edges: (from, to, label) -- each must be traceable to the text
 EDGES = [
     ("A2", "A4", "couples ceiling\nto the dead zone"),
     ("A5", "A4", "$h_u^*=z_t/\\beta$"),
@@ -148,12 +148,12 @@ EDGES = [
 ]
 
 # --------------------------------------------------------------------------- #
-# ③ 自校验
+# Self-check
 # --------------------------------------------------------------------------- #
-print("\n===== 自检 =====")
-ck("八个节点全部定义", len(NODE) == 8, "%d" % len(NODE))
-ck("边数 = 9（与正文依据一一对应）", len(EDGES) == 9, "%d" % len(EDGES))
-ck("所有边的端点都在节点集里",
+print("\n===== self-check =====")
+ck("all eight nodes defined", len(NODE) == 8, "%d" % len(NODE))
+ck("edge count = 9 (one per textual basis)", len(EDGES) == 9, "%d" % len(EDGES))
+ck("every edge endpoint is a defined node",
    all(a in NODE and b in NODE for a, b, _ in EDGES))
 
 indeg = {k: 0 for k in NODE}
@@ -162,50 +162,50 @@ for a, b, _ in EDGES:
     outdeg[a] += 1
     indeg[b] += 1
 
-ck("入度为 0 的独立事实 = A2/A3/A5/A6（并列，非 A2 独根）",
+ck("in-degree 0 facts = A2/A3/A5/A6 (siblings, A2 is not the sole root)",
    sorted(k for k in NODE if indeg[k] == 0) == ["A2", "A3", "A5", "A6"],
    "%s" % sorted(k for k in NODE if indeg[k] == 0))
-ck("A2 是四条独立事实里引用最多的一条（几何原理）",
+ck("A2 is the most cited of the four independent facts (geom principle)",
    CITE["A2"] == max(CITE[a] for a in ("A2", "A3", "A5", "A6")),
    "A2=%d A3=%d A5=%d A6=%d" % (CITE["A2"], CITE["A3"], CITE["A5"], CITE["A6"]))
-ck("A4 与 A1 都是汇聚点（入度 >= 2）",
+ck("A4 and A1 are both sinks (in-degree >= 2)",
    indeg["A4"] >= 2 and indeg["A1"] >= 2,
    "deg(A4)=%d deg(A1)=%d" % (indeg["A4"], indeg["A1"]))
-ck("A6 无任何连线（孤立事实，如实不在 DAG 里接线）",
+ck("A6 has no edge at all (an orphan, honestly left unwired in the DAG)",
    indeg["A6"] == 0 and outdeg["A6"] == 0)
-ck("无自环、无重复边",
+ck("no self-loop and no duplicate edge",
    len(set((a, b) for a, b, _ in EDGES)) == len(EDGES)
    and all(a != b for a, b, _ in EDGES))
 
-# --- 数字与正文一致 ---
-ck("正文含 A2 半宽 $\\Delta h^*\\approx2$ m",
+# --- numbers agree with the text ---
+ck("the text carries A2 half-width $\\Delta h^*\\approx2$ m",
    "half-width $\\Delta h^*\\approx2$" in BODY)
-ck("正文含 A3 上限 7.44 m", "7.44" in BODY)
-ck("正文含 A5 区间 $[0.50,0.75)$", "[0.50,0.75)" in BODY)
-ck("正文把 ours 定义为 A2 + A3 + A4（本图主干的依据）",
+ck("the text carries the A3 bound 7.44 m", "7.44" in BODY)
+ck("the text carries the A5 interval $[0.50,0.75)$", "[0.50,0.75)" in BODY)
+ck("the text defines ours as A2 + A3 + A4 (the spine of this figure)",
    "dead zone (A2)" in BODY and "UGV rescue ceiling (A3)" in BODY
    and "limit height (A4)" in BODY)
-ck("A2 与 A1 在正文里被并列援引（同一事实的两种读法）",
+ck("A2 and A1 are cited side by side (two readings of one fact)",
    "A1/A2" in BODY)
 
 zmax = 9.08 * math.tan(math.radians(37.0)) + 0.6
-ck("A3 常量恒等式 9.08*tan37 + 0.6 = 7.44", abs(zmax - 7.44) < 0.01,
+ck("A3 constant identity 9.08*tan37 + 0.6 = 7.44", abs(zmax - 7.44) < 0.01,
    "%.4f" % zmax)
 
 lo, hi = 15.0 / 0.75, 15.0 / 0.50
-ck("A5 => $h_u^*(z_t=15)\\in[20,30]$ m（正文 L154 口径）",
+ck("A5 => $h_u^*(z_t=15)\\in[20,30]$ m (the text's reading)",
    abs(lo - 20.0) < 0.01 and abs(hi - 30.0) < 0.01, "%.2f--%.2f" % (lo, hi))
-ck("正文含 $[20,30]$ m band for $z_t=15$", "[20,30]" in BODY)
+ck("the text carries the $[20,30]$ m band for $z_t=15$", "[20,30]" in BODY)
 
-# --- 引用缺口的如实暴露 ---
-ck("A2 被实质引用 >= 3 次（根必须真的在用）", CITE["A2"] >= 3, "%d" % CITE["A2"])
-ck("A3 被实质引用 >= 2 次", CITE["A3"] >= 2, "%d" % CITE["A3"])
-ck("A4 被实质引用 >= 2 次", CITE["A4"] >= 2, "%d" % CITE["A4"])
-ck("A6 实质引用为 0（如实暴露缺口）", CITE["A6"] == 0, "%d" % CITE["A6"])
-ck("A8 实质引用为 0（两处均为统括式 A1--A8）", CITE["A8"] == 0, "%d" % CITE["A8"])
+# --- the citation gap, stated as it is ---
+ck("A2 is substantively cited >= 3 times (the root must be in use)", CITE["A2"] >= 3, "%d" % CITE["A2"])
+ck("A3 is substantively cited >= 2 times", CITE["A3"] >= 2, "%d" % CITE["A3"])
+ck("A4 is substantively cited >= 2 times", CITE["A4"] >= 2, "%d" % CITE["A4"])
+ck("A6 substantive citations = 0 (the gap shown, not hidden)", CITE["A6"] == 0, "%d" % CITE["A6"])
+ck("A8 substantive citations = 0 (both mentions are the lumped A1--A8)", CITE["A8"] == 0, "%d" % CITE["A8"])
 
 # --------------------------------------------------------------------------- #
-# ④ 绘图
+# Draw
 # --------------------------------------------------------------------------- #
 fig = plt.figure(figsize=(12.2, 5.95))
 fig.patch.set_facecolor("white")
@@ -235,7 +235,7 @@ def box(ax, n):
                 color=("#A32D2D" if (orph and k == 1) else AX_TXT),
                 style="italic" if (orph and k == 1) else "normal",
                 zorder=5)
-    # 放右上角：各节点的入边都在下方，不会压线
+    # top right: every node's incoming edges lie below, so nothing is crossed
     ax.text(x + NB_W / 2 - 0.004, y + NB_H / 2 + 0.014,
             "cited %d" % CITE[n], ha="right", va="bottom",
             fontsize=6.6, color=AX_SUB, zorder=5)
@@ -259,7 +259,7 @@ def edge(ax, a, b, label, dx=0.0, dy=0.0):
                           edgecolor="none", alpha=0.92))
 
 
-# A3->A1 的标签避开 A4 框的左上角
+# the A3->A1 label avoids the top-left corner of the A4 box
 _OFF = {("A3", "A1"): (-0.020, 0.108), ("A2", "A4"): (0.0, -0.005),
         ("A5", "A4"): (0.078, 0.012)}
 for a, b, lab in EDGES:
@@ -268,7 +268,7 @@ for a, b, lab in EDGES:
 for n in ["A2", "A3", "A5", "A6", "A4", "A1", "A7", "A8"]:
     box(axA, n)
 
-# 层级注记（左侧）
+# layer annotation (left)
 for yy, txt, col in ((0.09, "independent", AX_SUB),
                      (0.30, "bounds", AX_SUB),
                      (0.525, "mechanism", AX_SUB),
@@ -276,12 +276,12 @@ for yy, txt, col in ((0.09, "independent", AX_SUB),
     axA.text(-0.038, yy, txt, fontsize=6.8, color=col, va="center",
              ha="left", rotation=90)
 
-# 主干提示
+# spine hint
 axA.text(0.50, 1.065, "the compared agent is ours = A2 + A3 + A4  (Sec. 5 harness)",
          fontsize=7.5, color=AX_SUB, ha="center", va="bottom",
          style="italic")
 
-# A6 批注
+# A6 note
 axA.annotate("declared in Sec. 3.3 but\nnever invoked in the argument",
              xy=(NODE["A6"]["x"], NODE["A6"]["y"] - NB_H / 2),
              xytext=(0.790, -0.030), fontsize=6.9, color="#A32D2D",
@@ -293,7 +293,7 @@ axA.set_title("(a) How the eight iron facts support each other "
               "(every edge has a textual warrant)",
               fontsize=9.8, color=AX_TXT, pad=9)
 
-# ---------------- (b) A2 死区半空间判据 ----------------
+# ---------------- (b) A2 dead-zone half-space criterion ----------------
 axB = fig.add_axes([0.655, 0.190, 0.300, 0.735])
 ZT = 5.0
 DH = 2.0            # A2: half-width ~ 2 m
@@ -345,7 +345,7 @@ for s in axB.spines.values():
 axB.set_title("(b) A2: the dead zone is a half-space rule",
               fontsize=9.8, color=AX_TXT, pad=9)
 
-# ---------------- 脚注 ----------------
+# ---------------- footnote ----------------
 fig.text(0.5, 0.030,
          "Read upwards: an arrow means \"is warranted by\". Four facts are independent (no incoming arrow): A2 the closed form, A3 the\n"
          "scene-scale bound, A5 the measured $\\beta$ range, and A6. A2 reaches the blind band through A4, which is why the text can quote A1 and A2\n"
@@ -363,8 +363,8 @@ for ext in ("pdf", "png"):
 print("\nwrote figures/fig_iron_deps.pdf / .png")
 
 n_fail = len(FAILS)
-print("\n结论：FAIL=%d" % n_fail)
+print("\nresult: FAIL=%d" % n_fail)
 if n_fail:
-    print("!! 自检未通过：%s" % "; ".join(FAILS))
+    print("!! self-check failed: %s" % "; ".join(FAILS))
     sys.exit(1)
-print("[ok] 依赖图与正文一致")
+print("[ok] dependency graph agrees with the text")

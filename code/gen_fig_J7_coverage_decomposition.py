@@ -1,28 +1,28 @@
 # -*- coding: utf-8 -*-
 """
-J-7 · 并集覆盖的四段分解：UAV 独占 / UGV 独占 / 两平台共有 / 双盲 L2
+J-7 -- four-way decomposition of the union coverage: UAV-only / UGV-only / shared / double-blind L2
 =====================================================================
-落点   : §5.2（Table~\ref{tab:L2} 之后，与 Fig.~\ref{fig:l2partition} 相邻）
-数据源 : results/results_digest.json  →  A_L2_exact[] 的
-         C_uav / C_ugv / L2_bestFeasible（N=40 gold envelope，medium clutter，bar targets）
-定义   : 并集覆盖 U ≡ 1 - L2（与正文 Theorem 的恒等式同源）。
-         四段是 U 与两个单平台量的**精确**代数分解，不是估计：
-             shared   = C_uav + C_ugv - U      （两平台都能看到的样本占比）
-             uav_only = U - C_ugv              （只有 UAV 能看到）
-             ugv_only = U - C_uav              （只有 UGV 能看到）
-             L2       = 1 - U                  （两个平台都看不到 = 双盲带）
-         四段之和恒等于 1，脚本内建自检。
-要说明 : **UGV 的独占贡献在 z_t=5 m 处塌到 0.023、z_t>=10 m 处归零，
-         同时共有区从 0.603 塌到 0** ⇒ "空地互补"退化为单平台问题。
-         这是 §5.2「Complementarity collapses」一句的可视化。
+Landing : Sec. 5.2 (after Table~\\ref{tab:L2}, next to Fig.~\\ref{fig:l2partition})
+Source  : results/results_digest.json -> A_L2_exact[]
+         C_uav / C_ugv / L2_bestFeasible (N=40 gold envelope, medium clutter, bar targets)
+Definition: union coverage U = 1 - L2, the identity of the theorem in the text.
+         The four shares are an exact algebraic decomposition of U, not an estimate:
+             shared   = C_uav + C_ugv - U      (seen by both platforms)
+             uav_only = U - C_ugv              (seen by the UAV only)
+             ugv_only = U - C_uav              (seen by the UGV only)
+             L2       = 1 - U                  (seen by neither = the double-blind band)
+         The four shares sum to exactly 1 and the script checks it.
+Purpose : the UGV's exclusive share falls to 0.023 at z_t=5 m and to zero at
+         z_t>=10 m, while the shared share falls from 0.603 to 0; air-ground
+         complementarity degenerates into a single-platform problem (Sec. 5.2).
 
-红线落实
+Red lines applied
 --------
-1. **不手打任何数字**：C_uav / C_ugv / L2 全部从 results_digest.json 读；分解由脚本算。
-2. **Δ ≠ Δ̄ 无关本图**（本图只涉及覆盖率 C，不涉及规划器高估 Δ）⇒ 图内不出现 Δ 符号。
-3. 与 Table~\ref{tab:L2} 的第 4--5 行同源，图内标注该行号以便对账。
-4. 四段之和必须逐位为 1.0（浮点容差 1e-9），否则拒绝出图。
-5. $L_2$ **越小越好**，且 $L_2=1$ 是失效态 ⇒ 图内标注 (lower is better) / failure state。
+1. No number is typed: C_uav / C_ugv / L2 all come from results_digest.json; the split is computed.
+2. Delta and Delta-bar play no part here (coverage C only), so no Delta symbol is drawn;
+3. same source as rows 4-5 of Table~\\ref{tab:L2}, whose row numbers are annotated for check-off.
+4. The four shares must sum to 1.0 digit for digit (tolerance 1e-9) or the figure is refused.
+5. $L_2$ is lower-is-better and $L_2=1$ is the failure state; both are annotated in the figure.
 """
 
 import json
@@ -59,7 +59,7 @@ def ck(name, ok, detail=""):
 
 
 def decompose(rows):
-    """返回 [(z_t, shared, uav_only, ugv_only, L2), ...]，四段和恒为 1。"""
+    """Return [(z_t, shared, uav_only, ugv_only, L2), ...]; the four shares always sum to 1."""
     out = []
     for r in rows:
         c_uav = r["C_uav"]
@@ -75,22 +75,22 @@ def decompose(rows):
 
 def self_check(rows, dec):
     print("=" * 78)
-    print("J-7 自校验（并集分解的代数闭合 + 与 Table~ref{tab:L2} 同源）")
+    print("J-7 self-check (algebraic closure of the decomposition and agreement with Table~ref{tab:L2})")
     print("=" * 78)
 
-    ck("N = 40（每条记录）", all(r["n"] == 40 for r in rows))
-    ck("目标高度 = {0.3,2,5,10,15}",
+    ck("N = 40 (every record)", all(r["n"] == 40 for r in rows))
+    ck("target heights = {0.3,2,5,10,15}",
        sorted(r["z_t"] for r in rows) == [0.3, 2.0, 5.0, 10.0, 15.0])
 
-    # ① 四段闭合
+    # Closure of the four shares
     worst = max(abs(s + a + g + l - 1.0) for _, s, a, g, l in dec)
-    ck("四段之和 ≡ 1（代数闭合）", worst < 1e-9, "max|Σ-1| = %.3e" % worst)
+    ck("the four shares sum to 1 (algebraic closure)", worst < 1e-9, "max|sum-1| = %.3e" % worst)
 
-    # ② 四段非负（结构与语义都要求非负）
+    # All four shares are non-negative (structure and meaning both demand it)
     nonneg = all(min(s, a, g, l) >= -1e-9 for _, s, a, g, l in dec)
-    ck("四段均非负", nonneg)
+    ck("all four shares are non-negative", nonneg)
 
-    # ③ 与 Table~ref{tab:L2} 第 4--5 行（4 位小数）逐位一致
+    # Digit-for-digit agreement with rows 4-5 of Table~\\ref{tab:L2} (4 decimals)
     tab_l2 = {0.3: (0.8247, 0.7503), 2.0: (0.8007, 0.4444),
               5.0: (0.5785, 0.0229), 10.0: (0.0000, 0.0000),
               15.0: (0.0000, 0.0000)}
@@ -99,59 +99,59 @@ def self_check(rows, dec):
         exp_u, exp_g = tab_l2[r["z_t"]]
         if round(r["C_uav"], 4) != exp_u or round(r["C_ugv"], 4) != exp_g:
             bad.append(r["z_t"])
-    ck("C_uav/C_ugv 与 tab:L2 第 4--5 行一致（4 位）", not bad,
-       "违例 z=%s" % bad if bad else "5 档逐位相同")
+    ck("C_uav/C_ugv agree with rows 4-5 of tab:L2 (4 decimals)", not bad,
+       "violations z=%s" % bad if bad else "5 rows identical digit for digit")
 
-    # ④ UGV 独占贡献的塌缩（本图的核心结论）
-    #    ⚠ 诚实性修正（2026-10-17）：UGV 独占贡献在 0.3→2 m 处**微升** +0.0014
-    #      （0.1476 → 0.1490），不是全程单调。原因：共享区塌得更快
-    #      （0.6028 → 0.2955），UGV 的"补位价值"在 2 m 处反而短暂上升。
-    #      ⇒ 断言不可写成"全程单调不增"，必须如实披露这一段（红线 4：不得抹平）。
+    # Collapse of the UGV's exclusive share (the point of this figure)
+    # Honesty fix (2026-10-17): from 0.3 to 2 m the UGV's exclusive share rises by +0.0014
+    # (0.1476 -> 0.1490), so it is not monotone over the whole range. The shared share
+    # falls faster (0.6028 -> 0.2955), so the UGV's complement value briefly rises at 2 m.
+    # => the claim cannot read "monotone non-increasing throughout"; this segment is disclosed (no smoothing).
     ugv_seq = {z: g for z, _, _, g, _ in dec}
-    ck("$z_t\\ge2$ m 起 UGV 独占贡献单调不增",
+    ck("from $z_t\\ge2$ m the UGV's exclusive share is non-increasing",
        all(ugv_seq[a] >= ugv_seq[b] for a, b in
            zip([2.0, 5.0, 10.0], [5.0, 10.0, 15.0])),
        " ".join("%.4f" % ugv_seq[z] for z in [2.0, 5.0, 10.0, 15.0]))
-    ck("0.3→2 m 处 UGV 独占贡献微升 +0.0014（如实披露，非单调）",
+    ck("at 0.3->2 m the UGV's exclusive share rises +0.0014 (disclosed, not monotone)",
        ugv_seq[2.0] > ugv_seq[0.3] and ugv_seq[2.0] - ugv_seq[0.3] < 0.005,
        "0.1476 → 0.1490 (Δ=+%.4f)" % (ugv_seq[2.0] - ugv_seq[0.3]))
-    ck("z_t>=10 m 处 UGV 独占贡献 ≡ 0",
+    ck("at z_t>=10 m the UGV's exclusive share is identically 0",
        abs(ugv_seq[10.0]) < 1e-9 and abs(ugv_seq[15.0]) < 1e-9)
-    ck("UGV 总覆盖 C_ugv 全程单调不增（0.7503→0）",
+    ck("the UGV's total coverage C_ugv is non-increasing throughout (0.7503 -> 0)",
        all(rows[i]["C_ugv"] >= rows[i + 1]["C_ugv"] for i in range(len(rows) - 1)),
        " ".join("%.4f" % r["C_ugv"] for r in rows))
 
-    # ⑤ 共有区塌缩（互补性退化的直接证据）
+    # Collapse of the shared share (direct evidence that complementarity degenerates)
     sh = {z: s for z, s, _, _, _ in dec}
-    ck("共有区随 z_t 单调不增",
+    ck("the shared share is non-increasing in z_t",
        all(sh[a] >= sh[b] for a, b in
            zip([0.3, 2.0, 5.0, 10.0], [2.0, 5.0, 10.0, 15.0])),
        " ".join("%.4f" % sh[z] for z in [0.3, 2.0, 5.0, 10.0, 15.0]))
-    ck("z_t=5 m 起共有区 ≈ 0（两平台几乎不重叠）",
+    ck("from z_t=5 m the shared share is about 0 (the platforms barely overlap)",
        all(sh[z] < 1e-6 for z in [5.0, 10.0, 15.0]),
        "z=5: %.6f" % sh[5.0])
 
-    # ⑥ L2 与正文 0.0278 / 0.0503 / 0.3986 / 1.0000 一致
+    # L2 agrees with 0.0278 / 0.0503 / 0.3986 / 1.0000 in the text
     expL2 = {0.3: 0.0278, 2.0: 0.0503, 5.0: 0.3986, 10.0: 1.0, 15.0: 1.0}
     l2 = {z: l for z, _, _, _, l in dec}
-    ck("L2 与正文 0.0278/0.0503/0.3986/1.0000 一致（4 位）",
+    ck("L2 agrees with 0.0278/0.0503/0.3986/1.0000 in the text (4 decimals)",
        all(round(l2[z], 4) == expL2[z] for z in expL2),
        " ".join("%.4f" % l2[z] for z in [0.3, 2.0, 5.0, 10.0, 15.0]))
 
     print("=" * 78)
     if FAIL:
-        print("自校验 FAIL %d 项，拒绝出图" % len(FAIL))
+        print("self-check failed on %d items, figure refused" % len(FAIL))
         sys.exit(1)
-    print("自校验全部通过 → 出图")
+    print("self-check passed -> drawing")
     print("=" * 78)
 
 
 AX_TXT = "#1F2933"
 AX_SUB = "#5A6570"
-C_SHARED = "#4E8FC4"     # 蓝：两平台共有
-C_UAV = "#7FB2A8"        # 青绿：仅 UAV
-C_UGV = "#E8A33D"        # 橙：仅 UGV（塌缩的主角）
-C_L2 = "#A32D2D"         # 红：双盲带
+C_SHARED = "#4E8FC4"    # blue: seen by both
+C_UAV = "#7FB2A8"       # teal: UAV only
+C_UGV = "#E8A33D"       # orange: UGV only (the one that collapses)
+C_L2 = "#A32D2D"        # red: double-blind band
 
 
 def main():
@@ -174,7 +174,7 @@ def main():
     x = range(len(zs))
     W = 0.60
 
-    # ---------------- (a) 四段堆叠 ----------------
+    # ---------------- (a) four-way stack ----------------
     b1 = list(uav_only)
     b2 = [uav_only[i] + ugv_only[i] for i in range(len(zs))]
     b3 = [b2[i] + shared[i] for i in range(len(zs))]
@@ -191,7 +191,7 @@ def main():
             label=r"double-blind $L_2=1-U$ (lower is better)",
             edgecolor="white", linewidth=0.7, zorder=3)
 
-    # 数值标注：段内放得下就放段内，放不下（UGV-only 微块 / 极薄 L2 段）移到上方
+    # labels: inside the segment when it fits, above it when it does not (thin UGV-only / thin L2)
     for i in range(len(zs)):
         for v, bot in ((uav_only[i], 0.0), (ugv_only[i], b1[i]),
                        (shared[i], b2[i])):
@@ -201,8 +201,8 @@ def main():
                          color="white" if v >= 0.12 else AX_TXT,
                          fontweight="bold" if v >= 0.12 else "normal", zorder=5)
         if 0.0 < ugv_only[i] < 0.03:
-            # 橙块太薄放不下文字 ⇒ 标到段上方（**恰为 0 时不标**，
-            # 避免在 z_t>=10 m 的整块红柱上留下不可读的暗色 "0.000"）
+            # the orange block is too thin for text => label it above (and not at all when it is exactly 0,
+            # so a dark unreadable "0.000" never sits on the solid red column at z_t>=10 m)
             axA.text(i, b1[i] + ugv_only[i] + 0.012, "%.3f" % ugv_only[i],
                      ha="center", va="bottom", fontsize=7.6, color="#8A5A00",
                      zorder=6)
@@ -235,10 +235,10 @@ def main():
         s.set_color("#C3CBD3")
     axA.tick_params(labelsize=8.6, colors=AX_SUB)
 
-    # 说明：柱内的四段数字已足够表达塌缩，(a) 不再另加箭头批注（会压住柱体与数值）；
-    # 叙事由 (b) 与图注承担。
+    # the four numbers inside the bars already show the collapse; panel (a) adds no arrow (it would cover the bars);
+    # the narrative is carried by panel (b) and the caption.
 
-    # ---------------- (b) 两条关键曲线 ----------------
+    # ---------------- (b) the two key curves ----------------
     axB.plot(x, ugv_only, "-o", color=C_UGV, markersize=6.5, linewidth=2.0,
              label=r"UGV only ($U-C_{\rm uav}$)", zorder=5)
     axB.plot(x, shared, "-s", color=C_SHARED, markersize=6.0, linewidth=2.0,
@@ -261,7 +261,7 @@ def main():
     axB.set_axisbelow(True)
     axB.legend(fontsize=8.2, loc="upper left", framealpha=0.95)
 
-    # 诚实披露：0.3 → 2 m 处 UGV 独占贡献微升（不是全程单调）
+    # honest disclosure: from 0.3 to 2 m the UGV's exclusive share rises (not monotone throughout)
     axB.annotate(r"$+0.0014$: UGV-only ticks up at $2$ m" "\n"
                  "\u2014 the shared block falls faster",
                  xy=(1.0, ugv_only[1]), xytext=(1.62, 0.335), fontsize=7.9,

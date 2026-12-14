@@ -1,37 +1,37 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""R3+R10 稿①「结构裂缝」· 基线对比 harness —— 纯几何级（本机 CPU，纯 numpy，无 GPU）。
+"""R3+R10 paper 1 structural crack -- baseline comparison harness, geometric level only (CPU, numpy, no GPU).
 
-归属：D:/migrate_to_4090_round6/03_structcrack/（自包含，envelope 在 ../results/）。
-本文件从 round4 的同源 harness 移植，路径已对齐 round6；逻辑与数字不变。
+Origin: D:/migrate_to_4090_round6/03_structcrack/ (self-contained, the envelope lives in ../results/).
+Ported from the round4 harness; paths are aligned to round6 and neither the logic nor the numbers moved.
 
-为什么是"竖向条带(bar)"目标？
+Why a vertical bar target?
 ----------------------------
-首版把目标当单点，UAV 从远处用上视锥就能"看到"高位目标，结构盲带出不来(gap≈0)。
-真实 envelope 的 C_bar_A 在 z_t=15 塌到 0.22，说明目标应是**竖向条带**：
-上段细胞需要 UAV 站到它**上方**(下视锥)，限高一旦裁掉这段高度，上段就成了 L2。
-本版把每个目标建模成 0.3→z_t 的若干细胞，单视点只覆盖其视锥内的那段细胞，
-从而忠实复现"高位目标→上段 L2→覆盖率单调塌"的机制。
+The first version treated the target as a point, so a UAV saw a tall target through its
+up-looking cone from far away and no structural blind band appeared (gap ~ 0). In the real
+envelope C_bar_A falls to 0.22 at z_t=15, which says the target is a vertical bar:
+the upper cells need a station above them (down-looking cone), so a ceiling that cuts that
+height turns them into L2; cells from 0.3 to z_t reproduce the monotone collapse.
 
-对比对象
+Comparison targets
 --------
-  ours   : 死区(A2)+ UGV 救援上限(A3)+ 限高硬边界(A4)。
-  naive  : 遮挡感知但**死区盲+限高盲+UGV 上限盲**(= OA-NBV/DRAGON/GLIDE/RRF/Broyles
-           实质上会"声称"的覆盖)——SOTA 基线代理，非逐行复现。
-输出到 ../results/compare_baselines/：3 个 CSV + summary.json + report.html。
+  ours   : dead zone (A2) + UGV rescue ceiling (A3) + hard ceiling bound (A4).
+  naive  : occlusion-aware but blind to the dead zone, the ceiling and the UGV limit
+           (what OA-NBV / DRAGON / GLIDE / RRF / Broyles would in effect claim) -- a SOTA proxy, not a reimplementation.
+Writes to ../results/compare_baselines/: 3 CSV files + summary.json + report.html.
 
-实现如实声明（2026-10-19 订正，论文 §5.1 措辞据此改写）
+What this file honestly claims (revised 2026-10-19; Sec. 5.1 of the paper follows it)
 ----------------------------------------------------
-1. **A4 是内联重实现，不是调用真相源**：本文件 `from feasibility_gate import
-   GateParams, judge`，但 `judge(` 的调用点为 0 —— 限高判据内联在 `see_uav()`
-   (`if ceiling and ceiling > 0 and h2 > ceiling: return False`) 与
-   `candidates()` 的高度层过滤里。语义与 `feasibility_gate.judge` 一致，
-   但**不得**声称"reuses the real feasibility_gate"。
-2. **UGV 分支接线（同日修复）**：`precompute_vis` 原用 `c[2] >= 0.5` 猜平台类型，
-   UGV 候选 UGV_H=0.6 被误判为 UAV ⇒ `see_ugv` 调用数为 0 ⇒ A3 与 UGV pitch
-   从未参与。现改为按 UGV_H 精确比对（`is_uav_cand`），并在 `precompute_vis`
-   内设运行时自检：任一支调用数为 0 即 raise。
-   修复前证据归档在 `results/_archive/compare_baselines_pre_ugvfix_20261019/`。
+1. A4 is re-implemented inline, not a call into the truth source: this file does
+   from feasibility_gate import GateParams, judge, yet judge( has zero call sites.
+   The ceiling rule is inline in see_uav()
+   (if ceiling and ceiling > 0 and h2 > ceiling: return False) and in the height
+   filter of candidates(). It agrees semantically but must not claim reuse of the gate.
+2. UGV branch wiring (fixed the same day): precompute_vis used c[2] >= 0.5 to guess the
+   platform type, so UGV_H=0.6 was taken for a UAV, see_ugv was never called, and A3 with
+   the UGV pitch never ran. It now compares against UGV_H exactly (is_uav_cand) and sets
+   a runtime self-check inside precompute_vis that raises when either branch is at zero.
+   Evidence from before the fix: results/_archive/compare_baselines_pre_ugvfix_20261019/.
 """
 from __future__ import annotations
 
@@ -49,18 +49,18 @@ def _D(*parts):
 
 import json, os, csv, math, random
 import numpy as np
-from feasibility_gate import GateParams, judge  # 限高硬边界 truth source
+from feasibility_gate import GateParams, judge  # truth source of the hard ceiling bound
 
 # --------------------------------------------------------------------------- #
 R_SCENE   = 12.0
 ZT_MAX    = 7.44      # A3
 BETA_LO, BETA_HI = 0.50, 0.75
-DEAD_MARGIN = 2.0     # B7 死区半宽
+DEAD_MARGIN = 2.0     # B7 dead-zone half-width
 UAV_H_MIN  = 1.0
-UGV_H      = 0.6      # UGV 视点离地高度(唯一 UGV 高度层) —— 与 UAV_H_MIN 严格分离
-FOV_HALF   = 30.0     # UAV 半视场
-PITCH_MAX  = 37.0     # B6 UGV 仰角上限
-D_MAX      = 9.1      # 巡检站位半径(场景尺寸封顶, 文档值)
+UGV_H      = 0.6      # UGV viewpoint height above ground (its only layer) -- kept strictly apart from UAV_H_MIN
+FOV_HALF   = 30.0     # UAV half field of view
+PITCH_MAX  = 37.0     # B6 UGV elevation limit
+D_MAX      = 9.1      # inspection standoff radius (scene-size cap, documented value)
 N_TARGETS  = 24
 N_SCENES   = 24
 SEED       = 20260919
@@ -103,11 +103,11 @@ def see_uav(uav, cell, boxes, ceiling, naive=False):
     if horiz > D_MAX: return False
     if not los_clear(uav, cell, boxes): return False
     if naive:
-        return True  # 基线代理：有视线+在站位半径内即声称覆盖
+        return True  # naive proxy: line of sight plus inside the standoff radius is enough to claim coverage
     if h2 < UAV_H_MIN: return False
-    if ceiling and ceiling > 0 and h2 > ceiling: return False   # A4 限高硬边界
+    if ceiling and ceiling > 0 and h2 > ceiling: return False   # A4 hard ceiling bound
     dh = h2 - cz
-    if abs(dh) < DEAD_MARGIN: return False                       # A2 死区
+    if abs(dh) < DEAD_MARGIN: return False                       # A2 dead zone
     ang = math.degrees(math.atan2(abs(dh), horiz + 1e-9))
     return ang <= FOV_HALF
 
@@ -118,7 +118,7 @@ def see_ugv(ugv, cell, boxes, naive=False):
     if horiz > D_MAX: return False
     if not los_clear(ugv, cell, boxes): return False
     if naive: return True
-    if cz > ZT_MAX: return False                                 # A3 UGV 够不到
+    if cz > ZT_MAX: return False                                 # A3 UGV cannot reach
     elev = math.degrees(math.atan2(cz - ugv[2], horiz + 1e-9))
     return elev <= PITCH_MAX
 
@@ -148,15 +148,15 @@ def make_scene(rng):
 
 
 def is_uav_cand(c):
-    """候选平台类型判据。
+    """Candidate platform-type predicate.
 
-    历史缺陷(2026-10-19 修复)：原实现用 `c[2] >= 0.5` 猜类型，而 UGV 候选高度
-    UGV_H=0.6 >= 0.5 ⇒ 25 个 UGV 候选全部被误判为 UAV，走 see_uav；
-    ours 侧因 0.6 < UAV_H_MIN 覆盖 0 cell，naive 侧因 `if naive: return True`
-    在高度检查之前而被当成自由地面站 ⇒ see_ugv 调用数为 0，A3(UGV 救援上限
-    7.44 m) 与 UGV pitch 37 deg 从未执行。
-    修复：UGV 只有唯一高度层 UGV_H，UAV 高度层均 >= UAV_H_MIN > UGV_H，
-    故按 UGV_H 精确比对即可无歧义区分。
+    Historical defect (fixed 2026-10-19): the old code guessed the type from c[2] >= 0.5, and a
+    UGV candidate at UGV_H=0.6 >= 0.5 was called a UAV and went to see_uav; on the ours side
+    0.6 < UAV_H_MIN covered 0 cells, and on the naive side if naive: return True fired before
+    the height check, so it counted as a free ground station: see_ugv was called zero times,
+    and A3 (the UGV rescue bound of 7.44 m) with the UGV pitch of 37 deg never ran.
+    Fix: the UGV has a single layer UGV_H and every UAV layer is >= UAV_H_MIN > UGV_H,
+    so an exact comparison against UGV_H separates the two without ambiguity.
     """
     return abs(float(c[2]) - UGV_H) > 1e-9
 
@@ -172,7 +172,7 @@ def candidates(ceiling):
     return uav + ugv
 
 
-# 谓词调用计数(自检用)：确认两条平台分支都真正执行
+# predicate call counts (for the self-check): confirm both platform branches really run
 CALL = {"see_uav": 0, "see_ugv": 0}
 
 
@@ -191,7 +191,7 @@ def precompute_vis(cands, cells, boxes, ceiling, naive):
         out.append(v)
     if CALL["see_uav"] == 0 or CALL["see_ugv"] == 0:
         raise RuntimeError(
-            "UGV/UAV 分支未同时接线: see_uav=%d, see_ugv=%d —— 拒绝产出证据"
+            "UGV/UAV branches not both wired: see_uav=%d, see_ugv=%d -- refusing to emit evidence"
             % (CALL["see_uav"], CALL["see_ugv"]))
     return out
 
@@ -228,7 +228,7 @@ def run():
         L = max(len(fo), len(fn))
         fo += [fo[-1]] * (L - len(fo)); fn += [fn[-1]] * (L - len(fn))
         step_ours.append(fo); step_naive.append(fn)
-        # 每目标未覆盖细胞占比
+        # uncovered-cell share of each target
         idx = 0; bo = []; bn = []; zz = []
         for (xt, yt, zt, nc) in targets:
             seg_o = ~cov_o[idx:idx + nc]; seg_n = ~cov_n[idx:idx + nc]
@@ -265,7 +265,7 @@ def run():
         c_ceil.append(C); c_ours_d.append(1.0 - float(np.mean(d_o)))
         c_ours_ds.append(float(np.std(d_o))); c_naive_d.append(1.0 - float(np.mean(d_n)))
 
-    # ---- 落盘 ----
+    # ---- write out ----
     def wcsv(name, rows):
         with open(os.path.join(OUT, name), "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows(rows)
@@ -292,9 +292,9 @@ def run():
             "C_bar_A": [0.9735, 0.9164, 0.6697, 0.3872, 0.2186]},
         provenance=dict(
             ugv_wiring="fixed-2026-10-19",
-            ugv_wiring_note=("precompute_vis 原用 c[2]>=0.5 判类型，UGV 候选 UGV_H=0.6 "
-                             "被误判为 UAV，see_ugv 调用数为 0，A3 与 UGV pitch 未执行；"
-                             "现按 UGV_H 精确比对并设运行时自检。修复前归档见 "
+            ugv_wiring_note=("precompute_vis used c[2]>=0.5 to type candidates, so UGV_H=0.6 "
+                             "was taken for a UAV, see_ugv was never called and neither A3 nor "
+                             "the UGV pitch ran. It now compares UGV_H exactly with a runtime self-check. Pre-fix evidence: "
                              "results/_archive/compare_baselines_pre_ugvfix_20261019/"),
             feasibility_gate="imported-but-never-invoked (A4 re-implemented inline)",
             predicate_calls=dict(CALL),
@@ -304,17 +304,17 @@ def run():
     with open(os.path.join(OUT, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    print("=== R3+R10 稿① 基线对比（ours vs naive 基线代理，bar 目标，round6 自包含）===")
-    print("曲线(a) 收敛覆盖率(限高=8m): ours=%.3f  naive=%.3f  gap=%.3f"
+    print("=== R3+R10 paper 1 baseline comparison (ours vs the naive proxy, bar targets, round6 self-contained) ===")
+    print("curve (a) converged coverage (ceiling 8 m): ours=%.3f  naive=%.3f  gap=%.3f"
           % (a_ours[-1], a_naive[-1], a_naive[-1] - a_ours[-1]))
-    print("曲线(b) L2 盲带占比 vs zt: " +
+    print("curve (b) L2 blind share vs zt: " +
           ", ".join("%s:%.2f" % (labels[i], b_ours[i]) for i in range(len(labels))))
-    print("曲线(c) Δ vs 限高: " +
+    print("curve (c) Delta vs limit height: " +
           ", ".join("C=%g→Δ%.2f" % (c_ceil[i], c_ours_d[i]) for i in range(len(c_ceil))))
-    print("naive Δ 恒为 0（代理假设死区/限高/救援上限不存在）。")
-    print("谓词调用自检: see_uav=%d  see_ugv=%d  (两者均须 >0，否则 raise)"
+    print("the naive Delta is identically 0 (the proxy assumes no dead zone, no ceiling, no rescue bound).")
+    print("predicate call self-check: see_uav=%d  see_ugv=%d  (both must be >0, else raise)"
           % (CALL["see_uav"], CALL["see_ugv"]))
-    print("输出:", os.path.abspath(OUT))
+    print("output:", os.path.abspath(OUT))
     return summary
 
 
